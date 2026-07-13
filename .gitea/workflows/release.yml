@@ -103,8 +103,7 @@ jobs:
           EOF
       - name: deploy
         run: |
-          # client-side apply (not --server-side): SSA + --wait misreads Deployment
-          # readiness as "Unknown" and burns the full timeout; client-side detects it in seconds
+          # client-side apply (single deployer — no multi-manager conflicts to resolve)
           helm upgrade --install chaisot-web ./helm-charts/chaisot-web \
             --namespace default \
             --set image.tag=$VERSION \
