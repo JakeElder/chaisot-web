@@ -1,19 +1,9 @@
 name: release
-# On push to main: derive the next semver from conventional commits (svu),
-# generate the changelog (git-chglog), commit + tag + push, THEN build the
-# image, push it to the Gitea registry, and helm-upgrade the release in the
-# default namespace.
-#
-# Deploy is a `needs: release` job in THIS workflow rather than a separate
-# tag-triggered workflow because Gitea (like GitHub) deliberately does not
-# trigger downstream workflows from pushes made by the Actions bot user (loop
-# prevention) — see go-gitea/gitea#33123, #32615. So a tag pushed from a job
-# would never fire a separate deploy workflow.
-#
-# The release commit carries [skip ci] so it can't re-trigger this workflow.
+
 on:
   push:
     branches: [main]
+
 jobs:
   release:
     runs-on: self-hosted
@@ -25,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # svu + git-chglog need full history + tags
+          fetch-depth: 0
       - name: configure git
         run: |
           git config user.name "ci"
@@ -35,7 +25,6 @@ jobs:
         run: |
           set -e
           CUR="$(svu current | sed 's/^v//')"
-          # --always: chore/refactor/docs/etc. also bump a patch, so every push releases + deploys
           NEXT="$(svu next --always | sed 's/^v//')"
           echo "current=$CUR next=$NEXT"
           if [ "$CUR" = "$NEXT" ]; then
@@ -67,13 +56,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.release.outputs.tag }} # build exactly what was tagged
+          ref: ${{ needs.release.outputs.tag }
           fetch-depth: 1
       - name: login to registry
         run: echo "${{ secrets.REGISTRY_TOKEN }}" | docker login 10.9.0.130:3000 -u jake --password-stdin
       - name: build + push image
         env:
-          DOCKER_BUILDKIT: "1" # Dockerfile uses $BUILDPLATFORM / $TARGETARCH
+          DOCKER_BUILDKIT: "1"
         run: |
           IMG=10.9.0.130:3000/chaisot/chaisot-web:$VERSION
           docker build -t "$IMG" .
@@ -103,8 +92,10 @@ jobs:
           EOF
       - name: deploy
         run: |
-          # client-side apply (single deployer — no multi-manager conflicts to resolve)
           helm upgrade --install chaisot-web ./helm-charts/chaisot-web \
             --namespace default \
             --set image.tag=$VERSION \
-            --wait --timeout 5m
+            --server-side=true \
+            --force-conflicts=true \
+            --wait \
+            --timeout 5m
