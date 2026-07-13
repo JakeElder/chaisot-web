@@ -1,7 +1,16 @@
 name: release
-# On push to main: derive the next semver from conventional commits (svu), generate
-# the changelog (git-chglog), then commit + tag + push. The tag fires deploy.yml.
-# The release commit carries [skip ci] so it doesn't re-trigger this workflow.
+# On push to main: derive the next semver from conventional commits (svu),
+# generate the changelog (git-chglog), commit + tag + push, THEN build the
+# image, push it to the Gitea registry, and helm-upgrade the release in the
+# default namespace.
+#
+# Deploy is a `needs: release` job in THIS workflow rather than a separate
+# tag-triggered workflow because Gitea (like GitHub) deliberately does not
+# trigger downstream workflows from pushes made by the Actions bot user (loop
+# prevention) — see go-gitea/gitea#33123, #32615. So a tag pushed from a job
+# would never fire a separate deploy workflow.
+#
+# The release commit carries [skip ci] so it can't re-trigger this workflow.
 on:
   push:
     branches: [main]
@@ -9,6 +18,10 @@ jobs:
   release:
     runs-on: self-hosted
     if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    outputs:
+      release: ${{ steps.ver.outputs.release }}
+      version: ${{ steps.ver.outputs.version }}
+      tag: ${{ steps.ver.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,7 +35,8 @@ jobs:
         run: |
           set -e
           CUR="$(svu current | sed 's/^v//')"
-          NEXT="$(svu next | sed 's/^v//')"
+          # --always: chore/refactor/docs/etc. also bump a patch, so every push releases + deploys
+          NEXT="$(svu next --always | sed 's/^v//')"
           echo "current=$CUR next=$NEXT"
           if [ "$CUR" = "$NEXT" ]; then
             echo "no versionable commits since v$CUR — skipping release"
@@ -43,3 +57,53 @@ jobs:
           git tag "${{ steps.ver.outputs.tag }}"
           git push origin main
           git push origin "${{ steps.ver.outputs.tag }}"
+
+  deploy:
+    needs: release
+    if: needs.release.outputs.release == 'true'
+    runs-on: self-hosted
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.tag }} # build exactly what was tagged
+          fetch-depth: 1
+      - name: login to registry
+        run: echo "${{ secrets.REGISTRY_TOKEN }}" | docker login 10.9.0.130:3000 -u jake --password-stdin
+      - name: build + push image
+        env:
+          DOCKER_BUILDKIT: "1" # Dockerfile uses $BUILDPLATFORM / $TARGETARCH
+        run: |
+          IMG=10.9.0.130:3000/chaisot/chaisot-web:$VERSION
+          docker build -t "$IMG" .
+          docker push "$IMG"
+      - name: configure kubeconfig
+        run: |
+          mkdir -p "$HOME/.kube"
+          cat > "$HOME/.kube/config" <<EOF
+          apiVersion: v1
+          kind: Config
+          current-context: chaisot
+          clusters:
+          - name: chaisot
+            cluster:
+              server: ${{ secrets.K8S_SERVER }}
+              certificate-authority-data: ${{ secrets.K8S_CA_DATA }}
+          contexts:
+          - name: chaisot
+            context:
+              cluster: chaisot
+              namespace: default
+              user: deployer
+          users:
+          - name: deployer
+            user:
+              token: ${{ secrets.K8S_SA_TOKEN }}
+          EOF
+      - name: deploy
+        run: |
+          helm upgrade --install chaisot-web ./helm-charts/chaisot-web \
+            --namespace default \
+            --set image.tag=$VERSION \
+            --server-side=true --force-conflicts=true --wait --timeout 5m
