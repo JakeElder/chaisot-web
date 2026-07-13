@@ -56,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.release.outputs.tag }
+          ref: ${{ needs.release.outputs.tag }}
           fetch-depth: 1
       - name: login to registry
         run: echo "${{ secrets.REGISTRY_TOKEN }}" | docker login 10.9.0.130:3000 -u jake --password-stdin
