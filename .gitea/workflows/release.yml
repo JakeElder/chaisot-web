@@ -1,0 +1,45 @@
+name: release
+# On push to main: derive the next semver from conventional commits (svu), generate
+# the changelog (git-chglog), then commit + tag + push. The tag fires deploy.yml.
+# The release commit carries [skip ci] so it doesn't re-trigger this workflow.
+on:
+  push:
+    branches: [main]
+jobs:
+  release:
+    runs-on: self-hosted
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # svu + git-chglog need full history + tags
+      - name: configure git
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@chaisot.com"
+      - name: compute next version
+        id: ver
+        run: |
+          set -e
+          CUR="$(svu current | sed 's/^v//')"
+          NEXT="$(svu next | sed 's/^v//')"
+          echo "current=$CUR next=$NEXT"
+          if [ "$CUR" = "$NEXT" ]; then
+            echo "no versionable commits since v$CUR — skipping release"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "release=true" >> "$GITHUB_OUTPUT"
+          echo "tag=v$NEXT" >> "$GITHUB_OUTPUT"
+          echo "version=$NEXT" >> "$GITHUB_OUTPUT"
+      - name: generate changelog
+        if: steps.ver.outputs.release == 'true'
+        run: git-chglog --next-tag "${{ steps.ver.outputs.tag }}" -o CHANGELOG.md
+      - name: commit, tag, push
+        if: steps.ver.outputs.release == 'true'
+        run: |
+          git add CHANGELOG.md
+          git commit -m "chore(release): ${{ steps.ver.outputs.version }} [skip ci]"
+          git tag "${{ steps.ver.outputs.tag }}"
+          git push origin main
+          git push origin "${{ steps.ver.outputs.tag }}"

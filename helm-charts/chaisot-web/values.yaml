@@ -1,0 +1,18 @@
+# image to deploy. tag is set at install/upgrade time, e.g.
+#   helm upgrade --install chaisot-web ./helm-charts/chaisot-web --set image.tag=0.1.0
+image:
+  repository: 10.9.0.130:3000/chaisot/chaisot-web
+  tag: ""
+
+# registry credentials (created out-of-band); referenced by the Deployment
+imagePullSecrets:
+  - name: gitea-registry
+
+replicas: 1
+
+ingress:
+  className: traefik
+  host: chaisot.com
+
+# cert-manager ClusterIssuer used for the ingress TLS cert
+clusterIssuer: letsencrypt-prod
