@@ -1,16 +1,20 @@
-# image to deploy. CI bumps tag per release; Argo CD syncs the chart.
 image:
   repository: 10.10.0.31:3000/chaisot/chaisot-web
   tag: "0.2.1"
 
-# registry credentials (created out-of-band); referenced by the Deployment
 imagePullSecrets:
   - name: gitea-registry
 
 replicas: 1
 
-# schedule onto the workloads nodepool: it is tainted, pods must opt in with
-# BOTH the nodeSelector and the toleration
+resources:
+  requests:
+    cpu: 200m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
 nodeSelector:
   nodepool: workloads
 tolerations:
@@ -22,5 +26,4 @@ ingress:
   className: traefik
   host: chaisot.com
 
-# cert-manager ClusterIssuer used for the ingress TLS cert
 clusterIssuer: letsencrypt-prod
