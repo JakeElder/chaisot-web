@@ -1,7 +1,6 @@
-# image to deploy. tag is set at install/upgrade time, e.g.
-#   helm upgrade --install chaisot-web ./helm-charts/chaisot-web --set image.tag=0.1.0
+# image to deploy. CI bumps tag per release; Argo CD syncs the chart.
 image:
-  repository: 10.9.0.130:3000/chaisot/chaisot-web
+  repository: 10.10.0.31:3000/chaisot/chaisot-web
   tag: ""
 
 # registry credentials (created out-of-band); referenced by the Deployment
@@ -9,6 +8,15 @@ imagePullSecrets:
   - name: gitea-registry
 
 replicas: 1
+
+# schedule onto the workloads nodepool: it is tainted, pods must opt in with
+# BOTH the nodeSelector and the toleration
+nodeSelector:
+  nodepool: workloads
+tolerations:
+  - key: node-role.kubernetes.io/workloads
+    operator: Exists
+    effect: NoSchedule
 
 ingress:
   className: traefik
