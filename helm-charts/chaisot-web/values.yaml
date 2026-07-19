@@ -1,7 +1,7 @@
 # image to deploy. CI bumps tag per release; Argo CD syncs the chart.
 image:
   repository: 10.10.0.31:3000/chaisot/chaisot-web
-  tag: ""
+  tag: "0.2.0"
 
 # registry credentials (created out-of-band); referenced by the Deployment
 imagePullSecrets:
