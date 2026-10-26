@@ -22,8 +22,11 @@ tolerations:
     operator: Exists
     effect: NoSchedule
 
-ingress:
-  className: traefik
+gateway:
+  name: traefik
+  namespace: kube-system
+  httpListener: web
+  httpsListener: chaisot-https
   host: chaisot.com
 
 clusterIssuer: letsencrypt-prod
