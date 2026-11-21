@@ -1,0 +1,38 @@
+# Prod-only values layered over values.yaml. prod.yml owns web/Storybook tags.
+image:
+  tag: "0.0.0"
+
+ingress:
+  host: chaisot.com
+  wildcardHost: "*.chaisot.com"
+  clusterIssuer: letsencrypt-prod-dns01
+  secretName: chaisot-com-tls
+  gateway:
+    httpsListener: web-https
+
+replicas: 10
+
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: kubernetes.io/hostname
+    whenUnsatisfiable: DoNotSchedule
+    labelSelector:
+      matchLabels:
+        app: chaisot-web-depl
+
+otel:
+  resourceAttributes:
+    deployment.environment: prod
+    deployment.environment.name: prod
+
+storybook:
+  image:
+    tag: "0.0.0"
+
+deliveryRelay:
+  image:
+    tag: "87f37c9f@sha256:0117ccb650d23bf26b0db186c7210f8de2a894eca59a9c057fd679238e78d0f3"
+  otel:
+    resourceAttributes:
+      deployment.environment: prod
+      deployment.environment.name: prod

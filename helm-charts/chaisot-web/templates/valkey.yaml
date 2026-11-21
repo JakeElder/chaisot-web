@@ -1,0 +1,161 @@
+{{- $tag := required "valkey.image.tag is required" .Values.valkey.image.tag -}}
+{{- $aclPath := "/run/valkey" -}}
+{{- $confPath := "/etc/valkey" -}}
+{{- $dataPath := "/data" -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chaisot-web-valkey-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: chaisot-web-valkey
+data:
+  valkey.conf: |
+    # persistence and memory bounds; users live in the secret-rendered ACL file
+    appendonly yes
+    appendfsync everysec
+    maxmemory {{ .Values.valkey.maxmemory }}
+    maxmemory-policy noeviction
+    dir {{ $dataPath }}
+    save ""
+---
+# Client Service for the app DSN (valkey://chaisot-web:...@x-chaisot-web-valkey-svc...).
+apiVersion: v1
+kind: Service
+metadata:
+  name: x-chaisot-web-valkey-svc
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: chaisot-web-valkey
+spec:
+  type: ClusterIP
+  selector:
+    app: chaisot-web-valkey
+  ports:
+    - name: valkey
+      protocol: TCP
+      port: 6379
+      targetPort: valkey
+---
+# Headless governance/DNS Service for the StatefulSet identity.
+apiVersion: v1
+kind: Service
+metadata:
+  name: x-chaisot-web-valkey-svc-headless
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: chaisot-web-valkey
+spec:
+  type: ClusterIP
+  clusterIP: None
+  selector:
+    app: chaisot-web-valkey
+  ports:
+    - name: valkey
+      protocol: TCP
+      port: 6379
+      targetPort: valkey
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: chaisot-web-valkey
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: chaisot-web-valkey
+spec:
+  replicas: {{ .Values.valkey.replicas }}
+  serviceName: x-chaisot-web-valkey-svc-headless
+  updateStrategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: chaisot-web-valkey
+  template:
+    metadata:
+      labels:
+        app: chaisot-web-valkey
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: valkey
+          image: "{{ .Values.valkey.image.repository }}:{{ $tag }}"
+          # The ACL is rendered at start from web-env credentials; plaintext
+          # passwords never touch disk outside tmpfs.
+          command:
+            - sh
+            - -c
+            - |
+              umask 077
+              {
+                echo "user default off"
+                echo "user valkey-admin on #$(printf '%s' "$APP_VALKEY_ADMIN_PASSWORD" | sha256sum | cut -d' ' -f1) ~* &* +@all"
+                echo "user chaisot-web on #$(printf '%s' "$APP_VALKEY_PASSWORD" | sha256sum | cut -d' ' -f1) ~chaisot-web:* &chaisot-web:email-status +auth +hello +get +set +incrby +pttl +pexpire +multi +exec +subscribe +unsubscribe +publish +ping +info +client|setname +client|setinfo +client|getname +script|load +evalsha +eval +quit"
+              } > {{ $aclPath }}/users.acl
+              exec valkey-server {{ $confPath }}/valkey.conf --aclfile {{ $aclPath }}/users.acl
+          env:
+            - name: APP_VALKEY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: web-env
+                  key: APP_VALKEY_PASSWORD
+            - name: APP_VALKEY_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: web-env
+                  key: APP_VALKEY_ADMIN_PASSWORD
+          {{- with .Values.valkey.resources }}
+          resources: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+            - name: valkey
+              containerPort: 6379
+          volumeMounts:
+            - name: data
+              mountPath: {{ $dataPath }}
+            - name: config
+              mountPath: {{ $confPath }}
+              readOnly: true
+            - name: acl
+              mountPath: {{ $aclPath }}
+              readOnly: false
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - valkey-cli --no-auth-warning -u "valkey://chaisot-web:${APP_VALKEY_PASSWORD}@127.0.0.1:6379/0" ping | grep -q PONG
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - valkey-cli --no-auth-warning -u "valkey://chaisot-web:${APP_VALKEY_PASSWORD}@127.0.0.1:6379/0" ping | grep -q PONG
+            initialDelaySeconds: 10
+            periodSeconds: 10
+      volumes:
+        - name: config
+          configMap:
+            name: chaisot-web-valkey-config
+        - name: acl
+          emptyDir:
+            medium: Memory
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          app: chaisot-web-valkey
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: {{ .Values.valkey.storage }}

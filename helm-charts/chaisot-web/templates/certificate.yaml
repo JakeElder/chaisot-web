@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Values.ingress.secretName }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  secretName: {{ .Values.ingress.secretName }}
+  dnsNames:
+    - {{ .Values.ingress.host | quote }}
+    - {{ .Values.ingress.wildcardHost | quote }}
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: {{ .Values.ingress.clusterIssuer }}

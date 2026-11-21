@@ -1,0 +1,85 @@
+.root {
+  padding: 24px;
+  color: var(--text);
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.header p {
+  margin: 0 0 24px;
+  color: var(--subtext0);
+  font-size: 12px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  gap: 24px;
+}
+
+.specimen {
+  margin: 0;
+}
+
+.previews {
+  display: flex;
+  gap: 8px;
+}
+
+.preview {
+  flex: 1;
+}
+
+.original {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background: var(--mantle);
+}
+
+.tiled {
+  width: 100%;
+  height: 240px;
+  background-repeat: repeat;
+  background-size: 33.333% auto;
+  background-color: var(--mantle);
+}
+
+.caption {
+  display: block;
+  padding: 4px 0;
+  color: var(--subtext0);
+  font-size: 11px;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+  font-size: 12px;
+}
+
+.dims {
+  color: var(--subtext0);
+  font-size: 11px;
+}
+
+.scores {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+}
+
+.verdict-pass {
+  color: var(--green, #a6e3a1);
+}
+
+.verdict-fail {
+  color: var(--red, #f38ba8);
+}

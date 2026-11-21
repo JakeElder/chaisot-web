@@ -1,0 +1,159 @@
+# Shared chart values. Stage and prod supply only their differences in overlays.
+image:
+  repository: 10.10.0.31:3000/chaisot/chaisot-web
+
+imagePullSecrets:
+  - name: gitea-registry
+
+# web-env keys are injected individually so the manifest names the app's
+# secret contract instead of importing the whole secret with envFrom.
+secretEnv:
+  - EMAIL_EVENTS_BEARER_AUTH_TOKEN
+  - MAIL_PRODUCER_BEARER_AUTH_TOKEN
+  - PG_DSN
+  - RUNTIME_CONFIG_VALKEY_DSN
+  - SU_AUTH_TOKEN
+  - APP_VALKEY_DSN
+
+env:
+  - name: COUNTER_POLL_INTERVAL
+    value: "200"
+  - name: APP_POOL_MAX
+    value: "20"
+  - name: EMAIL_EVENTS_RECONCILE_INTERVAL_MS
+    value: "20000"
+  - name: MAIL_PRODUCER_URL
+    value: "http://infra-mail-producer-svc.mail.svc.cluster.local"
+  - name: COOKIE_SECURE
+    value: "true"
+  - name: RUNTIME_CONFIG_BACKEND
+    value: "valkey"
+  - name: RUNTIME_CONFIG_NAMESPACE
+    value: "chaisot-web"
+  - name: TZ
+    value: "Asia/Bangkok"
+  # Non-secret OTel config lives here; only secret-bearing values use web-env.
+  - name: OTEL_ENABLED
+    value: "true"
+  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+    value: "http://10.10.0.141:4318"
+  - name: TELEMETRY_TRACE_DOMAIN_PREFIX
+    value: "chaisot-web-trace"
+  - name: OTEL_PG_SQL_COMMENTER
+    value: "true"
+
+extraEnv: []
+
+replicas: 1
+
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 2
+    maxSurge: 2
+
+terminationGracePeriodSeconds: 45
+
+lifecycle:
+  preStop:
+    exec:
+      command:
+        - sh
+        - -c
+        - sleep 5
+
+readinessProbe:
+  httpGet:
+    path: /healthz
+    port: 8080
+  initialDelaySeconds: 2
+  periodSeconds: 5
+  timeoutSeconds: 2
+  failureThreshold: 2
+
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: 8080
+  initialDelaySeconds: 2
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+resources:
+  requests:
+    cpu: "1"
+    memory: 512Mi
+  limits:
+    cpu: "1.5"
+    memory: 1792Mi
+
+nodeSelector:
+  nodepool: workloads
+tolerations:
+  - key: node-role.kubernetes.io/workloads
+    operator: Exists
+    effect: NoSchedule
+
+storybook:
+  image:
+    repository: 10.10.0.31:3000/chaisot/chaisot-web-storybook
+  replicas: 1
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
+
+# Single-replica app Valkey on local-path storage for counters and email pub/sub.
+# Node loss drops keys; counters rebuild and PostgreSQL stays authoritative for email.
+valkey:
+  image:
+    repository: valkey/valkey
+    tag: "8.1.11-alpine3.24"
+  replicas: 1
+  storage: 1Gi
+  maxmemory: 100mb
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+ingress:
+  gateway:
+    name: traefik
+    namespace: kube-system
+
+deliveryRelay:
+  image:
+    repository: 10.10.0.31:3000/infra/infra-mail-delivery-relay
+  acceptOrigin: "chaisot-web"
+  targetUrl: "http://x-chaisot-web-svc:8081/api/email-events"
+  # TBD: MailPace public key for the chaisot sending domain.
+  mailPacePublicKey: ""
+  # Base64 PEM from KingSMTP dashboard Webhooks; required when the relay is enabled.
+  kingSmtpPublicKeyPemB64: ""
+  env:
+    - name: TZ
+      value: "Asia/Bangkok"
+    - name: NODE_ENV
+      value: "production"
+    - name: OTEL_ENABLED
+      value: "true"
+    - name: OTEL_SERVICE_NAME
+      value: "chaisot-web-delivery-relay"
+    - name: OTEL_EXPORTER_OTLP_ENDPOINT
+      value: "http://10.10.0.141:4318"
+    - name: TELEMETRY_TRACE_DOMAIN_PREFIX
+      value: "chaisot-web-trace"
+  replicas: 1
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      memory: 128Mi

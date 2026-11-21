@@ -1,0 +1,157 @@
+import { isIP } from "node:net";
+
+import { SpanKind } from "@opentelemetry/api";
+import { RateLimiterRes, RateLimiterValkey } from "rate-limiter-flexible";
+
+import type { RateLimitOperation } from "./events";
+import { Logger } from "./log";
+import { tracer } from "./otel";
+import { runtimeConfig } from "./runtime-config";
+import { runtimeConfigKeys } from "./runtime-config-keys";
+import { appValkey } from "./valkey";
+
+const configKeys = {
+  "email-addresses.request-code": "rate-limit.email-addresses.request-code",
+} as const satisfies Record<RateLimitOperation, keyof typeof runtimeConfigKeys>;
+
+const clientIp = (req: Request): string | null => {
+  const value = req.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  return value && isIP(value) ? value : null;
+};
+
+const seconds = (milliseconds: number): number =>
+  Math.max(1, Math.ceil(milliseconds / 1000));
+
+const logRejection = (): void => {
+  Logger.event("email.submission.rejected", { reason: "rate_limited" });
+};
+
+const logEvaluation = (
+  operation: RateLimitOperation,
+  points: number,
+  result: RateLimiterRes,
+  dryRun: boolean,
+): void => {
+  Logger.abuseProtectionEvaluated({
+    operation,
+    provider: "valkey",
+    outcome: dryRun ? "dry_run" : "allowed",
+    rateLimit: {
+      max: points,
+      remaining: result.remainingPoints,
+      reset: seconds(result.msBeforeNext),
+    },
+  });
+};
+
+const consume = async (
+  operation: RateLimitOperation,
+  ip: string,
+  policy: {
+    mode: "off" | "dry-run" | "live";
+    points: number;
+    durationSeconds: number;
+    blockDurationSeconds: number;
+  },
+): Promise<RateLimiterRes> => {
+  const limiter = new RateLimiterValkey({
+    storeClient: appValkey(),
+    keyPrefix: `chaisot-web:rate-limit:${operation}`,
+    points: policy.points,
+    duration: policy.durationSeconds,
+    blockDuration: policy.mode === "live" ? policy.blockDurationSeconds : 0,
+  });
+  try {
+    return await limiter.consume(ip);
+  } catch (err) {
+    if (err instanceof RateLimiterRes) {
+      return err;
+    }
+    throw err;
+  }
+};
+
+/** Per-IP abuse throttle; missing client IPs and store failures fail open. */
+export class RateLimitProtection {
+  static async check(
+    req: Request,
+    operation: RateLimitOperation,
+  ): Promise<Response | null> {
+    const policy = runtimeConfig.get(configKeys[operation]);
+    if (policy.mode === "off") {
+      return null;
+    }
+    return tracer.startActiveSpan(
+      "rate_limit.consume",
+      {
+        kind: SpanKind.CLIENT,
+        attributes: {
+          "abuse.protection.operation": operation,
+          "abuse.protection.provider": "valkey",
+          "rate_limit.mode": policy.mode,
+          "rate_limit.points": policy.points,
+          "rate_limit.duration_seconds": policy.durationSeconds,
+        },
+      },
+      async (span) => {
+        try {
+          const ip = clientIp(req);
+          if (!ip) {
+            span.setAttribute("abuse.protection.outcome", "failed_open");
+            Logger.abuseProtectionFailed({
+              operation,
+              provider: "valkey",
+              outcome: "failed_open",
+              err: "client_ip_missing",
+            });
+            return null;
+          }
+          const result = await consume(operation, ip, policy);
+          span.setAttribute(
+            "rate_limit.remaining_points",
+            result.remainingPoints,
+          );
+          span.setAttribute("rate_limit.ms_before_next", result.msBeforeNext);
+          if (result.consumedPoints > policy.points) {
+            if (policy.mode === "dry-run") {
+              span.setAttribute("abuse.protection.outcome", "dry_run");
+              logEvaluation(operation, policy.points, result, true);
+              return null;
+            }
+            span.setAttribute("abuse.protection.outcome", "denied");
+            logRejection();
+            return new Response("too many requests", {
+              status: 429,
+              headers: { "Retry-After": String(seconds(result.msBeforeNext)) },
+            });
+          }
+          span.setAttribute(
+            "abuse.protection.outcome",
+            policy.mode === "dry-run" ? "dry_run" : "allowed",
+          );
+          logEvaluation(
+            operation,
+            policy.points,
+            result,
+            policy.mode === "dry-run",
+          );
+          return null;
+        } catch (err) {
+          span.setAttribute("abuse.protection.outcome", "failed_open");
+          if (err instanceof Error) {
+            span.recordException(err);
+          }
+          Logger.abuseProtectionFailed({
+            operation,
+            provider: "valkey",
+            outcome: "failed_open",
+            err: err instanceof Error ? err.name : "unknown",
+          });
+          return null;
+        } finally {
+          span.end();
+        }
+      },
+    );
+  }
+}

@@ -1,0 +1,101 @@
+{{- $tag := required "image.tag is required" .Values.image.tag -}}
+{{- $otelResourceAttributes := list "k8s.pod.name=$(POD_NAME)" -}}
+{{- range $key, $value := .Values.otel.resourceAttributes -}}
+{{- $otelResourceAttributes = append $otelResourceAttributes (printf "%s=%v" $key $value) -}}
+{{- end -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Chart.Name }}-depl
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ .Chart.Name }}-depl
+spec:
+  replicas: {{ .Values.replicas }}
+  strategy: {{- toYaml .Values.strategy | nindent 4 }}
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}-depl
+  template:
+    metadata:
+      labels:
+        app: {{ .Chart.Name }}-depl
+    spec:
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
+      {{- with .Values.topologySpreadConstraints }}
+      topologySpreadConstraints: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image.repository }}:{{ $tag }}"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          env:
+            {{- with (concat .Values.env .Values.extraEnv) }}{{ toYaml . | nindent 12 }}{{- end }}
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            # envDetector merges this pod identity into resource attributes,
+            # keeping per-metric attributes empty.
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: {{ join "," $otelResourceAttributes | quote }}
+            {{- range .Values.secretEnv }}
+            - name: {{ . }}
+              valueFrom:
+                secretKeyRef:
+                  name: web-env
+                  key: {{ . }}
+            {{- end }}
+            {{- range .Values.optionalSecretEnv }}
+            - name: {{ . }}
+              valueFrom:
+                secretKeyRef:
+                  name: web-env
+                  key: {{ . }}
+                  optional: true
+            {{- end }}
+          {{- with .Values.resources }}
+          resources: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.lifecycle }}
+          lifecycle: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: email-events
+              containerPort: 8081
+          {{- with .Values.readinessProbe }}
+          readinessProbe: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.livenessProbe }}
+          livenessProbe: {{- toYaml . | nindent 12 }}
+          {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {}

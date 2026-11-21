@@ -1,0 +1,119 @@
+import { sql } from "drizzle-orm";
+import {
+  bigint,
+  index,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+  unique,
+  uuid,
+} from "drizzle-orm/pg-core";
+
+import type { Locale } from "../i18n/messages";
+
+/** Durable sessions are minted or adopted by session-requiring endpoints.
+ * Database-generated uuidv7 ids (Postgres 18) keep primary-key inserts append-mostly. */
+export const sessions = pgTable("sessions", {
+  id: uuid("id")
+    .primaryKey()
+    .default(sql`uuidv7()`),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  locale: text("locale").$type<Locale>().notNull().default("en"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+/** The identity artifact: this session controls this address. verifiedAt lives
+ * here rather than on a send because one send can fail while a later succeeds. */
+export const emailAddresses = pgTable(
+  "email_addresses",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => sessions.id),
+    address: text("address").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    verifiedAt: timestamp("verified_at", { withTimezone: true }),
+    expiredAt: timestamp("expired_at", { withTimezone: true }),
+  },
+  (t) => [
+    unique("email_addresses_session_id_address_unique").on(
+      t.sessionId,
+      t.address,
+    ),
+  ],
+);
+
+/** Delivery lifecycle of one send; transitions move forward by rank. */
+export const EMAIL_STATES = [
+  "submitted",
+  "sending",
+  "sent",
+  "delivered",
+  "failed",
+] as const;
+export type EmailState = (typeof EMAIL_STATES)[number];
+
+/** Terminal provider outcomes outrank producer acceptance and are final. */
+export const STATE_RANK: Record<EmailState, number> = {
+  submitted: 0,
+  sending: 1,
+  sent: 2,
+  delivered: 3,
+  failed: 3,
+};
+
+export const TERMINAL: ReadonlySet<EmailState> = new Set([
+  "delivered",
+  "failed",
+]);
+
+/** One send attempt, including failure before producer acceptance. The id is
+ * the webhook handle; timestamps track confirmed transitions, not full history. */
+export const emails = pgTable(
+  "emails",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    addressId: uuid("address_id")
+      .notNull()
+      .references(() => emailAddresses.id),
+    kind: text("kind").notNull(),
+    state: text("state", { enum: EMAIL_STATES }).notNull().default("submitted"),
+    sentToProducerAt: timestamp("sent_to_producer_at", {
+      withTimezone: true,
+    }),
+    deliveredAt: timestamp("delivered_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("emails_address_id_idx").on(t.addressId)],
+);
+
+/** Verification mechanics 1:1 with an emails row. Codes are credentials:
+ * only their SHA-256 hashes are stored, never plaintext. */
+export const verificationEmails = pgTable("verification_emails", {
+  id: uuid("id")
+    .primaryKey()
+    .default(sql`uuidv7()`),
+  emailId: uuid("email_id")
+    .notNull()
+    .unique()
+    .references(() => emails.id),
+  codeHash: text("code_hash").notNull(),
+  attempts: integer("attempts").notNull().default(0),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  consumedAt: timestamp("consumed_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
