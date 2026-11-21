@@ -28,7 +28,7 @@ spec:
             kind: Middleware
             name: chaisot-web-compress
       backendRefs:
-        - name: x-chaisot-web-svc
+        - name: chaisot-web-svc
           port: 80
     - filters:
         - type: ExtensionRef
@@ -47,7 +47,7 @@ spec:
             kind: Middleware
             name: chaisot-web-body-limit
       backendRefs:
-        - name: x-chaisot-web-svc
+        - name: chaisot-web-svc
           port: 80
 ---
 apiVersion: gateway.networking.k8s.io/v1beta1

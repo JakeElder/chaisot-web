@@ -6,7 +6,7 @@ const VALID = {
   PG_DSN: "postgres://test:test@10.10.0.30:5432/chaisot_web?sslmode=disable",
   RUNTIME_CONFIG_VALKEY_DSN: "valkey://test:test@10.10.0.160:6379/0",
   APP_VALKEY_DSN:
-    "valkey://test:test@x-chaisot-web-valkey-svc.chaisot-web.svc.cluster.local:6379/0",
+    "valkey://test:test@chaisot-web-valkey-svc.chaisot-web.svc.cluster.local:6379/0",
   COOKIE_SECURE: "true",
   MAIL_PRODUCER_URL: "http://producer",
   MAIL_PRODUCER_BEARER_AUTH_TOKEN: "a".repeat(32),
@@ -40,7 +40,7 @@ describe("buildEnvReport", () => {
       "valkey://test:****@10.10.0.160:6379/0",
     );
     expect(rows.APP_VALKEY_DSN.display).toBe(
-      "valkey://test:****@x-chaisot-web-valkey-svc.chaisot-web.svc.cluster.local:6379/0",
+      "valkey://test:****@chaisot-web-valkey-svc.chaisot-web.svc.cluster.local:6379/0",
     );
     expect(rows.RUNTIME_CONFIG_BACKEND.display).toBe("file");
     expect(rows.OTEL_ENABLED).toEqual({

@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: x-{{ .Chart.Name }}-storybook-svc
+  name: {{ .Chart.Name }}-storybook-svc
   namespace: {{ .Release.Namespace }}
   annotations:
     k8s-gateway.dns/resolve-endpoints: "true"

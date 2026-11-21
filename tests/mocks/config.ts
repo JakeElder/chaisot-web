@@ -38,7 +38,7 @@ const BASE = {
   SU_AUTH_TOKEN: "su-test",
   TELEMETRY_TRACE_DOMAIN_PREFIX: "chaisot-web-trace",
   APP_VALKEY_DSN:
-    "valkey://chaisot-web:test-password@x-chaisot-web-valkey-svc.test:6379/0",
+    "valkey://chaisot-web:test-password@chaisot-web-valkey-svc.test:6379/0",
   WAKU_ALLOWED_HOSTS: "",
 } satisfies Record<ConfigKey, unknown>;
 

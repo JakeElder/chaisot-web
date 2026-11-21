@@ -132,7 +132,7 @@ deliveryRelay:
   image:
     repository: 10.10.0.31:3000/infra/infra-mail-delivery-relay
   acceptOrigin: "chaisot-web"
-  targetUrl: "http://x-chaisot-web-svc:8081/api/email-events"
+  targetUrl: "http://chaisot-web-svc:8081/api/email-events"
   # TBD: MailPace public key for the chaisot sending domain.
   mailPacePublicKey: ""
   # Base64 PEM from KingSMTP dashboard Webhooks; required when the relay is enabled.

@@ -19,11 +19,11 @@ data:
     dir {{ $dataPath }}
     save ""
 ---
-# Client Service for the app DSN (valkey://chaisot-web:...@x-chaisot-web-valkey-svc...).
+# Client Service for the app DSN (valkey://chaisot-web:...@chaisot-web-valkey-svc...).
 apiVersion: v1
 kind: Service
 metadata:
-  name: x-chaisot-web-valkey-svc
+  name: chaisot-web-valkey-svc
   namespace: {{ .Release.Namespace }}
   labels:
     app: chaisot-web-valkey
@@ -41,7 +41,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: x-chaisot-web-valkey-svc-headless
+  name: chaisot-web-valkey-svc-headless
   namespace: {{ .Release.Namespace }}
   labels:
     app: chaisot-web-valkey
@@ -65,7 +65,7 @@ metadata:
     app: chaisot-web-valkey
 spec:
   replicas: {{ .Values.valkey.replicas }}
-  serviceName: x-chaisot-web-valkey-svc-headless
+  serviceName: chaisot-web-valkey-svc-headless
   updateStrategy:
     type: RollingUpdate
   selector:
