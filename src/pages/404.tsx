@@ -1,5 +1,3 @@
-import { Frown } from "pixelarticons/react";
-
 import { ErrorPage } from "../components/ui/ErrorPage";
 import { Logo } from "../components/ui/Logo";
 
@@ -10,9 +8,7 @@ export default function NotFoundPage() {
         <Logo />
       </ErrorPage.Logo>
       <ErrorPage.Body>
-        <ErrorPage.Heading>
-          404 <Frown aria-hidden="true" />
-        </ErrorPage.Heading>
+        <ErrorPage.Heading>404</ErrorPage.Heading>
       </ErrorPage.Body>
     </ErrorPage.Root>
   );

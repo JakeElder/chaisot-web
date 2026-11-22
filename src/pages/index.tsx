@@ -1,7 +1,7 @@
 import logoUrl from "../assets/logo/variants/triple-light-grain.svg?url";
 import { LocaleSelector } from "../components/client/LocaleSelector";
 import { EmailCollector } from "../components/server/EmailCollector";
-import { Page, SketchLine, VideoLoop } from "../components/ui";
+import { Page, VideoLoop } from "../components/ui";
 import { config } from "../lib/config";
 import { getLocale } from "../lib/i18n/request";
 
@@ -25,9 +25,7 @@ export default async function HomePage() {
               }
             />
           </Page.EmailCollector>
-          <Page.Hr>
-            <SketchLine />
-          </Page.Hr>
+          <Page.Hr />
           <Page.LanguageSelector>
             <LocaleSelector locale={locale} />
           </Page.LanguageSelector>

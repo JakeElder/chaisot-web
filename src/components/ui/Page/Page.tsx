@@ -67,8 +67,12 @@ export const EmailCollector = ({ children }: RootProps) => {
  * Horizontal rule
  */
 
-export const Hr = ({ children }: RootProps) => {
-  return <div className={css["hr"]}>{children}</div>;
+export const Hr = () => {
+  return (
+    <div className={css["hr"]}>
+      <hr className={css["hr-line"]} />
+    </div>
+  );
 };
 
 /*

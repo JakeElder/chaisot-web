@@ -1,0 +1,56 @@
+.otp {
+  display: flex;
+  gap: 6px;
+  width: 220px;
+  font-size: 14px;
+}
+
+.otp [data-input-otp] {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.otp-error .slot,
+.otp-error .slot[data-active="true"] {
+  border-color: var(--red);
+}
+
+.otp-error .slot[data-active="true"] {
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.otp-disabled,
+.otp-disabled * {
+  cursor: default !important;
+}
+
+.otp-disabled .slot {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: color-mix(in srgb, var(--base) 75%, transparent);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.slot {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 38px;
+  padding: 12px 0;
+  background: transparent;
+  border: 1px solid var(--base);
+  border-radius: 2px;
+  color: var(--base);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 100;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.slot[data-active="true"] {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}

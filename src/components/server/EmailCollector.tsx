@@ -39,16 +39,15 @@ const loadInitialState = async (): Promise<EmailCollectorInitialState> => {
 export const EmailCollector = (props: EmailCollectorProps) => {
   const initialStatePromise = loadInitialState();
   return (
-    <EmailCollectorUI.Root>
+    <>
       {/* The pending-message sibling hydrates while the collector is suspended. */}
       <EmailCollectorPendingMessage settled={initialStatePromise} />
-      <Suspense fallback={<EmailCollectorUI.Loading showMessage={false} />}>
+      <Suspense fallback={<EmailCollectorUI.Loading showStatus={false} />}>
         <EmailCollectorContainer
           {...props}
-          initialState={idleEmailCollectorState}
           initialStatePromise={initialStatePromise}
         />
       </Suspense>
-    </EmailCollectorUI.Root>
+    </>
   );
 };

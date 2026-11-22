@@ -24,6 +24,12 @@
   font-display: block;
 }
 
+:root {
+  --body-font:
+    "Calibre", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+}
+
 /* Overscroll paints background-color only, never background-image. */
 html {
   background: #fff;

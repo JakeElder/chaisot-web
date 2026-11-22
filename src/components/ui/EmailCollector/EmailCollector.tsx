@@ -3,55 +3,77 @@
 import type { ReactNode, SubmitEvent, SubmitEventHandler } from "react";
 import { useTranslation } from "react-i18next";
 
-import { EmailForm } from "./EmailCollectorEmail";
-import { LoadingMatrix } from "./EmailCollectorLoadingMatrix";
+import type { FieldProps } from "../../../lib/form-field";
+import { CollectorStatus } from "../CollectorStatus";
+import { EmailInput } from "../EmailInput";
+import { MessageBox } from "../MessageBox";
+import { VerificationInput } from "../VerificationInput";
+import { VerificationResend } from "../VerificationResend";
+import css from "./EmailCollector.module.css";
 import {
-  VerificationForm,
-  VerifiedMessage,
-} from "./EmailCollectorVerification";
-import type {
-  ClientVerificationState,
-  CollectorState,
-  FieldProps,
-  ServerFormError,
-} from "./types";
+  canResend,
+  type ClientVerificationState,
+  type CollectorState,
+  getCollectorDisplayState,
+} from "./status";
+
+export type { FieldProps };
+export type { ClientVerificationState, CollectorState } from "./status";
+
+export type ServerFormError = { type?: string | number };
 
 export const Root = ({ children }: { children: ReactNode }) => {
-  return <div>{children}</div>;
+  return <div className={css["root"]}>{children}</div>;
 };
 
-export const Heading = ({
-  loading = false,
-  registered = false,
-  showMessage = true,
+const noopRequestCode = async () => {};
+
+export const StatusLine = ({
+  status,
+  showStatus = true,
+  showResend = false,
+  resendInSeconds,
+  resending,
+  onRequestCode = noopRequestCode,
 }: {
-  loading?: boolean;
-  registered?: boolean;
-  showMessage?: boolean;
+  status: ReturnType<typeof getCollectorDisplayState>;
+  showStatus?: boolean;
+  showResend?: boolean;
+  resendInSeconds?: number;
+  resending?: boolean;
+  onRequestCode?: () => Promise<void>;
 }) => {
   const { t } = useTranslation();
-  if (!showMessage || (!loading && !registered)) {
+  if (!showStatus) {
     return null;
   }
-  if (loading) {
-    return (
-      <div
-        role="status"
-        aria-label={t("email-collector.status.loading-label")}
-        data-testid="email-collector-loading"
-      >
-        &raquo; {t("email-collector.status.loading")} <LoadingMatrix />
-      </div>
-    );
-  }
-  if (registered) {
-    return (
-      <p data-testid="email-collector-registered">
-        &raquo; {t("email-collector.status.registered")}
-      </p>
-    );
-  }
-  return <p>&raquo; {t("email-collector.heading.sign-up")}</p>;
+
+  return (
+    <div
+      className={css["status-line"]}
+      aria-label={
+        status === "loading"
+          ? t("email-collector.status.loading-label")
+          : undefined
+      }
+      data-testid={
+        status === "loading"
+          ? "email-collector-loading"
+          : status === "verified"
+            ? "email-collector-registered"
+            : undefined
+      }
+    >
+      <CollectorStatus status={status} />
+      {showResend && (
+        <VerificationResend
+          resendInSeconds={resendInSeconds}
+          resending={resending}
+          onRequestCode={onRequestCode}
+        />
+      )}
+    </div>
+  );
 };
 
 export const Body = ({
@@ -65,12 +87,155 @@ export const Body = ({
 }) => {
   return (
     <div
+      className={css["body"]}
       data-testid="email-collector"
       data-state={state}
       data-verification-state={verificationState}
     >
       {children}
     </div>
+  );
+};
+
+const getEmailErrorKey = (invalid?: boolean, serverError?: ServerFormError) => {
+  const overloaded = Number(serverError?.type) >= 500;
+  return invalid
+    ? "email-form.error.invalid-email"
+    : serverError?.type === "delivery"
+      ? "email-form.error.delivery-failed"
+      : overloaded
+        ? "email-form.error.server-overloaded"
+        : serverError
+          ? "email-form.error.send-failed"
+          : undefined;
+};
+
+const getVerificationErrorKey = (
+  invalid?: boolean,
+  serverError?: ServerFormError,
+) =>
+  invalid
+    ? "verification-form.error.invalid-code"
+    : serverError
+      ? "verification-form.error.verification-failed"
+      : undefined;
+
+export type EmailFormProps = {
+  state: CollectorState;
+  field: FieldProps;
+  invalid?: boolean;
+  serverError?: ServerFormError;
+  onSubmit: SubmitEventHandler<HTMLFormElement>;
+  onErrorClose: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+};
+
+export const EmailForm = ({
+  state,
+  field,
+  invalid,
+  serverError,
+  onSubmit,
+  onErrorClose,
+  disabled = false,
+  loading = false,
+}: EmailFormProps) => {
+  const { t } = useTranslation();
+  const errorKey = getEmailErrorKey(invalid, serverError);
+  const sending = state === "submitted" || state === "sending";
+  const accepted = state === "sent" || state === "delivered";
+  const formDisabled = disabled || sending || accepted;
+
+  return (
+    <form className={css["email-form"]} noValidate onSubmit={onSubmit}>
+      <div className={css["email-row"]}>
+        <EmailInput
+          field={field}
+          errorKey={errorKey}
+          disabled={formDisabled}
+          loading={loading}
+        />
+        {!accepted && (
+          <button
+            className={css["submit"]}
+            type="submit"
+            data-testid="email-submit"
+            disabled={formDisabled}
+          >
+            {t("email-form.action.register-email")}
+          </button>
+        )}
+      </div>
+      <MessageBox id="email-error" testId="email-error" onClose={onErrorClose}>
+        {errorKey ? t(errorKey) : undefined}
+      </MessageBox>
+    </form>
+  );
+};
+
+export type VerificationFormProps = {
+  state: ClientVerificationState;
+  address: string;
+  field: FieldProps;
+  invalid?: boolean;
+  serverError?: ServerFormError;
+  resending?: boolean;
+  onSubmit: (event?: SubmitEvent<HTMLFormElement>) => void;
+  onErrorClose: () => void;
+};
+
+export const VerificationForm = ({
+  state,
+  address,
+  field,
+  invalid,
+  serverError,
+  resending,
+  onSubmit,
+  onErrorClose,
+}: VerificationFormProps) => {
+  const { t } = useTranslation();
+  const errorKey = getVerificationErrorKey(invalid, serverError);
+  const disabled =
+    resending ||
+    state === "checking" ||
+    state === "valid" ||
+    state === "locked";
+
+  return (
+    <form
+      className={css["verification-form"]}
+      data-disabled={disabled || undefined}
+      noValidate
+      onSubmit={onSubmit}
+    >
+      <div className={css["verification-row"]}>
+        <VerificationInput
+          address={address}
+          field={field}
+          errorKey={errorKey}
+          disabled={disabled}
+          masked={state === "valid"}
+          onSubmit={onSubmit}
+        />
+        <button
+          className={css["submit"]}
+          type="submit"
+          data-testid="verification-submit"
+          disabled={disabled}
+        >
+          {t("verification-form.action.submit-otp")}
+        </button>
+      </div>
+      <MessageBox
+        id="verification-error"
+        testId="verification-error"
+        onClose={onErrorClose}
+      >
+        {errorKey ? t(errorKey) : undefined}
+      </MessageBox>
+    </form>
   );
 };
 
@@ -93,6 +258,7 @@ export type ContentProps = {
   onVerificationErrorClose: () => void;
   disabled?: boolean;
   loading?: boolean;
+  showStatus?: boolean;
 };
 
 export const Content = ({
@@ -114,38 +280,74 @@ export const Content = ({
   onVerificationErrorClose,
   disabled,
   loading,
+  showStatus,
 }: ContentProps) => {
   const verified = verificationState === "valid";
+  const statusInput = { loading, resending, state, verificationState };
   return (
     <Body state={state} verificationState={verificationState}>
+      <StatusLine
+        status={getCollectorDisplayState(statusInput)}
+        showStatus={showStatus}
+        showResend={canResend(statusInput)}
+        resendInSeconds={resendInSeconds}
+        resending={resending}
+        onRequestCode={onRequestCode}
+      />
       <EmailForm
         state={state}
         field={emailField}
         invalid={emailInvalid}
         serverError={emailServer}
-        verified={verified}
         onSubmit={onSubmit}
         onErrorClose={onEmailErrorClose}
-        disabled={disabled}
+        disabled={
+          disabled || resending || verificationState === "checking" || verified
+        }
         loading={loading}
       />
-      {(state === "sent" || state === "delivered") &&
-        (verified ? (
-          <VerifiedMessage />
-        ) : (
-          <VerificationForm
-            state={verificationState}
-            address={address}
-            field={codeField}
-            invalid={codeInvalid}
-            serverError={codeServer}
-            resendInSeconds={resendInSeconds}
-            resending={resending}
-            onSubmit={onVerify}
-            onRequestCode={onRequestCode}
-            onErrorClose={onVerificationErrorClose}
-          />
-        ))}
+      {!verified && (state === "sent" || state === "delivered") && (
+        <VerificationForm
+          state={verificationState}
+          address={address}
+          field={codeField}
+          invalid={codeInvalid}
+          serverError={codeServer}
+          resending={resending}
+          onSubmit={onVerify}
+          onErrorClose={onVerificationErrorClose}
+        />
+      )}
     </Body>
+  );
+};
+
+const loadingEmailField: FieldProps = {
+  name: "email",
+  value: "",
+  onChange: () => {},
+  onBlur: () => {},
+  ref: null,
+};
+
+const preventSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+  event.preventDefault();
+};
+
+export const Loading = ({ showStatus = true }: { showStatus?: boolean }) => {
+  return (
+    <Root>
+      <StatusLine status="loading" showStatus={showStatus} />
+      <Body state="idle" verificationState="idle">
+        <EmailForm
+          state="idle"
+          field={loadingEmailField}
+          onSubmit={preventSubmit}
+          onErrorClose={() => {}}
+          disabled
+          loading
+        />
+      </Body>
+    </Root>
   );
 };

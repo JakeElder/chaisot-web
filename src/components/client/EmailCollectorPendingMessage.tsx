@@ -24,5 +24,5 @@ export const EmailCollectorPendingMessage = ({
     };
   }, [settled]);
 
-  return pending ? <EmailCollector.Heading loading /> : null;
+  return pending ? <EmailCollector.StatusLine status="loading" /> : null;
 };

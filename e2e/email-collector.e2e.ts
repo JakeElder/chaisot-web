@@ -134,7 +134,7 @@ test("email delivery, attempt locking, and code recovery survive refreshes", asy
     await expect(page.getByTestId("email-address").last()).toHaveValue(
       "jake@example.com",
     );
-    await expect(submit).toBeDisabled();
+    await expect(submit).toHaveCount(0);
     await expect(page.getByTestId("email-status").last()).toHaveText(
       copy["email-form.status.sent"],
     );
@@ -249,16 +249,16 @@ test("email delivery, attempt locking, and code recovery survive refreshes", asy
     await codeSubmit.click();
     await expect(page.getByTestId("email-address").last()).toBeVisible();
     await expect(page.getByTestId("email-status")).toHaveCount(0);
-    await expect(page.getByTestId("verification-verified").last()).toHaveText(
-      copy["email-collector.status.email-address-verified"],
+    await expect(page.getByTestId("verification-status").last()).toHaveText(
+      copy["verification-form.status.verified"],
     );
     await expect(codeInput).toHaveCount(0);
 
     await page.reload();
     await expect(page.getByTestId("email-address").last()).toBeVisible();
     await expect(page.getByTestId("email-status")).toHaveCount(0);
-    await expect(page.getByTestId("verification-verified").last()).toHaveText(
-      copy["email-collector.status.email-address-verified"],
+    await expect(page.getByTestId("verification-status").last()).toHaveText(
+      copy["verification-form.status.verified"],
     );
     await expect(codeInput).toHaveCount(0);
   } finally {

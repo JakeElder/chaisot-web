@@ -4,6 +4,7 @@
   gap: 6px;
   width: fit-content;
   max-width: 100%;
+  margin-top: 16px;
 }
 
 .message-box {
@@ -23,7 +24,7 @@
 
 .error {
   background: color-mix(in srgb, var(--red) 8%, var(--base));
-  border-color: var(--red);
+  border: 1px solid var(--red);
   color: var(--red);
 }
 
@@ -34,12 +35,6 @@
   color: var(--green);
 }
 
-.message-icon {
-  flex: 0 0 12px;
-  width: 12px;
-  height: 12px;
-}
-
 .message-close {
   display: flex;
   align-items: center;
@@ -47,14 +42,10 @@
   background: none;
   border: 0;
   color: var(--red);
+  font: inherit;
   cursor: pointer;
 }
 
 .message-close:hover {
   color: var(--maroon);
-}
-
-.message-close-icon {
-  width: 12px;
-  height: 12px;
 }

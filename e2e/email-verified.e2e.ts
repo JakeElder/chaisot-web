@@ -43,18 +43,12 @@ test("pasting a complete otp submits and renders the verified state", async ({
   await codeInput.focus();
   await codeInput.press("ControlOrMeta+V");
 
-  const verified = page.getByTestId("verification-verified");
-  await expect(verified).toHaveText(
-    copy["email-collector.status.email-address-verified"],
-  );
-  await expect(verified.locator("svg")).toHaveCSS("width", "12px");
-  await expect(verified.locator("svg")).toHaveCSS("height", "12px");
+  const verified = page.getByTestId("verification-status");
+  await expect(verified).toHaveText(copy["verification-form.status.verified"]);
   await expect(page.getByTestId("verification-code")).toHaveCount(0);
   await expect(page.getByTestId("email-address")).toBeVisible();
   await expect(page.getByTestId("email-address")).toHaveValue(
     "jake@example.com",
   );
-  await expect(page.getByTestId("email-status")).toHaveText(
-    copy["verification-form.status.verified"],
-  );
+  await expect(page.getByTestId("email-status")).toHaveCount(0);
 });

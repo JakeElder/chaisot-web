@@ -2,15 +2,7 @@
   position: relative;
   background: var(--base);
   color: var(--text);
-  font-family:
-    "Calibre",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+  font-family: var(--body-font);
   font-size: 13px;
   font-weight: 400;
   text-size-adjust: 100%;

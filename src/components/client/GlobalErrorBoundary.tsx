@@ -1,6 +1,5 @@
 "use client";
 
-import { Frown } from "pixelarticons/react";
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -15,8 +14,7 @@ const ErrorContent = ({ code }: { code?: ErrorCode }) => {
       return (
         <>
           <ErrorPage.Heading>
-            {t("error-page.heading.server-overloaded")}{" "}
-            <Frown aria-hidden="true" />
+            {t("error-page.heading.server-overloaded")}
           </ErrorPage.Heading>
           <ErrorPage.SubHeading>
             {t("error-page.subheading.try-again-soon")}

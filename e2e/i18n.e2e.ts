@@ -17,7 +17,7 @@ test("detects Thai from the browser without persisting a locale cookie", async (
     await page.goto("/");
 
     await expect(page.getByTestId("email-submit")).toHaveText(
-      text("email-form.action.submit", "th"),
+      text("email-form.action.register-email", "th"),
     );
     await expect(page.getByTestId("language-selector")).toHaveText(
       text("language-selector.trigger.label", "th"),
@@ -41,7 +41,7 @@ test("switches between English and Thai and persists the choice", async ({
 
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId("email-submit")).toHaveText(
-    text("email-form.action.submit", "th"),
+    text("email-form.action.register-email", "th"),
   );
   let cookies = await page.context().cookies();
   expect(
@@ -50,13 +50,13 @@ test("switches between English and Thai and persists the choice", async ({
 
   await page.reload();
   await expect(page.getByTestId("email-submit")).toHaveText(
-    text("email-form.action.submit", "th"),
+    text("email-form.action.register-email", "th"),
   );
 
   await page.getByTestId("language-selector").click();
   await page.getByRole("option", { name: "English" }).click();
   await expect(page.getByTestId("email-submit")).toHaveText(
-    text("email-form.action.submit"),
+    text("email-form.action.register-email"),
   );
   cookies = await page.context().cookies();
   expect(
@@ -125,8 +125,6 @@ test("renders sent, delivered, and verified states in Thai", async ({
       await page.reload();
     }
     await expect(page.getByTestId("email-status")).toHaveText(current.expected);
-    await expect(page.getByTestId("email-submit")).toHaveText(
-      text("email-form.action.submit", "th"),
-    );
+    await expect(page.getByTestId("email-submit")).toHaveCount(0);
   }
 });

@@ -1,7 +1,6 @@
 "use client";
 
 import { Combobox } from "@base-ui/react/combobox";
-import { Close, Languages } from "pixelarticons/react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -133,12 +132,12 @@ export const LanguageSelector = ({
           })}
           data-testid="language-selector"
         >
-          <Languages className={css["trigger-icon"]} aria-hidden="true" />
+          <span>{t("language-selector.trigger.label")}</span>
           <img
             className={css["trigger-flag"]}
             src={selected.flag}
-            width={16}
-            height={12}
+            width={14}
+            height={11}
             alt=""
           />
         </Combobox.Trigger>
@@ -197,7 +196,7 @@ export const LanguageSelector = ({
                         searchRef.current?.focus();
                       }}
                     >
-                      <Close aria-hidden="true" />
+                      {t("language-selector.search.clear")}
                     </button>
                   ) : null}
                 </div>
