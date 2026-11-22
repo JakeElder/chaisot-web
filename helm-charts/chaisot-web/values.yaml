@@ -129,13 +129,13 @@ ingress:
     namespace: kube-system
 
 deliveryRelay:
+  enabled: true
   image:
     repository: 10.10.0.31:3000/infra/infra-mail-delivery-relay
   acceptOrigin: "chaisot-web"
   targetUrl: "http://chaisot-web-svc:8081/api/email-events"
-  # TBD: MailPace public key for the chaisot sending domain.
-  mailPacePublicKey: ""
-  # Base64 PEM from KingSMTP dashboard Webhooks; required when the relay is enabled.
+  mailPacePublicKey: "aHFCaG7TqTTJItI1Rb0fNX1QoSkSIkFIzqLNoSU0JBU="
+  # Empty disables KingSMTP webhook verification.
   kingSmtpPublicKeyPemB64: ""
   env:
     - name: TZ
@@ -157,3 +157,12 @@ deliveryRelay:
       memory: 32Mi
     limits:
       memory: 128Mi
+  gateway:
+    name: traefik
+    namespace: kube-system
+    httpsListener: infra-chaisot-https
+    host: infra.chaisot.com
+    paths:
+      - /webhooks/mailpace
+      - /webhooks/maileroo
+      - /webhooks/resend

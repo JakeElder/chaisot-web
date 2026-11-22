@@ -1,5 +1,6 @@
-{{- if .Values.deliveryRelay.mailPacePublicKey }}
+{{- if .Values.deliveryRelay.enabled }}
 {{- $tag := required "deliveryRelay.image.tag is required" .Values.deliveryRelay.image.tag -}}
+{{- $mailPacePublicKey := required "deliveryRelay.mailPacePublicKey is required" .Values.deliveryRelay.mailPacePublicKey -}}
 {{- $otelResourceAttributes := list -}}
 {{- range $key, $value := .Values.deliveryRelay.otel.resourceAttributes -}}
 {{- $otelResourceAttributes = append $otelResourceAttributes (printf "%s=%v" $key $value) -}}
@@ -55,7 +56,7 @@ spec:
                   name: web-env
                   key: RESEND_WEBHOOK_SECRET
             - name: MAILPACE_PUBLIC_KEY_B64
-              value: {{ .Values.deliveryRelay.mailPacePublicKey | quote }}
+              value: {{ $mailPacePublicKey | quote }}
             - name: KING_SMTP_PUBLIC_KEY_PEM
               value: {{ .Values.deliveryRelay.kingSmtpPublicKeyPemB64 | b64dec | quote }}
             {{- with .Values.deliveryRelay.env }}{{ toYaml . | nindent 12 }}{{- end }}

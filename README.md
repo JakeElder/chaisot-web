@@ -49,5 +49,7 @@ introduced.
   production Argo CD application.
 
 Stage uses one application replica and Mailpit through the shared ESP double.
-Production routing, DNS, schema creation, and delivery webhooks are separate
-release gates.
+The application remains mesh-only. The stage relay accepts signed MailPace,
+Maileroo, and Resend webhooks at `https://infra.chaisot.com/webhooks/<esp>`;
+no other relay or application paths are public. Production relay resources
+remain disabled until their release gate.

@@ -30,6 +30,7 @@ storybook:
     tag: "0.0.0"
 
 deliveryRelay:
+  enabled: false
   image:
     tag: "87f37c9f@sha256:0117ccb650d23bf26b0db186c7210f8de2a894eca59a9c057fd679238e78d0f3"
   otel:

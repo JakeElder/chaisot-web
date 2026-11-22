@@ -1,4 +1,4 @@
-{{- if .Values.deliveryRelay.mailPacePublicKey }}
+{{- if .Values.deliveryRelay.enabled }}
 apiVersion: v1
 kind: Service
 metadata:
@@ -6,6 +6,7 @@ metadata:
   namespace: {{ .Release.Namespace }}
 spec:
   type: ClusterIP
+  clusterIP: {{ .Values.deliveryRelay.clusterIP | quote }}
   selector:
     app: infra-mail-delivery-relay-depl
   ports:

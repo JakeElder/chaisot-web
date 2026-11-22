@@ -20,7 +20,9 @@ storybook:
 
 deliveryRelay:
   image:
-    tag: "87f37c9f"
+    tag: "6bbecee2"
+  clusterIP: "10.43.56.145"
+  clusterIssuer: letsencrypt-porkbun-dns01
   otel:
     resourceAttributes:
       deployment.environment: stage
