@@ -60,7 +60,7 @@ mock.module("../src/lib/config", () => ({
   }),
 }));
 mock.module("../src/lib/templates", () => ({
-  templates: { "verification-code": null },
+  templates: { "chaisot-verification-code": null },
   getSubject: (_template: string, locale: "en" | "th") => SUBJECTS[locale],
   render: (
     _component: unknown,
