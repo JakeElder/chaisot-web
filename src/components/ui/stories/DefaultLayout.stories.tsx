@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ChangeEvent, type SubmitEvent, useEffect, useState } from "react";
 
 import logoUrl from "../../../assets/logo/variants/triple-light-grain@2x.png?url";
+import videoUrl from "../../../assets/videos/loop.mp4?url&no-inline";
 import { type Locale, locales, messages } from "../../../lib/i18n/messages";
 import { I18nProvider } from "../../I18nProvider";
 import { Page, VideoLoop } from "..";
@@ -98,7 +99,7 @@ const DefaultLayout = ({
       <Page.Root>
         <Page.Header />
         <Page.Body>
-          <VideoLoop src="/videos/loop.mp4" />
+          <VideoLoop src={videoUrl} />
           <Page.Content>
             <img
               src={logoUrl}

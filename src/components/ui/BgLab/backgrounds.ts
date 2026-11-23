@@ -1,3 +1,5 @@
+import bgUrl from "../../../assets/bg-lab/bg-4x5.jpg?url&no-inline";
+
 export type BackgroundAsset = {
   name: string;
   src: string;
@@ -36,7 +38,7 @@ export const backgroundAssets: BackgroundAsset[] = [
     width: 1080,
     height: 1350,
   },
-  { name: "BG 4x5", src: "/bg-lab/bg-4x5.jpg", width: 2160, height: 2700 },
+  { name: "BG 4x5", src: bgUrl, width: 576, height: 720 },
   {
     name: "BG Template",
     src: "/bg-lab/bg-template.jpg",

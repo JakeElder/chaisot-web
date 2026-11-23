@@ -18,43 +18,32 @@
   justify-content: space-between;
   gap: 24px;
   width: 100%;
-  height: var(--header-height);
+  height: calc(var(--header-height) + var(--tear-mask-height));
   margin-top: 0;
-  padding: 0;
-  background: var(--base) url("/bg-lab/bg-4x5.jpg") repeat;
-  background-size: 480px 600px;
-  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.28));
+  padding: 0 0 var(--tear-mask-height);
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2));
 }
 
-.tear {
+.header::before,
+.footer::before {
+  content: "";
   position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  height: var(--tear-mask-height);
-  -webkit-mask: url("../../../assets/tear-mask.png") left bottom / auto 100%
-    repeat-x;
-  mask: url("../../../assets/tear-mask.png") left bottom / auto 100% repeat-x;
+  inset: 0;
+  z-index: -1;
+  background: var(--base) url("../../../assets/bg-lab/bg-4x5.jpg") repeat;
+  background-size: 480px 600px;
   pointer-events: none;
 }
 
-.tear-background {
-  position: absolute;
-  inset: 0;
-  background: var(--base) url("/bg-lab/bg-4x5.jpg") repeat;
-  background-position: 0 -80px;
-  background-size: 480px 600px;
-}
-
-.footer .tear {
-  top: auto;
-  bottom: 100%;
-  -webkit-mask-image: url("../../../assets/tear-mask-footer.png");
-  mask-image: url("../../../assets/tear-mask-footer.png");
-}
-
-.footer .tear-background {
-  background-position: 0 20px;
+.header::before {
+  -webkit-mask:
+    url("../../../assets/tear-mask.png") left bottom / auto
+      var(--tear-mask-height) repeat-x,
+    linear-gradient(#000 0 0) left top / 100% var(--header-height) no-repeat;
+  mask:
+    url("../../../assets/tear-mask.png") left bottom / auto
+      var(--tear-mask-height) repeat-x,
+    linear-gradient(#000 0 0) left top / 100% var(--header-height) no-repeat;
 }
 
 .body {
@@ -136,24 +125,33 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: var(--footer-height);
+  height: calc(var(--footer-height) + var(--tear-mask-height));
   margin-bottom: 0;
-  padding: 0;
-  background: var(--base) url("/bg-lab/bg-4x5.jpg") repeat;
-  background-size: 480px 600px;
+  padding: var(--tear-mask-height) 0 0;
   color: var(--subtext0);
-  filter: drop-shadow(0 -4px 4px rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 -4px 4px rgba(0, 0, 0, 0.2));
   font-size: 11px;
 }
 
 .footer::before {
+  -webkit-mask:
+    url("../../../assets/tear-mask-footer.png") left top / auto
+      var(--tear-mask-height) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% var(--footer-height) no-repeat;
+  mask:
+    url("../../../assets/tear-mask-footer.png") left top / auto
+      var(--tear-mask-height) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% var(--footer-height) no-repeat;
+}
+
+.root::before {
   content: "";
-  position: absolute;
-  top: 100%;
+  position: fixed;
+  top: 100dvh;
   right: 0;
   left: 0;
   height: 100dvh;
-  background: var(--base) url("/bg-lab/bg-4x5.jpg") repeat;
+  background: var(--base) url("../../../assets/bg-lab/bg-4x5.jpg") repeat;
   background-size: 480px 600px;
   pointer-events: none;
 }

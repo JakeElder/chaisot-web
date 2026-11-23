@@ -26,14 +26,7 @@ type HeaderProps = {
 };
 
 export const Header = ({ children }: HeaderProps) => {
-  return (
-    <header className={css["header"]}>
-      {children}
-      <span className={css["tear"]} aria-hidden="true">
-        <span className={css["tear-background"]} />
-      </span>
-    </header>
-  );
+  return <header className={css["header"]}>{children}</header>;
 };
 
 /*
@@ -105,9 +98,6 @@ export const Footer = ({ children }: FooterProps) => {
     <footer className={css["footer"]}>
       {children}
       <ChaisotSign />
-      <span className={css["tear"]} aria-hidden="true">
-        <span className={css["tear-background"]} />
-      </span>
     </footer>
   );
 };
