@@ -17,19 +17,11 @@ export const Default: Story = {
   ),
 };
 
-export const Open: Story = {
+export const ThaiSelected: Story = {
   args: {
-    initialOpen: true,
+    defaultLanguage: "th",
   },
-  render: (args) => (
-    <>
-      <div style={{ padding: 48 }}>
-        <h1>chaisot</h1>
-        <p>Background content remains visible through the glass.</p>
-      </div>
-      <LanguageSelector {...args} />
-    </>
-  ),
+  render: Default.render,
 };
 
 export default meta;

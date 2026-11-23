@@ -1,205 +1,74 @@
 .root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(520px, 80vw);
+  color: #fff;
+  font-size: 11px;
+}
+
+.label {
   display: inline-flex;
-}
-
-.backdrop {
-  position: fixed;
-  inset: 0;
-  background: transparent;
-}
-
-.positioner {
-  z-index: 1000;
-}
-
-.trigger {
-  display: inline-flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   padding: 0;
-  border: 0;
   background: transparent;
-  color: #fff;
+  border: 0;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
 }
 
-.trigger-flag {
+.label-flag {
   display: block;
-  width: 14px;
-  height: 10.5px;
+  width: 12px;
+  height: 9px;
   image-rendering: pixelated;
 }
 
-.popover {
-  position: fixed;
-  box-sizing: border-box;
-  inset: 0;
-  width: 100vw;
-  max-width: none;
-  height: 100dvh;
-  overflow-y: auto;
-  background: var(--base);
-  background: color-mix(in srgb, var(--base) 78%, transparent);
-  -webkit-backdrop-filter: blur(30px);
-  color: var(--text);
-  font-family: var(--body-font);
-}
-
-@supports (backdrop-filter: blur(30px)) {
-  .popover {
-    backdrop-filter: blur(30px);
-  }
-}
-
-.content {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 48px 32px;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 32px;
-  color: var(--subtext0);
-  font-size: 12px;
-}
-
-.close {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
-.close:hover {
-  color: var(--text);
-}
-
-.search-field {
-  position: relative;
-}
-
-.search {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 0 40px 16px 0;
-  border: 0;
-  border-bottom: 1px solid var(--surface1);
-  border-radius: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 28px;
-  font-weight: 300;
-}
-
-.search::placeholder {
-  color: color-mix(in srgb, var(--surface2) 50%, var(--base));
-  opacity: 1;
-}
-
-.search:focus {
-  border-bottom-color: var(--overlay1);
-}
-
-.search::-webkit-search-cancel-button {
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.search-clear {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 32px;
-  height: 36px;
-  padding: 0 4px;
-  border: 0;
-  background: transparent;
-  color: var(--subtext0);
-  cursor: pointer;
-}
-
-.search-clear:hover {
-  color: var(--text);
-}
-
 .options {
-  display: flex;
-  flex-direction: column;
-  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  width: 100%;
 }
 
 .option {
   box-sizing: border-box;
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  gap: 4px;
   align-items: center;
-  width: 100%;
-  padding: 18px 12px;
-  border: 0;
-  border-bottom: 1px solid var(--surface0);
+  min-width: 0;
+  padding: 6px 8px;
   background: transparent;
-  color: var(--subtext0);
-  text-align: left;
-  outline: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  color: inherit;
+  font: inherit;
+  text-align: center;
   cursor: pointer;
-  user-select: none;
 }
 
-.option:hover,
-.option[data-highlighted],
-.option[aria-selected="true"] {
-  background: color-mix(in srgb, var(--text) 5%, transparent);
-  color: var(--text);
+.option:hover {
+  border-color: rgba(255, 255, 255, 0.75);
 }
 
-.option-label {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: baseline;
-}
-
-.english-name {
-  color: var(--overlay1);
-  font-size: 11px;
+.option[aria-pressed="true"] {
+  border-color: #fff;
 }
 
 .option-flag {
   display: block;
-  width: 24px;
-  height: 18px;
+  flex: 0 0 12px;
+  width: 12px;
+  height: 9px;
   image-rendering: pixelated;
 }
 
-.empty {
-  margin: 32px 0;
-  color: var(--subtext0);
-}
-
 @media (max-width: 640px) {
-  .content {
-    padding: 24px 20px;
-  }
-
-  .header {
-    margin-bottom: 24px;
-  }
-
-  .search {
-    font-size: 22px;
-  }
-
-  .option {
-    padding: 16px 8px;
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

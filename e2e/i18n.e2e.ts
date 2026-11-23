@@ -35,9 +35,10 @@ test("switches between English and Thai and persists the choice", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByTestId("language-selector").click();
-  await expect(page.getByRole("option")).toHaveCount(2);
-  await page.getByRole("option", { name: "Thai" }).click();
+  await expect(
+    page.getByTestId("language-options").getByRole("button"),
+  ).toHaveCount(2);
+  await page.getByTestId("language-option-th").click();
 
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId("email-submit")).toHaveText(
@@ -53,8 +54,7 @@ test("switches between English and Thai and persists the choice", async ({
     text("email-form.action.register-email", "th"),
   );
 
-  await page.getByTestId("language-selector").click();
-  await page.getByRole("option", { name: "English" }).click();
+  await page.getByTestId("language-option-en").click();
   await expect(page.getByTestId("email-submit")).toHaveText(
     text("email-form.action.register-email"),
   );
@@ -64,14 +64,11 @@ test("switches between English and Thai and persists the choice", async ({
   ).toBe("en");
 });
 
-test("loads language flags in the language popover", async ({ page }) => {
+test("loads every language flag in the expanded grid", async ({ page }) => {
   await page.goto("/");
-  await page.getByTestId("language-selector").click();
 
-  const dialog = page.getByRole("dialog", {
-    name: text("language-selector.dialog.aria"),
-  });
-  const flags = dialog.locator("img");
+  const options = page.getByTestId("language-options");
+  const flags = options.locator("img");
   await expect(flags).toHaveCount(2);
   await expect(flags.first()).toBeVisible();
   await expect
