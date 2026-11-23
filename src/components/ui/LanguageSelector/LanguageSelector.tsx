@@ -229,7 +229,7 @@ export const LanguageSelector = ({
 }: LanguageSelectorProps) => {
   const { t } = useTranslation();
   const [selectedCode, setSelectedCode] = useState(defaultLanguage);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const selected =
     languages.find((language) => language.code === selectedCode) ??
     languages[0];

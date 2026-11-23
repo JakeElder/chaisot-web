@@ -37,10 +37,7 @@ export const CollectorStatus = ({ status }: CollectorStatusProps) => {
 
   return (
     <span
-      className={[
-        css["status"],
-        status === "verified" && css["verified"],
-      ]
+      className={[css["status"], status === "verified" && css["verified"]]
         .filter(Boolean)
         .join(" ")}
       role="status"

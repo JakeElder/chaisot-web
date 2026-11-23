@@ -1,22 +1,39 @@
 .counter-container {
   display: flex;
-  margin-top: 4px;
-  margin-bottom: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+.counter-icon {
+  width: auto;
+  height: 12px;
+  aspect-ratio: 479.24 / 457.84;
+  margin-right: 6px;
+  background: #fff;
+  -webkit-mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
+  mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
+}
+
+.counter-label {
+  margin-left: 6px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 300;
 }
 
 .counter {
   --counter-color: var(--lavender);
+  --counter-digit-row: 24px;
   position: relative;
   overflow: hidden;
-  flex: 1;
-  margin-top: 2px;
-  margin-bottom: 2px;
+  font-family: var(--body-font);
+  font-size: 11px;
   font-weight: 400;
 }
 
 .counter-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 2px;
 }
 
@@ -50,19 +67,25 @@
 .counter-number {
   position: relative;
   overflow: hidden;
-  /* Includes vertical padding; keep in sync with COUNTER_REEL_ROW_HEIGHT. */
-  --counter-digit-row: 36px;
+  width: 16px;
+  min-width: 0;
   padding: 4px 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  color: rgba(255, 255, 255, 0.7);
   line-height: calc(var(--counter-digit-row) - 8px);
   text-align: center;
 }
 
-/* min-width lets the spawn transition grow this slot from zero without squashing its glyph. */
 .counter-comma {
-  font-size: 19px;
-  position: relative;
-  top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: var(--counter-digit-row);
   min-width: 0;
+  margin: 0 -2px;
   overflow: hidden;
-  text-align: center;
+  color: #fff;
+  line-height: 1;
 }

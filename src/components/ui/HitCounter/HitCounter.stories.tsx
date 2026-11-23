@@ -7,14 +7,18 @@ const TickingCounter = () => {
   const [value, setValue] = useState(1245132);
 
   useEffect(() => {
-    const timer = setInterval(() => setValue((count) => count + 1), 1000);
+    const timer = setInterval(
+      () =>
+        setValue((count) => count + Math.floor(Math.random() * 500_000) + 1),
+      5000,
+    );
     return () => clearInterval(timer);
   }, []);
 
   return <Counter value={value} />;
 };
 
-/** Crosses 999,999 to 1,000,000 with 300ms updates interrupting 450ms scrolls,
+/** Crosses 999,999 to 1,000,000 with 300ms updates interrupting 2,500ms scrolls,
  * exercising wheel rollover and new digit/comma mounts. */
 const RolloverCounter = () => {
   const [value, setValue] = useState(999_993);

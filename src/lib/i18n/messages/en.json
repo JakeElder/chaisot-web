@@ -33,7 +33,7 @@
   "language-selector.action.close": "close",
   "error-page.heading.server-overloaded": "server overloaded",
   "error-page.subheading.try-again-soon": "try again soon",
-  "hit-counter.label": "visits",
+  "hit-counter.label": "visitors",
   "failure.response.internal-error": "internal error",
   "failure.response.cap-verification-failed": "cap verification failed",
   "failure.response.verification-failed": "verification failed",

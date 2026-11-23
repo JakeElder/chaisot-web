@@ -85,6 +85,14 @@ export const LanguageSelector = ({ children }: RootProps) => {
 };
 
 /*
+ * Hit counter
+ */
+
+export const HitCounter = ({ children }: RootProps) => {
+  return <div className={css["hit-counter"]}>{children}</div>;
+};
+
+/*
  * Footer
  */
 

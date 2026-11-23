@@ -15,8 +15,12 @@ import css from "./HitCounter.module.css";
 export const formatCounter = (value: number): string =>
   String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-/** Must settle before COUNTER_POLL_INTERVAL so reel updates remain readable. */
-export const COUNTER_TRANSITION_MS = 450;
+export const COUNTER_TRANSITION_MS = 2500;
+
+const COUNTER_TRANSITION_CONFIG = {
+  duration: COUNTER_TRANSITION_MS,
+  easing: easings.easeInOutSine,
+};
 
 /** Each digit box is a padlock wheel with three descending 9-0 cycles. Positions
  * only decrease, so one numeric step scrolls one adjacent row, including 9 to 0. */
@@ -27,12 +31,7 @@ export const COUNTER_REEL_ROWS =
 export const COUNTER_REEL_DIGITS = "9876543210".repeat(COUNTER_REEL_CYCLES);
 
 /** Must match --counter-digit-row, including the digit box's vertical padding. */
-export const COUNTER_REEL_ROW_HEIGHT = 36;
-
-const COUNTER_REEL_CONFIG = {
-  duration: COUNTER_TRANSITION_MS,
-  easing: easings.easeOutQuad,
-};
+export const COUNTER_REEL_ROW_HEIGHT = 24;
 
 /** Rests in the middle cycle, leaving a full cycle of lower-row headroom before
  * rebase. Row digits descend, hence 10 + (9 - digit). */
@@ -69,154 +68,24 @@ export const forwardReelTarget = (position: number, digit: number): number => {
 export const reelTransform = (position: number): string =>
   `translateY(${position * -COUNTER_REEL_ROW_HEIGHT}px)`;
 
-type CounterElementProps = {
-  animateMount: boolean;
-  immediate: boolean;
-};
-
-/** Comma mount choreography: widen, drop and fade, bounce, then settle within
- * COUNTER_POLL_INTERVAL. */
-export const COUNTER_COMMA_MOUNT = {
-  slotMaxWidthPx: 10,
-  widthMs: 200,
-  dropMs: 180,
-  bounceMs: 60,
-  settleMs: 130,
-  dropFromPx: -4,
-  bouncePx: 1,
-};
-
-const useCounterCommaMount = ({
-  animateMount,
-  immediate,
-}: CounterElementProps) => {
-  const [mount] = useSpring(() => ({
-    from: animateMount
-      ? {
-          slot: 0,
-          opacity: 0,
-          y: COUNTER_COMMA_MOUNT.dropFromPx,
-        }
-      : {
-          slot: COUNTER_COMMA_MOUNT.slotMaxWidthPx,
-          opacity: 1,
-          y: 0,
-        },
-    to: async (
-      next: (props: {
-        slot?: number;
-        opacity?: number;
-        y?: number;
-        config?: { duration: number; easing: (t: number) => number };
-      }) => Promise<unknown>,
-    ) => {
-      if (!animateMount) {
-        await next({
-          slot: COUNTER_COMMA_MOUNT.slotMaxWidthPx,
-          opacity: 1,
-          y: 0,
-        });
-        return;
-      }
-      await next({
-        slot: COUNTER_COMMA_MOUNT.slotMaxWidthPx,
-        config: {
-          duration: COUNTER_COMMA_MOUNT.widthMs,
-          easing: easings.easeOutQuad,
-        },
-      });
-      await next({
-        opacity: 1,
-        y: 0,
-        config: {
-          duration: COUNTER_COMMA_MOUNT.dropMs,
-          easing: easings.easeOutQuad,
-        },
-      });
-      await next({
-        y: COUNTER_COMMA_MOUNT.bouncePx,
-        config: {
-          duration: COUNTER_COMMA_MOUNT.bounceMs,
-          easing: easings.easeOutQuad,
-        },
-      });
-      await next({
-        y: 0,
-        config: {
-          duration: COUNTER_COMMA_MOUNT.settleMs,
-          easing: easings.easeOutQuad,
-        },
-      });
-    },
-    immediate: immediate || !animateMount,
-  }));
-  return mount;
-};
-
-/** Digit mounts reveal vertically without squashing the glyph, then overshoot
- * and settle at exact resting dimensions within COUNTER_POLL_INTERVAL. */
-export const COUNTER_NUMBER_MOUNT = {
-  revealMs: 250,
-  popMs: 120,
-  settleMs: 140,
-  popScale: 1.08,
-};
-
-const useCounterNumberMount = ({
-  animateMount,
-  immediate,
-}: CounterElementProps) => {
-  const [mount] = useSpring(() => ({
-    from: animateMount ? { reveal: 50, pop: 1 } : { reveal: 0, pop: 1 },
-    to: async (
-      next: (props: {
-        reveal?: number;
-        pop?: number;
-        config?: { duration: number; easing: (t: number) => number };
-      }) => Promise<unknown>,
-    ) => {
-      if (!animateMount) {
-        await next({ reveal: 0, pop: 1 });
-        return;
-      }
-      await next({
-        reveal: 0,
-        config: {
-          duration: COUNTER_NUMBER_MOUNT.revealMs,
-          easing: easings.easeOutQuad,
-        },
-      });
-      await next({
-        pop: COUNTER_NUMBER_MOUNT.popScale,
-        config: {
-          duration: COUNTER_NUMBER_MOUNT.popMs,
-          easing: easings.easeOutQuad,
-        },
-      });
-      await next({
-        pop: 1,
-        config: {
-          duration: COUNTER_NUMBER_MOUNT.settleMs,
-          easing: easings.easeOutQuad,
-        },
-      });
-    },
-    immediate: immediate || !animateMount,
-  }));
-  return mount;
-};
-
-type CounterDigitProps = CounterElementProps & {
-  character: string;
+const useCounterFade = (animate: boolean, immediate: boolean) => {
+  const { opacity } = useSpring({
+    from: { opacity: animate ? 0 : 1 },
+    to: { opacity: 1 },
+    config: COUNTER_TRANSITION_CONFIG,
+    immediate: immediate || !animate,
+  });
+  return opacity;
 };
 
 const CounterDigit = ({
   character,
-  animateMount,
   immediate,
-}: CounterDigitProps) => {
+}: {
+  character: string;
+  immediate: boolean;
+}) => {
   const digit = Number(character);
-  const mount = useCounterNumberMount({ animateMount, immediate });
   const reel = useSpringValue(initialReelPosition(digit));
   const displayed = useRef(digit);
 
@@ -225,8 +94,6 @@ const CounterDigit = ({
       return;
     }
     displayed.current = digit;
-    // Rebase the live position and start in the same tick so an interrupted
-    // scroll cannot expose the whole-cycle shift.
     const current = reel.get();
     const rebased = rebaseReelPosition(current);
     if (rebased !== current) {
@@ -234,19 +101,13 @@ const CounterDigit = ({
     }
     reel.start({
       to: forwardReelTarget(rebased, digit),
-      config: COUNTER_REEL_CONFIG,
+      config: COUNTER_TRANSITION_CONFIG,
       immediate,
     });
   }, [digit, immediate, reel]);
 
   return (
-    <animated.span
-      className={css["counter-number"]}
-      style={{
-        clipPath: mount.reveal.to((v) => `inset(${v}% 0% ${v}% 0%)`),
-        transform: mount.pop.to((v) => `scaleY(${v})`),
-      }}
-    >
+    <span className={css["counter-number"]}>
       <span className={css["counter-digit-sizer"]}>{character}</span>
       <animated.span
         className={css["counter-reel"]}
@@ -258,28 +119,25 @@ const CounterDigit = ({
           </span>
         ))}
       </animated.span>
-    </animated.span>
+    </span>
   );
 };
 
-const CounterComma = (props: CounterElementProps) => {
-  const mount = useCounterCommaMount(props);
+const CounterComma = ({
+  animateMount,
+  immediate,
+}: {
+  animateMount: boolean;
+  immediate: boolean;
+}) => {
+  const opacity = useCounterFade(animateMount, immediate);
   return (
-    <animated.span
-      className={css["counter-comma"]}
-      style={{
-        maxWidth: mount.slot,
-        opacity: mount.opacity,
-        y: mount.y,
-      }}
-    >
+    <animated.span className={css["counter-comma"]} style={{ opacity }}>
       ,
     </animated.span>
   );
 };
 
-/** New-length slots and digit/comma type switches mount fresh elements; ordinary
- * digit changes reuse the reel. */
 export const isSpawningCounterElement = (
   previousCharacters: string[],
   index: number,
@@ -318,7 +176,6 @@ const CounterDigits = ({
         ) : (
           <CounterDigit
             character={character}
-            animateMount={animateMount}
             immediate={immediate}
             key={index}
           />
@@ -334,7 +191,7 @@ export const Counter = ({ value }: { value: number }) => {
 
   return (
     <span className={css["counter-container"]}>
-      {/* Repeated reel glyphs are visual only; expose one formatted value to AT. */}
+      <span className={css["counter-icon"]} aria-hidden="true" />
       <code
         className={css["counter"]}
         aria-label={t("hit-counter.label")}
@@ -346,6 +203,7 @@ export const Counter = ({ value }: { value: number }) => {
           <CounterDigits value={value} immediate={reducedMotion ?? false} />
         </span>
       </code>
+      <span className={css["counter-label"]}>{t("hit-counter.label")}</span>
     </span>
   );
 };

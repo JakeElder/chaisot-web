@@ -11,6 +11,7 @@ import type {
   ServerFormError,
 } from "../EmailCollector";
 import * as EmailCollector from "../EmailCollector";
+import { Counter } from "../HitCounter";
 import { LanguageSelector } from "../LanguageSelector";
 
 const noop = () => {};
@@ -58,7 +59,16 @@ const DefaultLayout = ({
 }: DefaultLayoutProps) => {
   const [draftEmail, setDraftEmail] = useState(emailValue);
   const [debugBoxCount, setDebugBoxCount] = useState(0);
+  const [counter, setCounter] = useState(12345);
   useEffect(() => setDraftEmail(emailValue), [emailValue]);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCounter(
+        (current) => current + Math.floor(Math.random() * 500_000) + 1,
+      );
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   const addDebugBox = () => setDebugBoxCount((count) => count + 1);
 
@@ -118,6 +128,10 @@ const DefaultLayout = ({
             <Page.LanguageSelector>
               <LanguageSelector defaultLanguage={locale} onSelect={noop} />
             </Page.LanguageSelector>
+            <Page.Hr />
+            <Page.HitCounter>
+              <Counter value={counter} />
+            </Page.HitCounter>
             {Array.from({ length: debugBoxCount }, (_, index) => (
               <div
                 key={index}
