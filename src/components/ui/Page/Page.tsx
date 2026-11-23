@@ -2,6 +2,7 @@
 
 import React from "react";
 
+import { ChaisotSign } from "../ChaisotSign";
 import css from "./Page.module.css";
 
 /*
@@ -95,6 +96,7 @@ export const Footer = ({ children }: FooterProps) => {
   return (
     <footer className={css["footer"]}>
       {children}
+      <ChaisotSign />
       <span className={css["tear"]} aria-hidden="true">
         <span className={css["tear-background"]} />
       </span>

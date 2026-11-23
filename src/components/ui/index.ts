@@ -4,6 +4,7 @@ export { DesignLanguage } from "./DesignLanguage";
 export { LanguageSelector } from "./LanguageSelector";
 export { ErrorPage } from "./ErrorPage";
 export { CollectorStatus } from "./CollectorStatus";
+export { ChaisotSign } from "./ChaisotSign";
 export { EmailInput } from "./EmailInput";
 export { MessageBox } from "./MessageBox";
 export { VerificationInput } from "./VerificationInput";
