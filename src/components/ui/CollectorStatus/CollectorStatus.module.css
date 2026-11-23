@@ -1,3 +1,19 @@
 .status {
+  display: inline-flex;
+  align-items: center;
   font: inherit;
+}
+
+.verified {
+  transform: translateX(-2px);
+}
+
+.verified-icon {
+  width: auto;
+  height: 12px;
+  aspect-ratio: 479.24 / 457.84;
+  margin-right: 6px;
+  background: currentColor;
+  -webkit-mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
+  mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
 }

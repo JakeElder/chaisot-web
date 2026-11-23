@@ -49,4 +49,11 @@ export const Invalid: Story = {
   },
 };
 
+export const Verified: Story = {
+  args: {
+    disabled: true,
+    verified: true,
+  },
+};
+
 export default meta;

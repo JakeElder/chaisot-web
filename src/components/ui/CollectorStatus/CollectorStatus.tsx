@@ -37,12 +37,20 @@ export const CollectorStatus = ({ status }: CollectorStatusProps) => {
 
   return (
     <span
-      className={css["status"]}
+      className={[
+        css["status"],
+        status === "verified" && css["verified"],
+      ]
+        .filter(Boolean)
+        .join(" ")}
       role="status"
       data-testid={
         verificationStates.has(status) ? "verification-status" : "email-status"
       }
     >
+      {status === "verified" && (
+        <span className={css["verified-icon"]} aria-hidden="true" />
+      )}
       {t(statusKeys[status])}
     </span>
   );

@@ -129,6 +129,7 @@ export type EmailFormProps = {
   onErrorClose: () => void;
   disabled?: boolean;
   loading?: boolean;
+  verified?: boolean;
 };
 
 export const EmailForm = ({
@@ -140,6 +141,7 @@ export const EmailForm = ({
   onErrorClose,
   disabled = false,
   loading = false,
+  verified = false,
 }: EmailFormProps) => {
   const { t } = useTranslation();
   const errorKey = getEmailErrorKey(invalid, serverError);
@@ -155,6 +157,7 @@ export const EmailForm = ({
           errorKey={errorKey}
           disabled={formDisabled}
           loading={loading}
+          verified={verified}
         />
         {!accepted && (
           <button
@@ -305,6 +308,7 @@ export const Content = ({
           disabled || resending || verificationState === "checking" || verified
         }
         loading={loading}
+        verified={verified}
       />
       {!verified && (state === "sent" || state === "delivered") && (
         <VerificationForm

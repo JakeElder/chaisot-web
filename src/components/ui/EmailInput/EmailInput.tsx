@@ -10,6 +10,7 @@ export type EmailInputProps = {
   errorKey?: string;
   disabled: boolean;
   loading?: boolean;
+  verified?: boolean;
 };
 
 export const EmailInput = ({
@@ -17,6 +18,7 @@ export const EmailInput = ({
   errorKey,
   disabled,
   loading = false,
+  verified = false,
 }: EmailInputProps) => {
   const { t } = useTranslation();
   return (
@@ -29,6 +31,7 @@ export const EmailInput = ({
       placeholder={t("email-form.placeholder")}
       aria-invalid={errorKey ? true : undefined}
       data-loading={loading || undefined}
+      data-verified={verified || undefined}
       aria-describedby={errorKey ? "email-error" : undefined}
       data-testid="email-address"
       disabled={disabled}

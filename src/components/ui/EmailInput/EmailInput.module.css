@@ -43,6 +43,11 @@
   cursor: default;
 }
 
+.input[data-verified="true"]:disabled {
+  color: var(--base);
+  opacity: 1;
+}
+
 .input:focus {
   outline: none;
 }
