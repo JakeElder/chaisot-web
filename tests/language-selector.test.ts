@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import flagCatalog from "pixel-flags/flags.json" with { type: "json" };
 
+import { getLanguageNames } from "../src/components/ui/LanguageSelector/languageNames";
 import { locales, messages } from "../src/lib/i18n/messages";
 
 const flags = flagCatalog.flags.map(({ code, slug }) => ({
@@ -18,6 +19,22 @@ describe("language selector locales", () => {
     }
     expect(new Set(flags.map((flag) => flag.flag)).size).toBe(flags.length);
     expect(new Set(flags.map((flag) => flag.code)).size).toBe(flags.length);
+  });
+
+  test("provides native and English language labels for every flag", () => {
+    for (const { code, slug } of flagCatalog.flags) {
+      const names = getLanguageNames(code, slug);
+      expect(names.nativeName).toBeTruthy();
+      expect(names.englishName).toBeTruthy();
+    }
+    expect(getLanguageNames("dz", "dz-algeria")).toEqual({
+      nativeName: "العربية",
+      englishName: "Arabic",
+    });
+    expect(getLanguageNames("ar", "ar-argentina")).toEqual({
+      nativeName: "Español",
+      englishName: "Spanish",
+    });
   });
 
   test("provides complete catalogs and package flags", () => {
