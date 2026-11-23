@@ -81,4 +81,4 @@ export default function RootElement({ children }: { children: ReactNode }) {
   );
 }
 
-export const getConfig = () => ({ render: "static" as const });
+export const getConfig = () => ({ render: "dynamic" as const });
