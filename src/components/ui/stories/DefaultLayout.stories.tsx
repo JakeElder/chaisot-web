@@ -153,7 +153,6 @@ const DefaultLayout = ({
               <LanguageSelector
                 languages={supportedLanguages}
                 defaultLanguage={locale}
-                onSelect={noop}
               />
             </Page.LanguageSelector>
             {Array.from({ length: debugBoxCount }, (_, index) => (

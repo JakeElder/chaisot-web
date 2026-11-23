@@ -50,6 +50,7 @@
   color: inherit;
   font: inherit;
   text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -57,7 +58,7 @@
   border-color: rgba(255, 255, 255, 0.75);
 }
 
-.option[aria-pressed="true"] {
+.option[aria-current="true"] {
   border-color: #fff;
 }
 

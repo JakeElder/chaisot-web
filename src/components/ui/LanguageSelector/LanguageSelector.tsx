@@ -40,19 +40,16 @@ export const defaultLanguages: LanguageOption[] = flagCatalog.flags.map(
 type LanguageSelectorProps = {
   languages?: LanguageOption[];
   defaultLanguage?: string;
-  onSelect?: (language: LanguageOption) => void;
 };
 
 export const LanguageSelector = ({
   languages = defaultLanguages,
   defaultLanguage = "en",
-  onSelect,
 }: LanguageSelectorProps) => {
   const { t } = useTranslation();
-  const [selectedCode, setSelectedCode] = useState(defaultLanguage);
   const [open, setOpen] = useState(false);
   const selected =
-    languages.find((language) => language.code === selectedCode) ??
+    languages.find((language) => language.code === defaultLanguage) ??
     languages[0];
 
   if (!selected) {
@@ -90,17 +87,14 @@ export const LanguageSelector = ({
           data-testid="language-options"
         >
           {languages.map((language) => (
-            <button
+            <a
               className={css["option"]}
               key={language.slug ?? language.code}
-              type="button"
-              aria-pressed={language.code === selected.code}
+              href={`?lang=${encodeURIComponent(language.code)}`}
+              aria-current={
+                language.code === selected.code ? "true" : undefined
+              }
               data-testid={`language-option-${language.slug ?? language.code}`}
-              onClick={() => {
-                setSelectedCode(language.code);
-                setOpen(false);
-                onSelect?.(language);
-              }}
             >
               <img
                 className={css["option-flag"]}
@@ -110,7 +104,7 @@ export const LanguageSelector = ({
                 alt=""
               />
               <span>{language.nativeName}</span>
-            </button>
+            </a>
           ))}
         </div>
       )}
