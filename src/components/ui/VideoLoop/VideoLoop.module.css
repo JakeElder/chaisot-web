@@ -1,7 +1,10 @@
 .root {
   position: fixed;
   z-index: -1;
-  inset: 0;
+  top: calc(var(--header-height) - var(--tear-mask-height));
+  right: 0;
+  bottom: calc(var(--footer-height) - var(--tear-mask-height));
+  left: 0;
   overflow: hidden;
   background: #000;
 }

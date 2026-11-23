@@ -8,7 +8,9 @@
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   --grid-row: 8px;
-  --header-height: calc(var(--grid-row) * 14);
+  --header-height: 70px;
+  --footer-height: 70px;
+  --tear-mask-height: 20px;
   --header-footer-border: var(--surface0);
 }
 

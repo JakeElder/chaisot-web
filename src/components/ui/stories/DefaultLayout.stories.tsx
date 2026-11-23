@@ -57,7 +57,10 @@ const DefaultLayout = ({
   loading,
 }: DefaultLayoutProps) => {
   const [draftEmail, setDraftEmail] = useState(emailValue);
+  const [debugBoxCount, setDebugBoxCount] = useState(0);
   useEffect(() => setDraftEmail(emailValue), [emailValue]);
+
+  const addDebugBox = () => setDebugBoxCount((count) => count + 1);
 
   return (
     <I18nProvider
@@ -70,7 +73,20 @@ const DefaultLayout = ({
         <Page.Body>
           <VideoLoop src="/videos/loop.mp4" />
           <Page.Content>
-            <img src={logoUrl} alt="chaisot" />
+            <img
+              src={logoUrl}
+              alt="chaisot"
+              role="button"
+              tabIndex={0}
+              style={{ cursor: "pointer" }}
+              onClick={addDebugBox}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  addDebugBox();
+                }
+              }}
+            />
             <Page.EmailCollector>
               <EmailCollector.Root>
                 <EmailCollector.Content
@@ -102,6 +118,19 @@ const DefaultLayout = ({
             <Page.LanguageSelector>
               <LanguageSelector defaultLanguage={locale} onSelect={noop} />
             </Page.LanguageSelector>
+            {Array.from({ length: debugBoxCount }, (_, index) => (
+              <div
+                key={index}
+                data-testid="debug-box"
+                style={{
+                  boxSizing: "border-box",
+                  flexShrink: 0,
+                  width: "100%",
+                  height: 40,
+                  border: "1px solid var(--overlay1)",
+                }}
+              />
+            ))}
           </Page.Content>
         </Page.Body>
         <Page.Footer />
