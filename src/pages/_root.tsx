@@ -20,7 +20,7 @@ const imageAlt = "Chaisot icon and wordmark";
 export default function RootElement({ children }: { children: ReactNode }) {
   const locale = getLocale();
   return (
-    <html lang="en">
+    <html lang={locale}>
       <head>
         <title>Chaisot</title>
         <meta charSet="utf-8" />
