@@ -341,8 +341,8 @@ const preventSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 export const Loading = ({ showStatus = true }: { showStatus?: boolean }) => {
   return (
     <Root>
-      <StatusLine status="loading" showStatus={showStatus} />
       <Body state="idle" verificationState="idle">
+        <StatusLine status="loading" showStatus={showStatus} />
         <EmailForm
           state="idle"
           field={loadingEmailField}

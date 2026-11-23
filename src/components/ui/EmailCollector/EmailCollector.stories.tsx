@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, type SubmitEvent, useState } from "react";
 
 import * as EmailCollector from "./index";
 
 const noop = () => {};
 const noopAsync = async () => {};
+const preventSubmit = (event?: SubmitEvent<HTMLFormElement>) => {
+  event?.preventDefault();
+};
 const field = (name: string, value = "") => ({
   name,
   value,
@@ -80,8 +83,8 @@ const meta: Meta<typeof EmailCollector.Content> = {
     emailField: emailField(),
     codeField: codeField(),
     verificationState: "idle",
-    onSubmit: noop,
-    onVerify: noop,
+    onSubmit: preventSubmit,
+    onVerify: preventSubmit,
     onRequestCode: noopAsync,
     onEmailErrorClose: noop,
     onVerificationErrorClose: noop,

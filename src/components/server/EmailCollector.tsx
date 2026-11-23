@@ -5,7 +5,6 @@ import { EmailDelivery } from "../../lib/email-delivery";
 import { logFailure } from "../../lib/failure";
 import { getRequestSessionId } from "../../lib/session-request";
 import { EmailCollectorContainer } from "../client/EmailCollectorContainer";
-import { EmailCollectorPendingMessage } from "../client/EmailCollectorPendingMessage";
 import {
   type EmailCollectorInitialState,
   idleEmailCollectorState,
@@ -39,15 +38,11 @@ const loadInitialState = async (): Promise<EmailCollectorInitialState> => {
 export const EmailCollector = (props: EmailCollectorProps) => {
   const initialStatePromise = loadInitialState();
   return (
-    <>
-      {/* The pending-message sibling hydrates while the collector is suspended. */}
-      <EmailCollectorPendingMessage settled={initialStatePromise} />
-      <Suspense fallback={<EmailCollectorUI.Loading showStatus={false} />}>
-        <EmailCollectorContainer
-          {...props}
-          initialStatePromise={initialStatePromise}
-        />
-      </Suspense>
-    </>
+    <Suspense fallback={<EmailCollectorUI.Loading />}>
+      <EmailCollectorContainer
+        {...props}
+        initialStatePromise={initialStatePromise}
+      />
+    </Suspense>
   );
 };

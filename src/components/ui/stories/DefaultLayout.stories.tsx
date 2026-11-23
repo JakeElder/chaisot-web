@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { type ChangeEvent, useEffect, useState } from "react";
+import { type ChangeEvent, type SubmitEvent, useEffect, useState } from "react";
 
-import logoUrl from "../../../assets/logo/variants/triple-light-grain.svg?url";
-import { type Locale, messages } from "../../../lib/i18n/messages";
+import logoUrl from "../../../assets/logo/variants/triple-light-grain@2x.png?url";
+import { type Locale, locales, messages } from "../../../lib/i18n/messages";
 import { I18nProvider } from "../../I18nProvider";
 import { Page, VideoLoop } from "..";
 import type {
@@ -11,11 +11,12 @@ import type {
   ServerFormError,
 } from "../EmailCollector";
 import * as EmailCollector from "../EmailCollector";
-import { Counter } from "../HitCounter";
-import { LanguageSelector } from "../LanguageSelector";
+import { defaultLanguages, LanguageSelector } from "../LanguageSelector";
 
 const noop = () => {};
-const noopAsync = async () => {};
+const supportedLanguages = defaultLanguages.filter((language) =>
+  locales.includes(language.code as Locale),
+);
 const field = (
   name: string,
   value: string,
@@ -58,18 +59,34 @@ const DefaultLayout = ({
   loading,
 }: DefaultLayoutProps) => {
   const [draftEmail, setDraftEmail] = useState(emailValue);
+  const [draftCode, setDraftCode] = useState(codeValue);
+  const [draftState, setDraftState] = useState(state);
+  const [draftVerificationState, setDraftVerificationState] =
+    useState(verificationState);
+  const [draftResending, setDraftResending] = useState(resending);
   const [debugBoxCount, setDebugBoxCount] = useState(0);
-  const [counter, setCounter] = useState(12345);
   useEffect(() => setDraftEmail(emailValue), [emailValue]);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCounter(
-        (current) => current + Math.floor(Math.random() * 500_000) + 1,
-      );
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
+  useEffect(() => setDraftCode(codeValue), [codeValue]);
+  useEffect(() => setDraftState(state), [state]);
+  useEffect(
+    () => setDraftVerificationState(verificationState),
+    [verificationState],
+  );
+  useEffect(() => setDraftResending(resending), [resending]);
 
+  const submitEmail = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setDraftState("sending");
+    setDraftVerificationState("idle");
+  };
+  const verifyEmail = (event?: SubmitEvent<HTMLFormElement>) => {
+    event?.preventDefault();
+    setDraftVerificationState("checking");
+  };
+  const requestCode = () => {
+    setDraftResending(true);
+    return Promise.resolve();
+  };
   const addDebugBox = () => setDebugBoxCount((count) => count + 1);
 
   return (
@@ -86,6 +103,8 @@ const DefaultLayout = ({
             <img
               src={logoUrl}
               alt="chaisot"
+              width={640}
+              height={606}
               role="button"
               tabIndex={0}
               style={{ cursor: "pointer" }}
@@ -100,24 +119,28 @@ const DefaultLayout = ({
             <Page.EmailCollector>
               <EmailCollector.Root>
                 <EmailCollector.Content
-                  state={state}
+                  state={draftState}
                   address={draftEmail}
                   emailField={field("email", draftEmail, (next) =>
                     setDraftEmail(
                       typeof next === "string" ? next : next.target.value,
                     ),
                   )}
-                  codeField={field("code", codeValue)}
+                  codeField={field("code", draftCode, (next) =>
+                    setDraftCode(
+                      typeof next === "string" ? next : next.target.value,
+                    ),
+                  )}
                   emailInvalid={emailInvalid}
                   emailServer={emailServer}
                   codeInvalid={codeInvalid}
                   codeServer={codeServer}
-                  verificationState={verificationState}
+                  verificationState={draftVerificationState}
                   resendInSeconds={resendInSeconds}
-                  resending={resending}
-                  onSubmit={noop}
-                  onVerify={noop}
-                  onRequestCode={noopAsync}
+                  resending={draftResending}
+                  onSubmit={submitEmail}
+                  onVerify={verifyEmail}
+                  onRequestCode={requestCode}
                   onEmailErrorClose={noop}
                   onVerificationErrorClose={noop}
                   loading={loading}
@@ -126,12 +149,12 @@ const DefaultLayout = ({
             </Page.EmailCollector>
             <Page.Hr />
             <Page.LanguageSelector>
-              <LanguageSelector defaultLanguage={locale} onSelect={noop} />
+              <LanguageSelector
+                languages={supportedLanguages}
+                defaultLanguage={locale}
+                onSelect={noop}
+              />
             </Page.LanguageSelector>
-            <Page.Hr />
-            <Page.HitCounter>
-              <Counter value={counter} />
-            </Page.HitCounter>
             {Array.from({ length: debugBoxCount }, (_, index) => (
               <div
                 key={index}

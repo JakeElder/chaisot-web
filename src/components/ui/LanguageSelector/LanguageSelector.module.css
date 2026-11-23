@@ -5,7 +5,7 @@
   gap: 18px;
   width: min(520px, 80vw);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .label {
@@ -41,7 +41,7 @@
   gap: 4px;
   align-items: center;
   min-width: 0;
-  padding: 6px 8px;
+  padding: 8px 10px;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 2px;

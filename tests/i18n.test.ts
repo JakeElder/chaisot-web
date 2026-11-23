@@ -60,8 +60,8 @@ const request = (path = "/probe", acceptLanguage?: string) =>
 
 describe("server key lookup", () => {
   test("uses English copy and falls back to an unknown key", () => {
-    expect(t("email-form.action.submit")).toBe(
-      messages.en["email-form.action.submit"],
+    expect(t("email-form.action.register-email")).toBe(
+      messages.en["email-form.action.register-email"],
     );
     expect(t("missing.key", "en")).toBe("missing.key");
   });

@@ -36,12 +36,13 @@
 
 .submit {
   margin-top: 8px;
-  padding: 4px 8px;
+  padding: 6px 10px;
   background: rgba(0, 0, 0, 0.2);
   border: 0;
   border-radius: 2px;
   color: var(--base);
   font: inherit;
+  font-size: 14px;
   font-weight: 100;
   cursor: pointer;
 }

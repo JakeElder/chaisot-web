@@ -1,4 +1,4 @@
-import logoUrl from "../assets/logo/variants/triple-light-grain.svg?url";
+import logoUrl from "../assets/logo/variants/triple-light-grain@2x.png?url";
 import { LocaleSelector } from "../components/client/LocaleSelector";
 import { EmailCollector } from "../components/server/EmailCollector";
 import { Page, VideoLoop } from "../components/ui";
@@ -17,7 +17,7 @@ export default async function HomePage() {
       <Page.Body>
         <VideoLoop src="/videos/loop.mp4" />
         <Page.Content>
-          <img src={logoUrl} alt="chaisot" />
+          <img src={logoUrl} alt="chaisot" width={640} height={606} />
           <Page.EmailCollector>
             <EmailCollector
               capApiEndpoint={

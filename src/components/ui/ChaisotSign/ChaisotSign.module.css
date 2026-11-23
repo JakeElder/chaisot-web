@@ -8,7 +8,7 @@
 .wordmark {
   display: block;
   width: auto;
-  height: 28px;
+  height: clamp(20px, 4dvh, 28px);
 }
 
 .logo {

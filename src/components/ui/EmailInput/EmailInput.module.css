@@ -8,7 +8,7 @@
   border-radius: 2px;
   color: var(--base);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 100;
   letter-spacing: 1px;
   margin-bottom: 8px;
@@ -19,7 +19,7 @@
   color: color-mix(in srgb, var(--base) 70%, transparent);
   font-weight: 100;
   letter-spacing: 1px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .input[data-loading="true"],
