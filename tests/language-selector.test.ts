@@ -12,11 +12,12 @@ const flags = flagCatalog.flags.map(({ code, slug }) => ({
 
 describe("language selector locales", () => {
   test("aligns every supported locale with a selector option", () => {
-    expect(locales).toEqual(["en", "th"]);
-    for (const locale of locales) {
-      expect(flags.some((flag) => flag.code === locale)).toBe(true);
+    expect(locales).toHaveLength(201);
+    for (const flag of flags) {
+      expect(locales.some((locale) => locale === flag.code)).toBe(true);
     }
     expect(new Set(flags.map((flag) => flag.flag)).size).toBe(flags.length);
+    expect(new Set(flags.map((flag) => flag.code)).size).toBe(flags.length);
   });
 
   test("provides complete catalogs and package flags", () => {

@@ -323,7 +323,7 @@ export const DesignLanguage = () => {
             label={t("design-language.specimen.code")}
             className={css["body-text"]}
           >
-            <pre className={css["code"]}>const theme = &quot;dark&quot;;</pre>
+            <pre className={css["code"]}>const theme = &quot;light&quot;;</pre>
           </TypeSpecimen>
           <TypeSpecimen
             label={t("design-language.specimen.link")}

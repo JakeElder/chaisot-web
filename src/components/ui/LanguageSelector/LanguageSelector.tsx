@@ -206,7 +206,7 @@ export const defaultLanguages: LanguageOption[] = flagCatalog.flags.map(
   ({ code, name, slug }) => {
     const existing = languageNamesBySlug.get(slug);
     return {
-      code: existing?.code ?? code ?? slug,
+      code: slug === "gb-united-kingdom" ? "en" : (code ?? slug),
       slug,
       country: name,
       nativeName: existing?.nativeName ?? name,
@@ -251,7 +251,9 @@ export const LanguageSelector = ({
         data-testid="language-selector"
         onClick={() => setOpen((current) => !current)}
       >
-        <span>{t("language-selector.trigger.label")}</span>
+        <span>
+          {t("language-selector.trigger.label")}: {selected.nativeName}
+        </span>
         <img
           className={css["label-flag"]}
           src={selected.flag}
@@ -286,7 +288,7 @@ export const LanguageSelector = ({
                 height={9}
                 alt=""
               />
-              <span>{language.country}</span>
+              <span>{language.nativeName}</span>
             </button>
           ))}
         </div>

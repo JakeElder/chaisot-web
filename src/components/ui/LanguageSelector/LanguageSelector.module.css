@@ -42,7 +42,9 @@
   align-items: center;
   min-width: 0;
   padding: 8px 10px;
-  background: transparent;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 2px;
   color: inherit;

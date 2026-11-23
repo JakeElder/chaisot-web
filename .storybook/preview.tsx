@@ -8,25 +8,9 @@ const preview: Preview = {
   parameters: {
     layout: "fullscreen",
   },
-  globalTypes: {
-    theme: {
-      name: "Theme",
-      description: "Component color theme",
-      toolbar: {
-        icon: "circlehollow",
-        items: ["dark", "light"],
-        dynamicTitle: true,
-      },
-    },
-  },
-  initialGlobals: {
-    theme: "light",
-  },
   decorators: [
-    (Story, context) => (
-      <ThemeProvider
-        theme={context.globals.theme === "light" ? "light" : "dark"}
-      >
+    (Story) => (
+      <ThemeProvider>
         <Story />
       </ThemeProvider>
     ),

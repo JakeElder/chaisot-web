@@ -12,4 +12,3 @@ export { VerificationResend } from "./VerificationResend";
 export { VideoLoop } from "./VideoLoop";
 export * as EmailCollector from "./EmailCollector";
 export { default as ThemeProvider } from "./ThemeProvider";
-export type { Theme } from "./ThemeProvider";

@@ -2,6 +2,7 @@
   position: relative;
   background: var(--base);
   color: var(--text);
+  color-scheme: light;
   font-family: var(--body-font);
   font-size: 13px;
   font-weight: 400;
@@ -12,49 +13,6 @@
   --footer-height: clamp(48px, 10dvh, 70px);
   --tear-mask-height: 20px;
   --header-footer-border: var(--surface0);
-}
-
-@media (max-width: 640px) {
-  .root {
-    --header-height: clamp(40px, 8.5dvh, 56px);
-    --footer-height: clamp(40px, 8.5dvh, 56px);
-  }
-}
-
-.dark {
-  color-scheme: dark;
-  --header-footer-border: var(--surface1);
-  --base: #2b2d31;
-  --mantle: #26272a;
-  --crust: #1f2023;
-  --text: #ecedee;
-  --subtext0: #c9cbcf;
-  --subtext1: #dedfe2;
-  --overlay0: #666a72;
-  --overlay1: #838891;
-  --overlay2: #b4b7bc;
-  --surface0: #303236;
-  --surface1: #393c41;
-  --surface2: #4d5057;
-  --rosewater: #d5b8a8;
-  --flamingo: #d2afaf;
-  --pink: #e69ba1;
-  --mauve: #c678dd;
-  --red: #e06c75;
-  --maroon: #e06c75;
-  --peach: #e5c07b;
-  --yellow: #e5c07b;
-  --green: #98c379;
-  --teal: #56b6c2;
-  --sky: #56b6c2;
-  --sapphire: #61afef;
-  --blue: #61afef;
-  --lavender: #c678dd;
-}
-
-.light,
-.root:not(.dark) {
-  color-scheme: light;
   --base: #fff;
   --mantle: #eff0f1;
   --crust: #e3e4e7;
@@ -83,35 +41,9 @@
   --lavender: #c678dd;
 }
 
-@media (prefers-color-scheme: dark) {
-  .root:not(.light) {
-    color-scheme: dark;
-    --header-footer-border: var(--surface1);
-    --base: #2b2d31;
-    --mantle: #26272a;
-    --crust: #1f2023;
-    --text: #ecedee;
-    --subtext0: #c9cbcf;
-    --subtext1: #dedfe2;
-    --overlay0: #666a72;
-    --overlay1: #838891;
-    --overlay2: #b4b7bc;
-    --surface0: #303236;
-    --surface1: #393c41;
-    --surface2: #4d5057;
-    --rosewater: #d5b8a8;
-    --flamingo: #d2afaf;
-    --pink: #e69ba1;
-    --mauve: #c678dd;
-    --red: #e06c75;
-    --maroon: #e06c75;
-    --peach: #e5c07b;
-    --yellow: #e5c07b;
-    --green: #98c379;
-    --teal: #56b6c2;
-    --sky: #56b6c2;
-    --sapphire: #61afef;
-    --blue: #61afef;
-    --lavender: #c678dd;
+@media (max-width: 640px) {
+  .root {
+    --header-height: clamp(40px, 8.5dvh, 56px);
+    --footer-height: clamp(40px, 8.5dvh, 56px);
   }
 }

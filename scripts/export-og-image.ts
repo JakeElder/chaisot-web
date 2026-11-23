@@ -10,11 +10,17 @@ export const OG_BACKGROUND_TILE_HEIGHT = 600;
 export const OG_LOCKUP_HEIGHT = 96;
 export const OG_LOCKUP_GAP = 21;
 export const OG_WEBP_QUALITY = 95;
+export const FAVICON_SIZES = [16, 32, 48] as const;
+export const FAVICON_PNG_SIZE = 64;
+export const FAVICON_RENDER_WIDTH = 512;
+export const FAVICON_PADDING = 2;
 
 const ICON_ASPECT_RATIO = 479.24 / 457.84;
 const WORDMARK_ASPECT_RATIO = 173.95 / 101.05;
 const JPEG_OUTPUT_PATH = resolve("src/assets/og/chaisot-og-v1.jpg");
 const WEBP_OUTPUT_PATH = resolve("src/assets/og/chaisot-og-v1.webp");
+const FAVICON_ICO_OUTPUT_PATH = resolve("public/favicon.ico");
+const FAVICON_PNG_OUTPUT_PATH = resolve("public/favicon.png");
 const ROOT = resolve(import.meta.dir, "..");
 const ASSETS = join(ROOT, "src/assets");
 
@@ -38,7 +44,15 @@ const iconPath = join(temporaryDirectory, "icon.png");
 const wordmarkPath = join(temporaryDirectory, "wordmark.png");
 const coloredIconPath = join(temporaryDirectory, "icon-colored.png");
 const coloredWordmarkPath = join(temporaryDirectory, "wordmark-colored.png");
+const faviconPath = join(temporaryDirectory, "favicon.png");
+const coloredFaviconPath = join(temporaryDirectory, "favicon-colored.png");
 const masterPath = join(temporaryDirectory, "master.png");
+const faviconOutputPaths = Object.fromEntries(
+  [...FAVICON_SIZES, FAVICON_PNG_SIZE].map((size) => [
+    size,
+    join(temporaryDirectory, `favicon-${size}.png`),
+  ]),
+) as Record<number, string>;
 
 try {
   run("magick", [
@@ -80,6 +94,15 @@ try {
     "+channel",
     coloredIconPath,
   ]);
+  run("rsvg-convert", [
+    "--format",
+    "png",
+    "--width",
+    String(FAVICON_RENDER_WIDTH),
+    "--output",
+    faviconPath,
+    join(ASSETS, "chaisot.svg"),
+  ]);
   run("magick", [
     wordmarkPath,
     "-channel",
@@ -90,6 +113,17 @@ try {
     "100",
     "+channel",
     coloredWordmarkPath,
+  ]);
+  run("magick", [
+    faviconPath,
+    "-channel",
+    "RGB",
+    "-fill",
+    "#393c41",
+    "-colorize",
+    "100",
+    "+channel",
+    coloredFaviconPath,
   ]);
 
   mkdirSync(dirname(WEBP_OUTPUT_PATH), { recursive: true });
@@ -131,8 +165,34 @@ try {
     String(OG_WEBP_QUALITY),
     WEBP_OUTPUT_PATH,
   ]);
+  for (const size of [...FAVICON_SIZES, FAVICON_PNG_SIZE]) {
+    run("magick", [
+      coloredFaviconPath,
+      "-resize",
+      `${size - FAVICON_PADDING * 2}x${size - FAVICON_PADDING * 2}`,
+      "-background",
+      "#fff",
+      "-gravity",
+      "center",
+      "-extent",
+      `${size}x${size}`,
+      faviconOutputPaths[size],
+    ]);
+  }
+  run("magick", [
+    ...FAVICON_SIZES.map((size) => faviconOutputPaths[size]),
+    FAVICON_ICO_OUTPUT_PATH,
+  ]);
+  run("magick", [
+    faviconOutputPaths[FAVICON_PNG_SIZE],
+    FAVICON_PNG_OUTPUT_PATH,
+  ]);
   console.log(`${JPEG_OUTPUT_PATH} (${OG_IMAGE_WIDTH}x${OG_IMAGE_HEIGHT})`);
   console.log(`${WEBP_OUTPUT_PATH} (${OG_IMAGE_WIDTH}x${OG_IMAGE_HEIGHT})`);
+  console.log(`${FAVICON_ICO_OUTPUT_PATH} (${FAVICON_SIZES.join(", ")})`);
+  console.log(
+    `${FAVICON_PNG_OUTPUT_PATH} (${FAVICON_PNG_SIZE}x${FAVICON_PNG_SIZE})`,
+  );
 } finally {
   rmSync(temporaryDirectory, { recursive: true, force: true });
 }
