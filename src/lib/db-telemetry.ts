@@ -95,10 +95,10 @@ export const registerPool = (pool: Pool, name: PoolName): void => {
 
 const meter = metrics.getMeter("chaisot-web");
 for (const [metric, read] of [
-  ["x_chaisot.pool.total", (pool: Pool) => pool.totalCount],
-  ["x_chaisot.pool.idle", (pool: Pool) => pool.idleCount],
-  ["x_chaisot.pool.waiting", (pool: Pool) => pool.waitingCount],
-  ["x_chaisot.pool.max", (pool: Pool) => pool.options.max ?? 0],
+  ["chaisot.pool.total", (pool: Pool) => pool.totalCount],
+  ["chaisot.pool.idle", (pool: Pool) => pool.idleCount],
+  ["chaisot.pool.waiting", (pool: Pool) => pool.waitingCount],
+  ["chaisot.pool.max", (pool: Pool) => pool.options.max ?? 0],
 ] as const) {
   meter.createObservableGauge(metric, { unit: "1" }).addCallback((result) => {
     for (const { name, pool } of pools) {

@@ -13,7 +13,7 @@ export const startEventLoopMetrics = (): void => {
   delay.enable();
   metrics
     .getMeter("chaisot-web")
-    .createObservableGauge("x_chaisot.event_loop.delay_ms", {
+    .createObservableGauge("chaisot.event_loop.delay_ms", {
       description: "Event-loop delay since the previous metric collection",
       unit: "ms",
     })
