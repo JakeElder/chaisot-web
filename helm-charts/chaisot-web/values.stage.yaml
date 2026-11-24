@@ -1,6 +1,6 @@
 # Stage-only values layered over values.yaml. stage.yml owns web/Storybook tags.
 image:
-  tag: "fd3b4bbb"
+  tag: "dc8805ef"
 
 ingress:
   host: stage.chaisot.com
@@ -16,7 +16,7 @@ otel:
 
 storybook:
   image:
-    tag: "fd3b4bbb"
+    tag: "dc8805ef"
 
 deliveryRelay:
   image:
