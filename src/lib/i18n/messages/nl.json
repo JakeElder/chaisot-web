@@ -23,7 +23,6 @@
   "verification-form.status.locked": "vergrendeld",
   "verification-form.status.verified": "gecontroleerd",
   "language-selector.trigger.aria": "Taal: {{language}}",
-  "language-selector.trigger.label": "Taal",
   "language-selector.action.close": "sluiten",
   "error-page.heading.server-overloaded": "server overbelast",
   "error-page.subheading.try-again-soon": "probeer het binnenkort opnieuw",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "CAP-verificatie mislukt",
   "failure.response.verification-failed": "verificatie mislukt",
   "get-involved.donate.action.copy": "kopiëren",
-  "get-involved.donate.status.copied": "gekopieerd"
+  "get-involved.donate.status.copied": "gekopieerd",
+  "language-selector.empty": "geen landen gevonden.",
+  "language-selector.search.label-current": "land / taal zoeken",
+  "language-selector.search.clear-aria": "zoekopdracht wissen"
 }

@@ -20,6 +20,12 @@
   cursor: pointer;
 }
 
+.label-icon {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
 .label-flag {
   display: block;
   width: 12px;
@@ -27,9 +33,66 @@
   image-rendering: pixelated;
 }
 
+.expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.search-field {
+  position: relative;
+  width: 100%;
+}
+
+.search {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-align: center;
+}
+
+.search::-webkit-search-cancel-button {
+  display: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search:focus-visible {
+  outline: none;
+  border-color: #fff;
+}
+
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  opacity: 1;
+}
+
 .options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 8px;
   width: 100%;
 }
@@ -37,19 +100,15 @@
 .option {
   box-sizing: border-box;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  gap: 8px;
   align-items: center;
   min-width: 0;
   padding: 8px 10px;
-  background: color-mix(in srgb, var(--text) 10%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 2px;
   color: inherit;
   font: inherit;
-  text-align: center;
+  text-align: left;
   text-decoration: none;
   cursor: pointer;
 }
@@ -62,12 +121,34 @@
   border-color: #fff;
 }
 
+.option-label {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.language {
+  color: var(--subtext0);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .option-flag {
   display: block;
-  flex: 0 0 12px;
-  width: 12px;
-  height: 9px;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 12px;
   image-rendering: pixelated;
+}
+
+.empty {
+  padding: 8px 10px;
+  color: var(--subtext0);
+  text-align: center;
 }
 
 @media (max-width: 640px) {

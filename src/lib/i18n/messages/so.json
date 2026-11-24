@@ -23,7 +23,6 @@
   "verification-form.status.locked": "waa la xiray",
   "verification-form.status.verified": "waa la xaqiijiyay",
   "language-selector.trigger.aria": "Luqadda: {{language}}",
-  "language-selector.trigger.label": "Luqadda",
   "language-selector.action.close": "xir",
   "error-page.heading.server-overloaded": "server-ku wuu culus yahay",
   "error-page.subheading.try-again-soon": "dhawaan mar kale isku day",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "xaqiijinta CAP way fashilantay",
   "failure.response.verification-failed": "xaqiijintu way fashilantay",
   "get-involved.donate.action.copy": "koobi",
-  "get-involved.donate.status.copied": "waa la koobiye"
+  "get-involved.donate.status.copied": "waa la koobiye",
+  "language-selector.empty": "wadan lama helin.",
+  "language-selector.search.label-current": "raadi wadan / luuqad",
+  "language-selector.search.clear-aria": "nadiifi raadinta"
 }

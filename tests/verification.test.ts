@@ -27,7 +27,9 @@ const SESSION_ID = "019a1f2e-0000-7e5f-8a9b-0c1d2e3f4a5b";
 const ADDRESS_ID = "019a1f2e-1111-7e5f-8a9b-0c1d2e3f4a5b";
 const EMAIL_ID = "019a1f2e-3333-7e5f-8a9b-0c1d2e3f4a5b";
 const ADDRESS = "jake@chaisot.test";
-const SUBJECTS: Record<"en" | "th", string> = {
+// email.ts resolves locales to the country-keyed template catalog
+const SUBJECTS: Record<string, string> = {
+  us: "verification code subject en",
   en: "verification code subject en",
   th: "verification code subject th",
 };
@@ -47,7 +49,7 @@ let verificationRows: {
   expiresAt: Date;
   consumedAt: Date | null;
 }[];
-let rendered: { code: string; locale: "en" | "th" }[];
+let rendered: { code: string; locale: string }[];
 let sends: { url: string; init: RequestInit }[];
 let sendRes: () => Response;
 let updateError: Error | null;
@@ -61,11 +63,9 @@ mock.module("../src/lib/config", () => ({
 }));
 mock.module("../src/lib/templates", () => ({
   templates: { "chaisot-verification-code": null },
-  getSubject: (_template: string, locale: "en" | "th") => SUBJECTS[locale],
-  render: (
-    _component: unknown,
-    props: { code: string; locale: "en" | "th" },
-  ) => {
+  getSubject: (_template: string, locale: string) =>
+    SUBJECTS[locale] ?? SUBJECTS.en,
+  render: (_component: unknown, props: { code: string; locale: string }) => {
     rendered.push(props);
     return Promise.resolve(`<html>code:${props.code}</html>`);
   },

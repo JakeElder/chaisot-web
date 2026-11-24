@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { localeOptions } from "../../../lib/i18n/locale-options";
 import { LanguageSelector } from "./LanguageSelector";
 
 const meta: Meta<typeof LanguageSelector> = {
@@ -10,18 +11,19 @@ const meta: Meta<typeof LanguageSelector> = {
 type Story = StoryObj<typeof LanguageSelector>;
 
 export const Default: Story = {
-  render: (args) => (
+  render: () => (
     <div style={{ padding: 40 }}>
-      <LanguageSelector {...args} />
+      <LanguageSelector locale="en" options={localeOptions} />
     </div>
   ),
 };
 
 export const ThaiSelected: Story = {
-  args: {
-    defaultLanguage: "th",
-  },
-  render: Default.render,
+  render: () => (
+    <div style={{ padding: 40 }}>
+      <LanguageSelector locale="th" options={localeOptions} />
+    </div>
+  ),
 };
 
 export default meta;

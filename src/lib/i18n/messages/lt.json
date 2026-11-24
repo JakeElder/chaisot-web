@@ -23,7 +23,6 @@
   "verification-form.status.locked": "užrakinta",
   "verification-form.status.verified": "patikrinta",
   "language-selector.trigger.aria": "Kalba: {{language}}",
-  "language-selector.trigger.label": "Kalba",
   "language-selector.action.close": "uždaryti",
   "error-page.heading.server-overloaded": "serveris perkrautas",
   "error-page.subheading.try-again-soon": "pabandykite greitai dar kartą",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "nepavyko patikrinti CAP",
   "failure.response.verification-failed": "patikrinimas nepavyko",
   "get-involved.donate.action.copy": "kopijuoti",
-  "get-involved.donate.status.copied": "nukopijuota"
+  "get-involved.donate.status.copied": "nukopijuota",
+  "language-selector.empty": "šalių nerasta.",
+  "language-selector.search.label-current": "ieškoti šalies / kalbos",
+  "language-selector.search.clear-aria": "išvalyti paiešką"
 }

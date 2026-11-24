@@ -23,7 +23,6 @@
   "verification-form.status.locked": "na'e tapuni",
   "verification-form.status.verified": "na'e fakapapau'i",
   "language-selector.trigger.aria": "Lea: {{language}}",
-  "language-selector.trigger.label": "Lea",
   "language-selector.action.close": "tapuni",
   "error-page.heading.server-overloaded": "'oku mamafa 'a e server",
   "error-page.subheading.try-again-soon": "toe fai 'aupito vave",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "na'e 'ikai lava 'a e fakapapau CAP",
   "failure.response.verification-failed": "na'e 'ikai lava 'a e fakapapau",
   "get-involved.donate.action.copy": "hiki",
-  "get-involved.donate.status.copied": "na'e hiki"
+  "get-involved.donate.status.copied": "na'e hiki",
+  "language-selector.empty": "ʻoku ʻikai ha fonua maʻu.",
+  "language-selector.search.label-current": "kumi fonua / lea",
+  "language-selector.search.clear-aria": "toʻo e kumi"
 }

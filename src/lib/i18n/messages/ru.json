@@ -23,7 +23,6 @@
   "verification-form.status.locked": "заблокировано",
   "verification-form.status.verified": "подтверждено",
   "language-selector.trigger.aria": "Язык: {{language}}",
-  "language-selector.trigger.label": "Язык",
   "language-selector.action.close": "закрыть",
   "error-page.heading.server-overloaded": "сервер перегружен",
   "error-page.subheading.try-again-soon": "попробуйте снова чуть позже",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "не удалось пройти проверку CAP",
   "failure.response.verification-failed": "не удалось пройти проверку",
   "get-involved.donate.action.copy": "копировать",
-  "get-involved.donate.status.copied": "скопировано"
+  "get-involved.donate.status.copied": "скопировано",
+  "language-selector.empty": "страны не найдены.",
+  "language-selector.search.label-current": "поиск страны / языка",
+  "language-selector.search.clear-aria": "очистить поиск"
 }

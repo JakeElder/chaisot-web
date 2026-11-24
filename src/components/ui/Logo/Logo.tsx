@@ -1,15 +1,5 @@
-import type { SVGProps } from "react";
+import css from "./Logo.module.css";
 
-export const Logo = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    viewBox="0 0 16 24"
-    fill="currentColor"
-    role="img"
-    aria-label="chaisot"
-    {...props}
-  >
-    <text x="0" y="19" fontFamily="system-ui" fontSize="20" fontWeight="700">
-      c
-    </text>
-  </svg>
+export const Logo = () => (
+  <span className={css["logo"]} role="img" aria-label="chaisot" />
 );

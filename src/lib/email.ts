@@ -4,6 +4,20 @@ import { defaultLocale, type Locale } from "./i18n/messages";
 import { OUTBOUND_REQUEST_TIMEOUT_MS } from "./outbound";
 import { getSubject, render, templates } from "./templates";
 
+// The email-templates chaisot catalog is country-keyed; resolve each locale
+// to the country whose entry carries its language.
+const catalogCountry = (locale: Locale): string => {
+  const region = locale.split("-")[1];
+  if (region) {
+    return region.toLowerCase();
+  }
+  try {
+    return new Intl.Locale(locale).maximize().region?.toLowerCase() ?? locale;
+  } catch {
+    return locale;
+  }
+};
+
 /** Pure transport to infra-mail-producer. `/send` accepts fully rendered HTML
  * plus an optional webhook tag and rejects unknown fields, so the body stays exact. */
 export class Email {
@@ -50,13 +64,14 @@ export class Email {
     tag: string,
     locale: Locale = defaultLocale,
   ): Promise<void> {
+    const country = catalogCountry(locale);
     const html = await render(templates["chaisot-verification-code"], {
       code,
-      locale,
+      locale: country,
     });
     await Email.send({
       to,
-      subject: getSubject("chaisot-verification-code", locale),
+      subject: getSubject("chaisot-verification-code", country),
       html,
       tag,
     });

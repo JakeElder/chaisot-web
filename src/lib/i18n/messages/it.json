@@ -23,7 +23,6 @@
   "verification-form.status.locked": "bloccato",
   "verification-form.status.verified": "verificato",
   "language-selector.trigger.aria": "Lingua: {{language}}",
-  "language-selector.trigger.label": "Lingua",
   "language-selector.action.close": "chiudi",
   "error-page.heading.server-overloaded": "server sovraccarico",
   "error-page.subheading.try-again-soon": "riprova presto",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "verifica CAP non riuscita",
   "failure.response.verification-failed": "verifica non riuscita",
   "get-involved.donate.action.copy": "copia",
-  "get-involved.donate.status.copied": "copiato"
+  "get-involved.donate.status.copied": "copiato",
+  "language-selector.empty": "nessun paese trovato.",
+  "language-selector.search.label-current": "cerca paese / lingua",
+  "language-selector.search.clear-aria": "cancella la ricerca"
 }

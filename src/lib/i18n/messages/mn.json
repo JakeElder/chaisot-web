@@ -23,7 +23,6 @@
   "verification-form.status.locked": "түгжигдсэн",
   "verification-form.status.verified": "баталгаажлаа",
   "language-selector.trigger.aria": "Хэл: {{language}}",
-  "language-selector.trigger.label": "Хэл",
   "language-selector.action.close": "хаах",
   "error-page.heading.server-overloaded": "сервер ачаалал ихтэй байна",
   "error-page.subheading.try-again-soon": "удгүй дахин оролдоно уу",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "CAP баталгаажуулалт амжилтгүй боллоо",
   "failure.response.verification-failed": "баталгаажуулалт амжилтгүй боллоо",
   "get-involved.donate.action.copy": "хуулах",
-  "get-involved.donate.status.copied": "хуулсан"
+  "get-involved.donate.status.copied": "хуулсан",
+  "language-selector.empty": "улс олдсонгүй.",
+  "language-selector.search.label-current": "улс / хэл хайх",
+  "language-selector.search.clear-aria": "хайлтыг цэвэрлэх"
 }

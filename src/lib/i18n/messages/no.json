@@ -23,7 +23,6 @@
   "verification-form.status.locked": "låst",
   "verification-form.status.verified": "verifisert",
   "language-selector.trigger.aria": "Språk: {{language}}",
-  "language-selector.trigger.label": "Språk",
   "language-selector.action.close": "lukk",
   "error-page.heading.server-overloaded": "serveren er overbelastet",
   "error-page.subheading.try-again-soon": "prøv igjen snart",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "CAP-verifisering feilet",
   "failure.response.verification-failed": "verifisering feilet",
   "get-involved.donate.action.copy": "kopier",
-  "get-involved.donate.status.copied": "kopiert"
+  "get-involved.donate.status.copied": "kopiert",
+  "language-selector.empty": "ingen land funnet.",
+  "language-selector.search.label-current": "søk land / språk",
+  "language-selector.search.clear-aria": "tøm søket"
 }

@@ -23,7 +23,6 @@
   "verification-form.status.locked": "læst",
   "verification-form.status.verified": "staðfest",
   "language-selector.trigger.aria": "Tungumál: {{language}}",
-  "language-selector.trigger.label": "Tungumál",
   "language-selector.action.close": "loka",
   "error-page.heading.server-overloaded": "þjónn er ofhlaðinn",
   "error-page.subheading.try-again-soon": "reyndu aftur fljótlega",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "CAP-staðfesting mistókst",
   "failure.response.verification-failed": "staðfesting mistókst",
   "get-involved.donate.action.copy": "afrita",
-  "get-involved.donate.status.copied": "afritað"
+  "get-involved.donate.status.copied": "afritað",
+  "language-selector.empty": "engin lönd fundust.",
+  "language-selector.search.label-current": "leita að landi / tungumáli",
+  "language-selector.search.clear-aria": "hreinsa leit"
 }

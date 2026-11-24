@@ -4,13 +4,15 @@ import { LocaleSelector } from "../components/client/LocaleSelector";
 import { EmailCollector } from "../components/server/EmailCollector";
 import { Page, VideoLoop } from "../components/ui";
 import { config } from "../lib/config";
-import { getLocale } from "../lib/i18n/request";
+import { localeOptions } from "../lib/i18n/locale-options";
+import { getCountry, getLocale } from "../lib/i18n/request";
 
 /** Dynamic rendering streams the shell before email hydration resolves. */
 export const getConfig = () => ({ render: "dynamic" as const });
 
 export default async function HomePage() {
   const locale = getLocale();
+  const country = getCountry();
 
   return (
     <Page.Root>
@@ -28,7 +30,11 @@ export default async function HomePage() {
           </Page.EmailCollector>
           <Page.Hr />
           <Page.LanguageSelector>
-            <LocaleSelector locale={locale} />
+            <LocaleSelector
+              locale={locale}
+              options={localeOptions}
+              country={country}
+            />
           </Page.LanguageSelector>
         </Page.Content>
       </Page.Body>

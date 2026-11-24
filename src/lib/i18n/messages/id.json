@@ -23,7 +23,6 @@
   "verification-form.status.locked": "terkunci",
   "verification-form.status.verified": "terverifikasi",
   "language-selector.trigger.aria": "Bahasa: {{language}}",
-  "language-selector.trigger.label": "Bahasa",
   "language-selector.action.close": "tutup",
   "error-page.heading.server-overloaded": "server kelebihan beban",
   "error-page.subheading.try-again-soon": "coba lagi sebentar lagi",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "verifikasi CAP gagal",
   "failure.response.verification-failed": "verifikasi gagal",
   "get-involved.donate.action.copy": "salin",
-  "get-involved.donate.status.copied": "tersalin"
+  "get-involved.donate.status.copied": "tersalin",
+  "language-selector.empty": "tidak ada negara ditemukan.",
+  "language-selector.search.label-current": "cari negara / bahasa",
+  "language-selector.search.clear-aria": "bersihkan pencarian"
 }

@@ -51,12 +51,6 @@
   color: var(--subtext0);
 }
 
-.logo > svg {
-  display: block;
-  width: 96px;
-  height: auto;
-}
-
 .body {
   margin: 0;
   color: var(--text);

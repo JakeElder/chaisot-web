@@ -23,7 +23,6 @@
   "verification-form.status.locked": "ถูกล็อก",
   "verification-form.status.verified": "ยืนยันแล้ว",
   "language-selector.trigger.aria": "ภาษา: {{language}}",
-  "language-selector.trigger.label": "ภาษา:",
   "language-selector.action.close": "ปิด",
   "error-page.heading.server-overloaded": "เซิร์ฟเวอร์ทำงานหนักเกินไป",
   "error-page.subheading.try-again-soon": "ลองใหม่อีกครั้งเร็ว ๆ นี้",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "ยืนยัน CAP ไม่สำเร็จ",
   "failure.response.verification-failed": "ยืนยันไม่สำเร็จ",
   "get-involved.donate.action.copy": "คัดลอก",
-  "get-involved.donate.status.copied": "คัดลอกแล้ว"
+  "get-involved.donate.status.copied": "คัดลอกแล้ว",
+  "language-selector.empty": "ไม่พบประเทศที่ค้นหา",
+  "language-selector.search.label-current": "ค้นหาประเทศ / ภาษา",
+  "language-selector.search.clear-aria": "ล้างคำค้นหา"
 }

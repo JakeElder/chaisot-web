@@ -23,7 +23,6 @@
   "verification-form.status.locked": "bloke",
   "verification-form.status.verified": "verifye",
   "language-selector.trigger.aria": "Lang: {{language}}",
-  "language-selector.trigger.label": "Lang",
   "language-selector.action.close": "fèmen",
   "error-page.heading.server-overloaded": "sèvè a twò chaje",
   "error-page.subheading.try-again-soon": "eseye ankò byen vit",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "verifikasyon CAP la echwe",
   "failure.response.verification-failed": "verifikasyon an echwe",
   "get-involved.donate.action.copy": "kopye",
-  "get-involved.donate.status.copied": "kopye"
+  "get-involved.donate.status.copied": "kopye",
+  "language-selector.empty": "pa jwenn okenn peyi.",
+  "language-selector.search.label-current": "rechèchi peyi / lang",
+  "language-selector.search.clear-aria": "efase rechèch la"
 }

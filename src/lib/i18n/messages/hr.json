@@ -23,7 +23,6 @@
   "verification-form.status.locked": "zaključan",
   "verification-form.status.verified": "verificiran",
   "language-selector.trigger.aria": "Jezik: {{language}}",
-  "language-selector.trigger.label": "Jezik",
   "language-selector.action.close": "zatvori",
   "error-page.heading.server-overloaded": "poslužitelj je preopterećen",
   "error-page.subheading.try-again-soon": "pokušajte uskoro ponovno",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "cap verifikacija nije uspjela",
   "failure.response.verification-failed": "verifikacija nije uspjela",
   "get-involved.donate.action.copy": "kopiraj",
-  "get-involved.donate.status.copied": "kopirano"
+  "get-involved.donate.status.copied": "kopirano",
+  "language-selector.empty": "nema pronađenih država.",
+  "language-selector.search.label-current": "traži državu / jezik",
+  "language-selector.search.clear-aria": "očisti pretragu"
 }

@@ -23,7 +23,6 @@
   "verification-form.status.locked": "msakkra",
   "verification-form.status.verified": "vverifikat",
   "language-selector.trigger.aria": "Lingwa: {{language}}",
-  "language-selector.trigger.label": "Lingwa",
   "language-selector.action.close": "agħlaq",
   "error-page.heading.server-overloaded": "is-server mgħobbi",
   "error-page.subheading.try-again-soon": "erġa' pprova dalwaqt",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "verifikazzjoni CAP falliet",
   "failure.response.verification-failed": "verifikazzjoni falliet",
   "get-involved.donate.action.copy": "ikkopja",
-  "get-involved.donate.status.copied": "ikkopjat"
+  "get-involved.donate.status.copied": "ikkopjat",
+  "language-selector.empty": "ma nstabux pajjiżi.",
+  "language-selector.search.label-current": "fittex pajjiż / lingwa",
+  "language-selector.search.clear-aria": "neħħi t-tfittxija"
 }

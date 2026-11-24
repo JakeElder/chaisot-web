@@ -23,7 +23,6 @@
   "verification-form.status.locked": "voahidy",
   "verification-form.status.verified": "voamarina",
   "language-selector.trigger.aria": "Fiteny: {{language}}",
-  "language-selector.trigger.label": "Fiteny",
   "language-selector.action.close": "hidio",
   "error-page.heading.server-overloaded": "be entana ny mpizara",
   "error-page.subheading.try-again-soon": "andramo indray rehefa afaka kelikely",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "tsy nahomby ny fanamarinana CAP",
   "failure.response.verification-failed": "tsy nahomby ny fanamarinana",
   "get-involved.donate.action.copy": "adikao",
-  "get-involved.donate.status.copied": "voaadika"
+  "get-involved.donate.status.copied": "voaadika",
+  "language-selector.empty": "tsy hita ireo firenena.",
+  "language-selector.search.label-current": "hitady firenena / fiteny",
+  "language-selector.search.clear-aria": "fafao ny fikarohana"
 }

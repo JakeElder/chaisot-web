@@ -23,7 +23,6 @@
   "verification-form.status.locked": "lukittu",
   "verification-form.status.verified": "vahvistettu",
   "language-selector.trigger.aria": "Kieli: {{language}}",
-  "language-selector.trigger.label": "Kieli",
   "language-selector.action.close": "sulje",
   "error-page.heading.server-overloaded": "palvelin on ylikuormittunut",
   "error-page.subheading.try-again-soon": "yritä pian uudelleen",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "CAP-varmennus epäonnistui",
   "failure.response.verification-failed": "varmennus epäonnistui",
   "get-involved.donate.action.copy": "kopioi",
-  "get-involved.donate.status.copied": "kopioitu"
+  "get-involved.donate.status.copied": "kopioitu",
+  "language-selector.empty": "maita ei löytynyt.",
+  "language-selector.search.label-current": "hae maata / kieltä",
+  "language-selector.search.clear-aria": "tyhjennä haku"
 }

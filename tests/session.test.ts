@@ -186,11 +186,11 @@ describe("Session.ensure", () => {
     selectResult = [
       { id: VALID_ID, expiresAt: new Date(Date.now() + 60_000), locale: "en" },
     ];
-    expect(await Session.ensure(appDb, VALID_ID, "cy")).toEqual({
+    expect(await Session.ensure(appDb, VALID_ID, "el-CY")).toEqual({
       id: VALID_ID,
-      locale: "cy",
+      locale: "el-CY",
     });
-    expect(updatedLocales).toEqual(["cy"]);
+    expect(updatedLocales).toEqual(["el-CY"]);
     expect(inserted).toHaveLength(0);
   });
 
@@ -234,7 +234,7 @@ describe("session middleware", () => {
         cookie: `chaisot_locale=cy; ${Session.COOKIE}=${VALID_ID}`,
       },
     });
-    expect(await fromCookie.json()).toEqual({ id: VALID_ID, locale: "cy" });
+    expect(await fromCookie.json()).toEqual({ id: VALID_ID, locale: "el-CY" });
 
     const fromHeader = await app.request("/api/email-events", {
       headers: { "accept-language": "th-TH,th;q=0.9" },

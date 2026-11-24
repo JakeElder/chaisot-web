@@ -1,10 +1,12 @@
 "use client";
 
-import flagCatalog from "pixel-flags/flags.json" with { type: "json" };
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { getLanguageNames } from "./languageNames";
+import earthIconUrl from "../../../assets/icons/earth.svg?url&no-inline";
+import xIconUrl from "../../../assets/icons/x.svg?url&no-inline";
+import type { LocaleOption } from "../../../lib/i18n/locale-options";
+import type { Locale } from "../../../lib/i18n/messages";
 import css from "./LanguageSelector.module.css";
 
 const flagUrls = import.meta.glob<string>(
@@ -16,45 +18,54 @@ const flagUrls = import.meta.glob<string>(
   },
 );
 
-export type LanguageOption = {
-  code: string;
-  slug?: string;
-  nativeName: string;
-  englishName: string;
-  flag: string;
-};
-
-export const defaultLanguages: LanguageOption[] = flagCatalog.flags.map(
-  ({ code, name, slug }) => {
-    const names = getLanguageNames(code, slug);
-    return {
-      code: slug === "gb-united-kingdom" ? "en" : (code ?? slug),
-      slug,
-      nativeName: names.nativeName ?? name,
-      englishName: names.englishName ?? name,
-      flag: flagUrls[`/node_modules/pixel-flags/svg/${slug}.svg`],
-    };
-  },
-);
+const flagUrl = (slug: string) =>
+  flagUrls[`/node_modules/pixel-flags/svg/${slug}.svg`];
 
 type LanguageSelectorProps = {
-  languages?: LanguageOption[];
-  defaultLanguage?: string;
+  locale: Locale;
+  options: LocaleOption[];
+  country?: string;
 };
 
 export const LanguageSelector = ({
-  languages = defaultLanguages,
-  defaultLanguage = "en",
+  locale,
+  options,
+  country,
 }: LanguageSelectorProps) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  // The persisted pair wins; header-detected locales fall back to the emblem.
   const selected =
-    languages.find((language) => language.code === defaultLanguage) ??
-    languages[0];
+    options.find(
+      (option) => option.locale === locale && option.country === country,
+    ) ??
+    options.find((option) => option.emblematic && option.locale === locale) ??
+    options.find((option) => option.locale === locale) ??
+    options[0];
+
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const visibleOptions = useMemo(
+    () =>
+      options.filter((option) =>
+        `${option.countryName} ${option.locale} ${option.nativeName} ${option.englishName}`
+          .toLocaleLowerCase()
+          .includes(normalizedQuery),
+      ),
+    [options, normalizedQuery],
+  );
 
   if (!selected) {
     return null;
   }
+
+  const toggleOpen = () =>
+    setOpen((current) => {
+      if (current) {
+        setQuery("");
+      }
+      return !current;
+    });
 
   return (
     <div className={css["root"]}>
@@ -67,47 +78,87 @@ export const LanguageSelector = ({
           language: selected.englishName,
         })}
         data-testid="language-selector"
-        onClick={() => setOpen((current) => !current)}
+        onClick={toggleOpen}
       >
-        <span>
-          {t("language-selector.trigger.label")}: {selected.nativeName}
-        </span>
+        <img
+          className={css["label-icon"]}
+          src={earthIconUrl}
+          width={12}
+          height={12}
+          alt=""
+        />
         <img
           className={css["label-flag"]}
-          src={selected.flag}
+          src={flagUrl(selected.flagSlug)}
           width={12}
           height={9}
           alt=""
         />
+        <span>{selected.nativeName}</span>
       </button>
       {open && (
         <div
           id="language-options"
-          className={css["options"]}
+          className={css["expanded"]}
           data-testid="language-options"
         >
-          {languages.map((language) => (
-            <a
-              className={css["option"]}
-              key={language.slug ?? language.code}
-              href={`?lang=${encodeURIComponent(language.code)}`}
-              aria-current={
-                language.code === selected.code ? "true" : undefined
-              }
-              data-testid={`language-option-${language.slug ?? language.code}`}
-            >
-              <img
-                className={css["option-flag"]}
-                src={language.flag}
-                width={12}
-                height={9}
-                alt=""
-              />
-              <span>{language.nativeName}</span>
-            </a>
-          ))}
+          <div className={css["search-field"]}>
+            <input
+              className={css["search"]}
+              type="search"
+              placeholder={t("language-selector.search.label-current")}
+              aria-label={t("language-selector.search.label-current")}
+              autoComplete="off"
+              spellCheck={false}
+              autoFocus
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            {query ? (
+              <button
+                className={css["search-clear"]}
+                type="button"
+                aria-label={t("language-selector.search.clear-aria")}
+                onClick={() => {
+                  setQuery("");
+                }}
+              >
+                <img src={xIconUrl} width={12} height={12} alt="" />
+              </button>
+            ) : null}
+          </div>
+          <div className={css["options"]}>
+            {visibleOptions.map((option) => (
+              <a
+                className={css["option"]}
+                key={option.slug}
+                href={`?lang=${encodeURIComponent(option.locale)}&country=${encodeURIComponent(option.country)}`}
+                aria-current={
+                  option.slug === selected.slug ? "true" : undefined
+                }
+                data-testid={`language-option-${option.slug}`}
+              >
+                <img
+                  className={css["option-flag"]}
+                  src={flagUrl(option.flagSlug)}
+                  width={16}
+                  height={12}
+                  alt=""
+                />
+                <span className={css["option-label"]}>
+                  <span>{option.countryName}</span>
+                  <span className={css["language"]}>{option.nativeName}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+          {visibleOptions.length === 0 ? (
+            <span className={css["empty"]}>{t("language-selector.empty")}</span>
+          ) : null}
         </div>
       )}
     </div>
   );
 };
+
+export type { LocaleOption };

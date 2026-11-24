@@ -23,7 +23,6 @@
   "verification-form.status.locked": "bloklandi",
   "verification-form.status.verified": "tasdiqlandi",
   "language-selector.trigger.aria": "Til: {{language}}",
-  "language-selector.trigger.label": "Til",
   "language-selector.action.close": "yopish",
   "error-page.heading.server-overloaded": "server haddan tashqari yuklangan",
   "error-page.subheading.try-again-soon": "tez orada qayta urinib ko'ring",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "CAP tekshiruvi muvaffaqiyatsiz",
   "failure.response.verification-failed": "tekshiruv muvaffaqiyatsiz",
   "get-involved.donate.action.copy": "nusxalash",
-  "get-involved.donate.status.copied": "nusxalandi"
+  "get-involved.donate.status.copied": "nusxalandi",
+  "language-selector.empty": "davlat topilmadi.",
+  "language-selector.search.label-current": "davlat / til qidirish",
+  "language-selector.search.clear-aria": "qidiruvni tozalash"
 }

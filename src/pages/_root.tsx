@@ -7,6 +7,7 @@ import ogImageWebp from "../assets/og/chaisot-og-v1.webp?url&no-inline";
 import { GlobalErrorBoundary } from "../components/client/GlobalErrorBoundary";
 import { I18nProvider } from "../components/I18nProvider";
 import ThemeProvider from "../components/ui/ThemeProvider";
+import { htmlLang } from "../lib/i18n/locale-options";
 import { messages } from "../lib/i18n/messages";
 import { getLocale } from "../lib/i18n/request";
 
@@ -20,7 +21,7 @@ const imageAlt = "Chaisot icon and wordmark";
 export default function RootElement({ children }: { children: ReactNode }) {
   const locale = getLocale();
   return (
-    <html lang={locale}>
+    <html lang={htmlLang(locale)}>
       <head>
         <title>Chaisot</title>
         <meta charSet="utf-8" />

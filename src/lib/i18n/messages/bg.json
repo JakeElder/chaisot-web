@@ -23,7 +23,6 @@
   "verification-form.status.locked": "заключен",
   "verification-form.status.verified": "потвърден",
   "language-selector.trigger.aria": "Език: {{language}}",
-  "language-selector.trigger.label": "Език",
   "language-selector.action.close": "затвори",
   "error-page.heading.server-overloaded": "претоварен сървър",
   "error-page.subheading.try-again-soon": "опитайте отново скоро",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "неуспешна CAP проверка",
   "failure.response.verification-failed": "неуспешна проверка",
   "get-involved.donate.action.copy": "копирай",
-  "get-involved.donate.status.copied": "копирано"
+  "get-involved.donate.status.copied": "копирано",
+  "language-selector.empty": "не са намерени държави.",
+  "language-selector.search.label-current": "търсене на държава / език",
+  "language-selector.search.clear-aria": "изчисти търсенето"
 }

@@ -23,7 +23,6 @@
   "verification-form.status.locked": "zárolva",
   "verification-form.status.verified": "ellenőrizve",
   "language-selector.trigger.aria": "Nyelv: {{language}}",
-  "language-selector.trigger.label": "Nyelv",
   "language-selector.action.close": "bezárás",
   "error-page.heading.server-overloaded": "a szerver túlterhelt",
   "error-page.subheading.try-again-soon": "próbálja újra hamarosan",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "CAP-ellenőrzés sikertelen",
   "failure.response.verification-failed": "ellenőrzés sikertelen",
   "get-involved.donate.action.copy": "másolás",
-  "get-involved.donate.status.copied": "kimásolva"
+  "get-involved.donate.status.copied": "kimásolva",
+  "language-selector.empty": "nem található ország.",
+  "language-selector.search.label-current": "ország / nyelv keresése",
+  "language-selector.search.clear-aria": "keresés törlése"
 }

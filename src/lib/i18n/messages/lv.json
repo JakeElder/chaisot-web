@@ -23,7 +23,6 @@
   "verification-form.status.locked": "bloķēts",
   "verification-form.status.verified": "verificēts",
   "language-selector.trigger.aria": "Valoda: {{language}}",
-  "language-selector.trigger.label": "Valoda",
   "language-selector.action.close": "aizvērt",
   "error-page.heading.server-overloaded": "serveris pārslogots",
   "error-page.subheading.try-again-soon": "drīzumā mēģiniet vēlreiz",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "CAP verificēšana neizdevās",
   "failure.response.verification-failed": "verificēšana neizdevās",
   "get-involved.donate.action.copy": "kopēt",
-  "get-involved.donate.status.copied": "nokopēts"
+  "get-involved.donate.status.copied": "nokopēts",
+  "language-selector.empty": "valstis nav atrastas.",
+  "language-selector.search.label-current": "meklēt valsti / valodu",
+  "language-selector.search.clear-aria": "notīrīt meklēšanu"
 }

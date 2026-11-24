@@ -1,0 +1,9 @@
+.logo {
+  display: block;
+  width: 96px;
+  height: auto;
+  aspect-ratio: 479.01 / 457.67;
+  background: currentColor;
+  -webkit-mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
+  mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
+}

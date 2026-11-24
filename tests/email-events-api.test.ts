@@ -396,12 +396,12 @@ describe("GET /api/email-events", () => {
   });
 
   test("creates a missing session with the detected request locale", async () => {
-    const res = await runWithSession({ id: undefined, locale: "cy" }, () =>
+    const res = await runWithSession({ id: undefined, locale: "el-CY" }, () =>
       GET(new Request("http://test/api/email-events")),
     );
     expect(res.status).toBe(200);
     expect(sessionInserts).toHaveLength(1);
-    expect(sessionInserts[0]).toMatchObject({ locale: "cy" });
+    expect(sessionInserts[0]).toMatchObject({ locale: "el-CY" });
     await res.body?.cancel();
   });
 

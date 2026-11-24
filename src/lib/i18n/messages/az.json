@@ -23,7 +23,6 @@
   "verification-form.status.locked": "bloklandı",
   "verification-form.status.verified": "təsdiqləndi",
   "language-selector.trigger.aria": "Dil: {{language}}",
-  "language-selector.trigger.label": "Dil",
   "language-selector.action.close": "bağla",
   "error-page.heading.server-overloaded": "server yüklənib",
   "error-page.subheading.try-again-soon": "tezliklə yenidən cəhd edin",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "cap yoxlaması alınmadı",
   "failure.response.verification-failed": "yoxlama alınmadı",
   "get-involved.donate.action.copy": "köçür",
-  "get-involved.donate.status.copied": "köçürüldü"
+  "get-involved.donate.status.copied": "köçürüldü",
+  "language-selector.empty": "ölkə tapılmadı.",
+  "language-selector.search.label-current": "ölkə / dil axtar",
+  "language-selector.search.clear-aria": "axtarışı təmizlə"
 }

@@ -23,7 +23,6 @@
   "verification-form.status.locked": "uzamknuté",
   "verification-form.status.verified": "overený",
   "language-selector.trigger.aria": "Jazyk: {{language}}",
-  "language-selector.trigger.label": "Jazyk",
   "language-selector.action.close": "zavrieť",
   "error-page.heading.server-overloaded": "server je preťažený",
   "error-page.subheading.try-again-soon": "skúste to čoskoro znova",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "overenie CAP zlyhalo",
   "failure.response.verification-failed": "overenie zlyhalo",
   "get-involved.donate.action.copy": "kopírovať",
-  "get-involved.donate.status.copied": "skopírované"
+  "get-involved.donate.status.copied": "skopírované",
+  "language-selector.empty": "žiadne krajiny nenájdené.",
+  "language-selector.search.label-current": "hľadať krajinu / jazyk",
+  "language-selector.search.clear-aria": "vymazať hľadanie"
 }

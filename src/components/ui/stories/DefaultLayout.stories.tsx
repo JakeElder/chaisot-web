@@ -3,7 +3,8 @@ import { type ChangeEvent, type SubmitEvent, useEffect, useState } from "react";
 
 import logoUrl from "../../../assets/logo/variants/triple-light-grain@2x.png?url";
 import videoUrl from "../../../assets/videos/loop.mp4?url&no-inline";
-import { type Locale, locales, messages } from "../../../lib/i18n/messages";
+import { localeOptions } from "../../../lib/i18n/locale-options";
+import { type Locale, messages } from "../../../lib/i18n/messages";
 import { I18nProvider } from "../../I18nProvider";
 import { Page, VideoLoop } from "..";
 import type {
@@ -12,12 +13,9 @@ import type {
   ServerFormError,
 } from "../EmailCollector";
 import * as EmailCollector from "../EmailCollector";
-import { defaultLanguages, LanguageSelector } from "../LanguageSelector";
+import { LanguageSelector } from "../LanguageSelector";
 
 const noop = () => {};
-const supportedLanguages = defaultLanguages.filter((language) =>
-  locales.includes(language.code as Locale),
-);
 const field = (
   name: string,
   value: string,
@@ -150,10 +148,7 @@ const DefaultLayout = ({
             </Page.EmailCollector>
             <Page.Hr />
             <Page.LanguageSelector>
-              <LanguageSelector
-                languages={supportedLanguages}
-                defaultLanguage={locale}
-              />
+              <LanguageSelector locale={locale} options={localeOptions} />
             </Page.LanguageSelector>
             {Array.from({ length: debugBoxCount }, (_, index) => (
               <div

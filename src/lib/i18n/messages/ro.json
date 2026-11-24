@@ -23,7 +23,6 @@
   "verification-form.status.locked": "blocat",
   "verification-form.status.verified": "verificat",
   "language-selector.trigger.aria": "Limbă: {{language}}",
-  "language-selector.trigger.label": "Limbă",
   "language-selector.action.close": "închide",
   "error-page.heading.server-overloaded": "server supraîncărcat",
   "error-page.subheading.try-again-soon": "încearcă din nou în curând",
@@ -32,5 +31,8 @@
   "failure.response.cap-verification-failed": "verificarea CAP a eșuat",
   "failure.response.verification-failed": "verificarea a eșuat",
   "get-involved.donate.action.copy": "copiază",
-  "get-involved.donate.status.copied": "copiat"
+  "get-involved.donate.status.copied": "copiat",
+  "language-selector.empty": "nu s-au găsit țări.",
+  "language-selector.search.label-current": "caută țară / limbă",
+  "language-selector.search.clear-aria": "șterge căutarea"
 }
