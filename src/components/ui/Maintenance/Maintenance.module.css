@@ -1,0 +1,37 @@
+.root {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  background: var(--base) url("../../../assets/bg-lab/bg-4x5.jpg") repeat;
+  background-size: 480px 600px;
+}
+
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo,
+.wordmark {
+  display: block;
+  width: auto;
+  height: clamp(48px, 8dvh, 64px);
+}
+
+.logo {
+  aspect-ratio: 479.24 / 457.84;
+  background: var(--overlay2);
+  -webkit-mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
+  mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
+}
+
+.wordmark {
+  aspect-ratio: 173.95 / 101.05;
+  background: var(--subtext0);
+  -webkit-mask: url("../../../assets/wordmark.svg") center / contain no-repeat;
+  mask: url("../../../assets/wordmark.svg") center / contain no-repeat;
+}

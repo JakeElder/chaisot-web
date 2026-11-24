@@ -7,5 +7,7 @@ export default defineConfig({
   dialect: "postgresql",
   schema: "./src/lib/db/schema.ts",
   out: "./drizzle",
+  // PostgreSQL owns these statistics views; they are not application schema.
+  tablesFilter: ["!pg_stat_statements", "!pg_stat_statements_info"],
   dbCredentials: { url: process.env.PG_DSN! },
 });

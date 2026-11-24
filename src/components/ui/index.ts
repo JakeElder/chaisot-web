@@ -7,6 +7,7 @@ export { CollectorStatus } from "./CollectorStatus";
 export { ChaisotSign } from "./ChaisotSign";
 export { EmailInput } from "./EmailInput";
 export { MessageBox } from "./MessageBox";
+export { Maintenance } from "./Maintenance";
 export { VerificationInput } from "./VerificationInput";
 export { VerificationResend } from "./VerificationResend";
 export { VideoLoop } from "./VideoLoop";
