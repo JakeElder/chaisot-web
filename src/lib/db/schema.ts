@@ -12,6 +12,12 @@ import {
 
 import type { Locale } from "../i18n/messages";
 
+/** The hit-count row is a periodically refreshed mirror of the Valkey total. */
+export const appState = pgTable("app_state", {
+  id: text("id").primaryKey(),
+  value: integer("value"),
+});
+
 /** Durable sessions are minted or adopted by session-requiring endpoints.
  * Database-generated uuidv7 ids (Postgres 18) keep primary-key inserts append-mostly. */
 export const sessions = pgTable("sessions", {

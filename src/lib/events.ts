@@ -93,6 +93,11 @@ export const EVENTS = {
     message: "counter flush failed",
     payload: {} as { err: string; batch: number },
   },
+  "counter.mirror.failed": {
+    level: "error",
+    message: "counter mirror failed",
+    payload: {} as { operation: string; err: string },
+  },
   /** The dedicated LISTEN connection failed or could not be established. */
   "database.listener.failed": {
     level: "error",
