@@ -88,21 +88,40 @@ export const instrumentPool = (pool: Pool, name: PoolName): void => {
   } as unknown as Pool["connect"];
 };
 
-const pools: { name: PoolName; pool: Pool }[] = [];
+type PoolTelemetryState = {
+  pools: Map<PoolName, Pool>;
+  started: boolean;
+};
+const POOL_TELEMETRY_KEY = Symbol.for("chaisot.db.pool-telemetry");
+const processPoolTelemetry = globalThis as typeof globalThis & {
+  [POOL_TELEMETRY_KEY]?: PoolTelemetryState;
+};
+// Preload and Waku bundle load separate copies; globalThis shares pools and startup.
+const telemetry = (processPoolTelemetry[POOL_TELEMETRY_KEY] ??= {
+  pools: new Map(),
+  started: false,
+});
+
 export const registerPool = (pool: Pool, name: PoolName): void => {
-  pools.push({ name, pool });
+  telemetry.pools.set(name, pool);
 };
 
-const meter = metrics.getMeter("chaisot-web");
-for (const [metric, read] of [
-  ["chaisot.pool.total", (pool: Pool) => pool.totalCount],
-  ["chaisot.pool.idle", (pool: Pool) => pool.idleCount],
-  ["chaisot.pool.waiting", (pool: Pool) => pool.waitingCount],
-  ["chaisot.pool.max", (pool: Pool) => pool.options.max ?? 0],
-] as const) {
-  meter.createObservableGauge(metric, { unit: "1" }).addCallback((result) => {
-    for (const { name, pool } of pools) {
-      result.observe(read(pool), { pool: name });
-    }
-  });
-}
+export const startPoolTelemetry = (): void => {
+  if (telemetry.started) {
+    return;
+  }
+  telemetry.started = true;
+  const meter = metrics.getMeter("chaisot-web");
+  for (const [metric, read] of [
+    ["chaisot.pool.total", (pool: Pool) => pool.totalCount],
+    ["chaisot.pool.idle", (pool: Pool) => pool.idleCount],
+    ["chaisot.pool.waiting", (pool: Pool) => pool.waitingCount],
+    ["chaisot.pool.max", (pool: Pool) => pool.options.max ?? 0],
+  ] as const) {
+    meter.createObservableGauge(metric, { unit: "1" }).addCallback((result) => {
+      for (const [name, pool] of telemetry.pools) {
+        result.observe(read(pool), { pool: name });
+      }
+    });
+  }
+};
