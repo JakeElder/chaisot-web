@@ -15,7 +15,7 @@ const siteOrigin = import.meta.env.VITE_SITE_ORIGIN ?? "http://localhost:3000";
 const canonicalUrl = new URL("/", siteOrigin).href;
 const ogImageWebpUrl = new URL(ogImageWebp, siteOrigin).href;
 const ogImageJpegUrl = new URL(ogImageJpeg, siteOrigin).href;
-const description = "Register your email address for Chaisot.";
+const description = "Chaisot";
 const imageAlt = "Chaisot icon and wordmark";
 
 export default function RootElement({ children }: { children: ReactNode }) {
