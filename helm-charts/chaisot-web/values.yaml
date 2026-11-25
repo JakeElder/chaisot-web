@@ -8,6 +8,7 @@ imagePullSecrets:
 # web-env keys are injected individually so the manifest names the app's
 # secret contract instead of importing the whole secret with envFrom.
 secretEnv:
+  - CAP_SECRET
   - EMAIL_EVENTS_BEARER_AUTH_TOKEN
   - MAIL_PRODUCER_BEARER_AUTH_TOKEN
   - PG_DSN
@@ -16,6 +17,10 @@ secretEnv:
   - APP_VALKEY_DSN
 
 env:
+  - name: CAP_API_ENDPOINT
+    value: "https://cap.chaisot.com/566097dfde/"
+  - name: CAP_SITEVERIFY_URL
+    value: "http://cap-standalone-svc.cap.svc.cluster.local:3000/566097dfde/siteverify"
   - name: COUNTER_POLL_INTERVAL
     value: "200"
   - name: APP_POOL_MAX
