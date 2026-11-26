@@ -14,13 +14,15 @@
 .logo {
   aspect-ratio: 479.24 / 457.84;
   background: var(--overlay2);
-  -webkit-mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
-  mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
+  -webkit-mask: url("../../../assets/chaisot-symbol.webp") center / contain
+    no-repeat;
+  mask: url("../../../assets/chaisot-symbol.webp") center / contain no-repeat;
 }
 
 .wordmark {
   aspect-ratio: 173.95 / 101.05;
   background: var(--subtext0);
-  -webkit-mask: url("../../../assets/wordmark.svg") center / contain no-repeat;
-  mask: url("../../../assets/wordmark.svg") center / contain no-repeat;
+  -webkit-mask: url("../../../assets/chaisot-wordmark.webp") center / contain
+    no-repeat;
+  mask: url("../../../assets/chaisot-wordmark.webp") center / contain no-repeat;
 }
