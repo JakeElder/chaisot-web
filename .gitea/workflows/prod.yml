@@ -52,6 +52,22 @@ jobs:
           echo "tag=v$NEXT" >> "$GITHUB_OUTPUT"
           echo "version=$NEXT" >> "$GITHUB_OUTPUT"
 
+      - name: validate Bunny publication settings
+        if: steps.ver.outputs.release == 'true' && env.SKIP_CDN != 'true'
+        env:
+          BUNNY_ASSET_BASE_URL: ${{ vars.BUNNY_ASSET_BASE_URL }}
+          BUNNY_STORAGE_ACCESS_KEY: ${{ secrets.BUNNY_STORAGE_ACCESS_KEY }}
+          BUNNY_STORAGE_API_HOSTNAME: ${{ vars.BUNNY_STORAGE_API_HOSTNAME }}
+          BUNNY_STORAGE_ZONE: ${{ vars.BUNNY_STORAGE_ZONE }}
+        run: |
+          set -euo pipefail
+          for name in BUNNY_ASSET_BASE_URL BUNNY_STORAGE_ACCESS_KEY BUNNY_STORAGE_API_HOSTNAME BUNNY_STORAGE_ZONE; do
+            if [ -z "${!name}" ]; then
+              printf 'missing required Bunny setting: %s\n' "$name"
+              exit 1
+            fi
+          done
+
       - name: build + push app image
         if: steps.ver.outputs.release == 'true'
         env:
