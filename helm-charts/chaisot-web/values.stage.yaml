@@ -1,11 +1,11 @@
 # Stage-only values layered over values.yaml. stage.yml owns web/Storybook tags.
 image:
-  tag: "a803d4db"
+  tag: "8a8267af"
 
 ingress:
   host: stage.chaisot.com
   wildcardHost: "*.stage.chaisot.com"
-  clusterIssuer: letsencrypt-porkbun-dns01
+  clusterIssuer: letsencrypt-prod-dns01
   secretName: stage-chaisot-com-tls
   gateway:
     httpsListener: stage-chaisot-https
@@ -16,13 +16,13 @@ otel:
 
 storybook:
   image:
-    tag: "a803d4db"
+    tag: "8a8267af"
 
 deliveryRelay:
   image:
     tag: "6bbecee2"
   clusterIP: "10.43.56.145"
-  clusterIssuer: letsencrypt-porkbun-dns01
+  clusterIssuer: letsencrypt-prod-dns01
   otel:
     resourceAttributes:
       deployment.environment: stage
