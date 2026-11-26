@@ -10,8 +10,9 @@
   aspect-ratio: 479.24 / 457.84;
   margin-right: 6px;
   background: #fff;
-  -webkit-mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
-  mask: url("../../../assets/chaisot.svg") center / contain no-repeat;
+  -webkit-mask: url("../../../assets/chaisot-symbol.webp") center / contain
+    no-repeat;
+  mask: url("../../../assets/chaisot-symbol.webp") center / contain no-repeat;
 }
 
 .counter-label {
