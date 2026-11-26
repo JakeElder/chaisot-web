@@ -5,7 +5,7 @@ image:
 ingress:
   host: chaisot.com
   wildcardHost: "*.chaisot.com"
-  clusterIssuer: letsencrypt-porkbun-dns01
+  clusterIssuer: letsencrypt-prod-dns01
   secretName: chaisot-com-tls
   gateway:
     httpsListener: chaisot-https
@@ -42,7 +42,7 @@ deliveryRelay:
   image:
     tag: "0.1.0@sha256:2412d70e2400bbfc76f272430eb6d509804fa42c33d98e7612adcefa61e81401"
   clusterIP: "10.53.56.145"
-  clusterIssuer: letsencrypt-porkbun-dns01
+  clusterIssuer: letsencrypt-prod-dns01
   otel:
     resourceAttributes:
       deployment.environment: prod
