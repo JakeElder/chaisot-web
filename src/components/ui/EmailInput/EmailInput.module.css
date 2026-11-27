@@ -75,9 +75,12 @@ input:-webkit-autofill,
 input:-internal-autofill-selected,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--base);
-  background: transparent;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  -webkit-text-fill-color: var(--base) !important;
+  background: transparent !important;
+  background-image: none !important;
   caret-color: var(--base);
-  color: var(--base);
+  color: var(--base) !important;
   transition: background-color 9999s ease-in-out 0s;
 }
