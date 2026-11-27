@@ -48,6 +48,7 @@ let snapshotRows: {
   createdAt: Date;
   attempts: number;
   consumedAt: Date | null;
+  verifiedCount?: string | null;
 }[];
 
 const fakeDb = {
@@ -282,12 +283,12 @@ describe("EmailDelivery.latestForSession", () => {
         createdAt: new Date(Date.now() - 120_000),
         attempts: 1,
         consumedAt: new Date(),
+        verifiedCount: "42",
       },
     ];
-    expect(
-      (await EmailDelivery.latestForSession(fakeDb, SESSION_ID))
-        ?.verificationState,
-    ).toBe("valid");
+    const verified = await EmailDelivery.latestForSession(fakeDb, SESSION_ID);
+    expect(verified?.verificationState).toBe("valid");
+    expect(verified?.verifiedCount).toBe(42);
     snapshotRows = [];
     expect(await EmailDelivery.latestForSession(fakeDb, SESSION_ID)).toBeNull();
   });

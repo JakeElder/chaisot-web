@@ -1,4 +1,5 @@
 .otp {
+  position: relative;
   display: flex;
   gap: 6px;
   width: 220px;
@@ -10,13 +11,16 @@
   max-width: 100%;
 }
 
-.otp-error .slot,
-.otp-error .slot[data-active="true"] {
-  border-color: var(--red);
-}
-
-.otp-error .slot[data-active="true"] {
-  box-shadow: 0 0 0 1px var(--red);
+.error-icon {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  display: block;
+  width: 12px;
+  height: 12px;
+  filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+  transform: translateY(-50%);
 }
 
 .otp-disabled,
@@ -24,10 +28,16 @@
   cursor: default !important;
 }
 
-.otp-disabled .slot {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: color-mix(in srgb, var(--base) 75%, transparent);
-  color: rgba(255, 255, 255, 0.7);
+.slot[data-visual-state="busy"],
+.slot[data-visual-state="locked"] {
+  background: var(--control-muted-bg);
+  border-color: var(--control-muted-border);
+  color: var(--control-muted-text);
+}
+
+.slot[data-visual-state="success"] {
+  color: var(--base);
+  opacity: 1;
 }
 
 .slot {
@@ -48,9 +58,16 @@
   font-weight: 100;
   letter-spacing: 1px;
   text-align: center;
+  text-shadow: 0 1px 1px transparent;
+  transition: text-shadow 160ms ease;
+}
+
+.slot[data-visual-state="interactive"]:not([data-invalid="true"]),
+.slot[data-visual-state="success"] {
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
 }
 
 .slot[data-active="true"] {
   border-color: var(--blue);
-  box-shadow: 0 0 0 1px var(--blue);
+  outline: 1px solid var(--blue);
 }

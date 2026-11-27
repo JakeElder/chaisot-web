@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "սխալ է",
   "verification-form.status.locked": "արգելափակված է",
   "verification-form.status.verified": "ստուգված է",
+  "verification-form.status.registered-with-count": "Էլ. փոստը գրանցված է. <strong>{{count}}</strong> մարդ միացած է",
   "language-selector.trigger.aria": "Լեզու՝ {{language}}",
   "language-selector.action.close": "փակել",
   "error-page.heading.server-overloaded": "սերվերը ծանրաբեռնված է",

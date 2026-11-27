@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "salah",
   "verification-form.status.locked": "terkunci",
   "verification-form.status.verified": "terverifikasi",
+  "verification-form.status.registered-with-count": "alamat email terverifikasi. <strong>{{count}}</strong> orang terhubung",
   "language-selector.trigger.aria": "Bahasa: {{language}}",
   "language-selector.action.close": "tutup",
   "error-page.heading.server-overloaded": "server kelebihan beban",

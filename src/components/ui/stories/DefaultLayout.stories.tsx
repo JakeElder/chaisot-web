@@ -34,6 +34,7 @@ type DefaultLayoutProps = {
   verificationState: ClientVerificationState;
   emailValue: string;
   codeValue: string;
+  verifiedCount?: number;
   emailInvalid?: boolean;
   emailServer?: ServerFormError;
   codeInvalid?: boolean;
@@ -49,6 +50,7 @@ const DefaultLayout = ({
   verificationState,
   emailValue,
   codeValue,
+  verifiedCount,
   emailInvalid,
   emailServer,
   codeInvalid,
@@ -135,6 +137,7 @@ const DefaultLayout = ({
                   codeInvalid={codeInvalid}
                   codeServer={codeServer}
                   verificationState={draftVerificationState}
+                  verifiedCount={verifiedCount}
                   resendInSeconds={resendInSeconds}
                   resending={draftResending}
                   onSubmit={submitEmail}
@@ -183,6 +186,7 @@ const meta = {
     verificationState: "idle",
     emailValue: "",
     codeValue: "",
+    verifiedCount: 128,
     resendInSeconds: 60,
     resending: false,
     loading: false,
@@ -248,10 +252,19 @@ export const Delivered: Story = {
   },
 };
 
+export const ResendReady: Story = {
+  args: {
+    state: "delivered",
+    emailValue: "name@example.com",
+    resendInSeconds: 0,
+  },
+};
+
 export const Resending: Story = {
   args: {
     state: "delivered",
     emailValue: "name@example.com",
+    resendInSeconds: 0,
     resending: true,
   },
 };
@@ -265,12 +278,65 @@ export const Checking: Story = {
   },
 };
 
+export const Incorrect: Story = {
+  args: {
+    state: "sent",
+    verificationState: "incorrect",
+    emailValue: "name@example.com",
+    codeValue: "123456",
+    resendInSeconds: 20,
+  },
+};
+
 export const Success: Story = {
   args: {
     state: "delivered",
     verificationState: "valid",
     emailValue: "name@example.com",
     codeValue: "123456",
+  },
+};
+
+export const Locked: Story = {
+  args: {
+    state: "delivered",
+    verificationState: "locked",
+    emailValue: "name@example.com",
+    codeValue: "123456",
+    resendInSeconds: 0,
+  },
+};
+
+export const InvalidEmail: Story = {
+  args: {
+    emailValue: "not-an-email",
+    emailInvalid: true,
+  },
+};
+
+export const SubmissionFailed: Story = {
+  args: {
+    state: "failed",
+    emailValue: "name@example.com",
+    emailServer: { type: "429" },
+  },
+};
+
+export const InvalidCode: Story = {
+  args: {
+    state: "sent",
+    emailValue: "name@example.com",
+    codeValue: "123",
+    codeInvalid: true,
+  },
+};
+
+export const VerificationFailed: Story = {
+  args: {
+    state: "sent",
+    emailValue: "name@example.com",
+    codeValue: "123456",
+    codeServer: { type: "network" },
   },
 };
 

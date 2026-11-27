@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "არასწორია",
   "verification-form.status.locked": "დაბლოკილია",
   "verification-form.status.verified": "დადასტურდა",
+  "verification-form.status.registered-with-count": "ელფოსტა დარეგისტრირდა. <strong>{{count}}</strong> ადამიანი დაკავშირებულია",
   "language-selector.trigger.aria": "ენა: {{language}}",
   "language-selector.action.close": "დახურვა",
   "error-page.heading.server-overloaded": "სერვერი გადატვირთულია",

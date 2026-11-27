@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "żbaljat",
   "verification-form.status.locked": "msakkra",
   "verification-form.status.verified": "vverifikat",
+  "verification-form.status.registered-with-count": "L-email irreġistra. <strong>{{count}}</strong> persuni konnessi",
   "language-selector.trigger.aria": "Lingwa: {{language}}",
   "language-selector.action.close": "agħlaq",
   "error-page.heading.server-overloaded": "is-server mgħobbi",

@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "туура эмес",
   "verification-form.status.locked": "бөгөлдү",
   "verification-form.status.verified": "ырасталды",
+  "verification-form.status.registered-with-count": "Электрондук почта катталды. <strong>{{count}}</strong> адам туташкан",
   "language-selector.trigger.aria": "Тил: {{language}}",
   "language-selector.action.close": "жабуу",
   "error-page.heading.server-overloaded": "сервер ашыкча жүктөлдү",

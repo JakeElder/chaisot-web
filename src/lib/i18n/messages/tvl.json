@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "le tonu",
   "verification-form.status.locked": "na tapunia",
   "verification-form.status.verified": "kua faamaonia",
+  "verification-form.status.registered-with-count": "Kuo lesita le imeli. <strong>{{count}}</strong> tagata kuo fesootai",
   "language-selector.trigger.aria": "Gagana: {{language}}",
   "language-selector.action.close": "tapuni",
   "error-page.heading.server-overloaded": "'oku mamafa e server",

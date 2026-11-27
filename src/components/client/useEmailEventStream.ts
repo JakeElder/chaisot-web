@@ -10,6 +10,7 @@ export type EmailEventSnapshot = {
   verificationState: VerificationState;
   address?: string;
   resendInSeconds?: number;
+  verifiedCount?: number;
 };
 
 export const useEmailEventStream = ({

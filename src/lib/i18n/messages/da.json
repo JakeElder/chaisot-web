@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "forkert",
   "verification-form.status.locked": "låst",
   "verification-form.status.verified": "verificeret",
+  "verification-form.status.registered-with-count": "e-mailadresse verificeret. <strong>{{count}}</strong> personer forbundet",
   "language-selector.trigger.aria": "Sprog: {{language}}",
   "language-selector.action.close": "luk",
   "error-page.heading.server-overloaded": "server overbelastet",

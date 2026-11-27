@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "грешен",
   "verification-form.status.locked": "заключен",
   "verification-form.status.verified": "потвърден",
+  "verification-form.status.registered-with-count": "Имейлът е регистриран. <strong>{{count}}</strong> души са свързани",
   "language-selector.trigger.aria": "Език: {{language}}",
   "language-selector.action.close": "затвори",
   "error-page.heading.server-overloaded": "претоварен сървър",

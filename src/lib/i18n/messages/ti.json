@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "ኣይኮነን ቅኑዕ",
   "verification-form.status.locked": "ተቓጸለ",
   "verification-form.status.verified": "ተረጋጺኡ",
+  "verification-form.status.registered-with-count": "ኢሜይል ተመዝጊቡ። <strong>{{count}}</strong> ሰባት ተራኺቦም",
   "language-selector.trigger.aria": "ቋንቋ: {{language}}",
   "language-selector.action.close": "ዕጾ",
   "error-page.heading.server-overloaded": "ሰርቨር ብዙሕ ተጽዕኑ ኣሎ",

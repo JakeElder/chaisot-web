@@ -2,6 +2,7 @@
 
 import { useTranslation } from "react-i18next";
 
+import symbolUrl from "../../../assets/chaisot-symbol.webp?url&no-inline";
 import type { CollectorDisplayState } from "../EmailCollector/status";
 import css from "./CollectorStatus.module.css";
 
@@ -46,7 +47,7 @@ export const CollectorStatus = ({ status }: CollectorStatusProps) => {
       }
     >
       {status === "verified" && (
-        <span className={css["verified-icon"]} aria-hidden="true" />
+        <img className={css["verified-icon"]} src={symbolUrl} alt="" />
       )}
       {t(statusKeys[status])}
     </span>

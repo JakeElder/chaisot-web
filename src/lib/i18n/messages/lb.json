@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "falsch",
   "verification-form.status.locked": "gespaart",
   "verification-form.status.verified": "verifizéiert",
+  "verification-form.status.registered-with-count": "E-Mail registréiert. <strong>{{count}}</strong> Leit verbunnen",
   "language-selector.trigger.aria": "Sprooch: {{language}}",
   "language-selector.action.close": "zoumaachen",
   "error-page.heading.server-overloaded": "server iwwerlueden",

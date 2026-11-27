@@ -17,6 +17,7 @@ const meta = {
     address: "name@example.com",
     field,
     disabled: false,
+    visualState: "interactive",
     masked: false,
     onSubmit: () => {},
   },
@@ -29,6 +30,28 @@ export const Default: Story = {};
 export const Invalid: Story = {
   args: {
     errorKey: "verification-form.error.invalid-code",
+  },
+};
+
+export const Busy: Story = {
+  args: {
+    disabled: true,
+    visualState: "busy",
+  },
+};
+
+export const Success: Story = {
+  args: {
+    disabled: true,
+    visualState: "success",
+    masked: true,
+  },
+};
+
+export const Locked: Story = {
+  args: {
+    disabled: true,
+    visualState: "locked",
   },
 };
 

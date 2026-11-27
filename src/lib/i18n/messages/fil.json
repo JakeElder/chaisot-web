@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "mali",
   "verification-form.status.locked": "naka-lock",
   "verification-form.status.verified": "beripikado",
+  "verification-form.status.registered-with-count": "Nakarehistro ang email. <strong>{{count}}</strong> tao ang konektado",
   "language-selector.trigger.aria": "Wika: {{language}}",
   "language-selector.action.close": "isara",
   "error-page.heading.server-overloaded": "overload ang server",

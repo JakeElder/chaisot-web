@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "дұрыс емес",
   "verification-form.status.locked": "бұғатталды",
   "verification-form.status.verified": "расталды",
+  "verification-form.status.registered-with-count": "Электрондық пошта тіркелді. <strong>{{count}}</strong> адам қосылған",
   "language-selector.trigger.aria": "Тіл: {{language}}",
   "language-selector.action.close": "жабу",
   "error-page.heading.server-overloaded": "сервер шамадан тыс жүктелген",

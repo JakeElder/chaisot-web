@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "ትክክል አይደለም",
   "verification-form.status.locked": "ተቆልፏል",
   "verification-form.status.verified": "ተረጋግጧል",
+  "verification-form.status.registered-with-count": "ኢሜይል ተመዝግቧል. <strong>{{count}}</strong> ሰዎች ተገናክተዋል",
   "language-selector.trigger.aria": "ቋንቋ: {{language}}",
   "language-selector.action.close": "ዝጋ",
   "error-page.heading.server-overloaded": "ሰርቨሩ በጣም ተጭኗል",

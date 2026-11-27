@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "nädogry",
   "verification-form.status.locked": "gulplandy",
   "verification-form.status.verified": "tassyklandy",
+  "verification-form.status.registered-with-count": "Elektron poçta hasaba alyndy. <strong>{{count}}</strong> adam birleşdi",
   "language-selector.trigger.aria": "Dil: {{language}}",
   "language-selector.action.close": "ýap",
   "error-page.heading.server-overloaded": "serwer artykmaç ýüklenendir",

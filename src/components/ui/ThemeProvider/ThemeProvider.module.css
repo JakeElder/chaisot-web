@@ -13,6 +13,9 @@
   --footer-height: clamp(48px, 10dvh, 70px);
   --tear-mask-height: 20px;
   --header-footer-border: var(--surface0);
+  --control-muted-bg: rgba(255, 255, 255, 0.1);
+  --control-muted-border: color-mix(in srgb, var(--base) 75%, transparent);
+  --control-muted-text: rgba(255, 255, 255, 0.7);
   --base: #fff;
   --mantle: #eff0f1;
   --crust: #e3e4e7;

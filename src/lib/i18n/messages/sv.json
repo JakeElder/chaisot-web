@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "felaktig",
   "verification-form.status.locked": "låst",
   "verification-form.status.verified": "verifierad",
+  "verification-form.status.registered-with-count": "e-postadress verifierad. <strong>{{count}}</strong> personer uppkopplade",
   "language-selector.trigger.aria": "Språk: {{language}}",
   "language-selector.action.close": "stäng",
   "error-page.heading.server-overloaded": "servern är överbelastad",

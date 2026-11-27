@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "diso",
   "verification-form.status.locked": "voahidy",
   "verification-form.status.verified": "voamarina",
+  "verification-form.status.registered-with-count": "Voasoratra ny mailaka. <strong>{{count}}</strong> olona mifandray",
   "language-selector.trigger.aria": "Fiteny: {{language}}",
   "language-selector.action.close": "hidio",
   "error-page.heading.server-overloaded": "be entana ny mpizara",

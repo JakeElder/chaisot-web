@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "neteisingas",
   "verification-form.status.locked": "užrakinta",
   "verification-form.status.verified": "patikrinta",
+  "verification-form.status.registered-with-count": "El. paštas užregistruotas. <strong>{{count}}</strong> žmonių prisijungę",
   "language-selector.trigger.aria": "Kalba: {{language}}",
   "language-selector.action.close": "uždaryti",
   "error-page.heading.server-overloaded": "serveris perkrautas",

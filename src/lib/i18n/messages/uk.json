@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "неправильний",
   "verification-form.status.locked": "заблоковано",
   "verification-form.status.verified": "підтверджено",
+  "verification-form.status.registered-with-count": "Електронну пошту зареєстровано. <strong>{{count}}</strong> людей підключено",
   "language-selector.trigger.aria": "Мова: {{language}}",
   "language-selector.action.close": "закрити",
   "error-page.heading.server-overloaded": "сервер перевантажено",

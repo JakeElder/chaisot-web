@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "ไม่ถูกต้อง",
   "verification-form.status.locked": "ถูกล็อก",
   "verification-form.status.verified": "ยืนยันแล้ว",
+  "verification-form.status.registered-with-count": "ยืนยันอีเมลแล้ว. <strong>{{count}}</strong> คนกำลังเชื่อมต่อ",
   "language-selector.trigger.aria": "ภาษา: {{language}}",
   "language-selector.action.close": "ปิด",
   "error-page.heading.server-overloaded": "เซิร์ฟเวอร์ทำงานหนักเกินไป",

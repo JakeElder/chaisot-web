@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "틀림",
   "verification-form.status.locked": "잠김",
   "verification-form.status.verified": "확인됨",
+  "verification-form.status.registered-with-count": "이메일 주소 인증됨. <strong>{{count}}</strong> 명 접속 중",
   "language-selector.trigger.aria": "언어: {{language}}",
   "language-selector.action.close": "닫기",
   "error-page.heading.server-overloaded": "서버 과부하",

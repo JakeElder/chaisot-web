@@ -25,7 +25,7 @@ test("pasting a complete otp submits and renders the verified state", async ({
     route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ state: "valid" }),
+      body: JSON.stringify({ state: "valid", verifiedCount: 42 }),
     }),
   );
 
@@ -46,6 +46,12 @@ test("pasting a complete otp submits and renders the verified state", async ({
   const verified = page.getByTestId("verification-status");
   await expect(verified).toHaveText(copy["verification-form.status.verified"]);
   await expect(page.getByTestId("verification-code")).toHaveCount(0);
+  await expect(page.getByTestId("verification-verified")).toHaveText(
+    "Email registered. 42 people connected",
+  );
+  await expect(
+    page.getByTestId("verification-verified").locator("strong"),
+  ).toHaveText("42");
   await expect(page.getByTestId("email-address")).toBeVisible();
   await expect(page.getByTestId("email-address")).toHaveValue(
     "jake@example.com",

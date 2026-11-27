@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "正しくありません",
   "verification-form.status.locked": "ロック中",
   "verification-form.status.verified": "確認済み",
+  "verification-form.status.registered-with-count": "メールアドレスが認証されました. <strong>{{count}}</strong> 人が接続中",
   "language-selector.trigger.aria": "言語: {{language}}",
   "language-selector.action.close": "閉じる",
   "error-page.heading.server-overloaded": "サーバーが混雑しています",

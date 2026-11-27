@@ -52,6 +52,9 @@ mock.module("../src/lib/rate-limit-protection", () => ({
   },
 }));
 mock.module("../src/lib/db", () => ({ appDb: null }));
+mock.module("../src/lib/verified-registrations", () => ({
+  countVerifiedRegistrations: async (): Promise<number> => 42,
+}));
 mock.module("../src/lib/log", () => ({ Logger }));
 mock.module("../src/lib/session", () => ({
   Session: class {
@@ -384,7 +387,7 @@ describe("POST /email-addresses/verify", () => {
       postCode({ code: "123456" }),
     );
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ state: "valid" });
+    expect(await res.json()).toEqual({ state: "valid", verifiedCount: 42 });
     expect(ensureCalls).toBe(1);
     expect(checkCalls).toEqual([{ sessionId: "test-session", code: "123456" }]);
   });
@@ -395,7 +398,10 @@ describe("POST /email-addresses/verify", () => {
     expect(valid.headers.get("set-cookie")).toContain(
       "chaisot_session_id=test-session",
     );
-    expect(await valid.json()).toEqual({ state: "valid" });
+    expect(await valid.json()).toEqual({
+      state: "valid",
+      verifiedCount: 42,
+    });
     expect(checkCalls).toEqual([{ sessionId: "test-session", code: "123456" }]);
 
     checkResult = "incorrect";

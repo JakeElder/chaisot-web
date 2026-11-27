@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "le sa'o",
   "verification-form.status.locked": "ua tapunia",
   "verification-form.status.verified": "ua fa'amaonia",
+  "verification-form.status.registered-with-count": "Ua lesitala le imeli. <strong>{{count}}</strong> tagata ua fesootai",
   "language-selector.trigger.aria": "Gagana: {{language}}",
   "language-selector.action.close": "tapuni",
   "error-page.heading.server-overloaded": "ua lavea le server",

@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "väärin",
   "verification-form.status.locked": "lukittu",
   "verification-form.status.verified": "vahvistettu",
+  "verification-form.status.registered-with-count": "sähköpostiosoite vahvistettu. <strong>{{count}}</strong> henkilöä yhteydessä",
   "language-selector.trigger.aria": "Kieli: {{language}}",
   "language-selector.action.close": "sulje",
   "error-page.heading.server-overloaded": "palvelin on ylikuormittunut",

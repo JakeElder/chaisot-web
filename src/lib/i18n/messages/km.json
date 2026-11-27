@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "មិនត្រឹមត្រូវ",
   "verification-form.status.locked": "ត្រូវបានចាក់សោ",
   "verification-form.status.verified": "បានផ្ទៀងផ្ទាត់",
+  "verification-form.status.registered-with-count": "អ៊ីមែលបានចុះឈ្មោះ។ <strong>{{count}}</strong> នាក់បានភ្ជាប់",
   "language-selector.trigger.aria": "ភាសា៖ {{language}}",
   "language-selector.action.close": "បិទ",
   "error-page.heading.server-overloaded": "ម៉ាស៊ីនបម្រើមានបន្ទុកច្រើនពេក",

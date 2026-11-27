@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "nesprávny",
   "verification-form.status.locked": "uzamknuté",
   "verification-form.status.verified": "overený",
+  "verification-form.status.registered-with-count": "E-mail zaregistrovaný. <strong>{{count}}</strong> ľudí pripojených",
   "language-selector.trigger.aria": "Jazyk: {{language}}",
   "language-selector.action.close": "zavrieť",
   "error-page.heading.server-overloaded": "server je preťažený",

@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "incorrecto",
   "verification-form.status.locked": "bloqueado",
   "verification-form.status.verified": "verificado",
+  "verification-form.status.registered-with-count": "correo electrónico verificado. <strong>{{count}}</strong> personas conectadas",
   "language-selector.trigger.aria": "Idioma: {{language}}",
   "language-selector.action.close": "cerrar",
   "error-page.heading.server-overloaded": "servidor sobrecargado",

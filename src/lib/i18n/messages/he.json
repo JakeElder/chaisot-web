@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "שגוי",
   "verification-form.status.locked": "נעול",
   "verification-form.status.verified": "מאומת",
+  "verification-form.status.registered-with-count": "האימייל נרשם. <strong>{{count}}</strong> אנשים מחוברים",
   "language-selector.trigger.aria": "שפה: {{language}}",
   "language-selector.action.close": "סגור",
   "error-page.heading.server-overloaded": "השרת עמוס",

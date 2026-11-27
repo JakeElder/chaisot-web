@@ -13,8 +13,13 @@ const config: StorybookConfig = {
   },
   viteFinal: async (config) => ({
     ...config,
+    build: {
+      ...config.build,
+      sourcemap: true,
+    },
     css: {
       ...config.css,
+      devSourcemap: true,
       modules: {
         ...config.css?.modules,
         generateScopedName: "[folder]-[local]-[hash:base64:4]",

@@ -3,8 +3,10 @@
 import { OTPInput, REGEXP_ONLY_DIGITS } from "input-otp";
 import type { SubmitEvent } from "react";
 
+import circleAlertIconUrl from "../../../assets/icons/circle-alert.svg?url&no-inline";
 import type { FieldProps } from "../../../lib/form-field";
 import { verificationMaskCharacter } from "../../../lib/verification-mask";
+import type { ControlVisualState } from "../control-state";
 import css from "./VerificationInput.module.css";
 
 export type VerificationInputProps = {
@@ -12,6 +14,7 @@ export type VerificationInputProps = {
   field: FieldProps;
   errorKey?: string;
   disabled: boolean;
+  visualState: ControlVisualState;
   masked?: boolean;
   onSubmit: (event?: SubmitEvent<HTMLFormElement>) => void;
 };
@@ -21,6 +24,7 @@ export const VerificationInput = ({
   field,
   errorKey,
   disabled,
+  visualState,
   masked = false,
   onSubmit,
 }: VerificationInputProps) => {
@@ -28,11 +32,7 @@ export const VerificationInput = ({
     <OTPInput
       {...field}
       autoComplete="one-time-code"
-      containerClassName={[
-        css["otp"],
-        errorKey && css["otp-error"],
-        disabled && css["otp-disabled"],
-      ]
+      containerClassName={[css["otp"], disabled && css["otp-disabled"]]
         .filter(Boolean)
         .join(" ")}
       data-testid="verification-code"
@@ -56,6 +56,8 @@ export const VerificationInput = ({
             <span
               className={css["slot"]}
               data-active={slot.isActive || undefined}
+              data-invalid={errorKey ? true : undefined}
+              data-visual-state={visualState}
               key={index}
             >
               {masked
@@ -63,6 +65,13 @@ export const VerificationInput = ({
                 : (slot.char ?? (slot.hasFakeCaret ? "|" : ""))}
             </span>
           ))}
+          {errorKey && (
+            <img
+              className={css["error-icon"]}
+              src={circleAlertIconUrl}
+              alt=""
+            />
+          )}
         </>
       )}
     />

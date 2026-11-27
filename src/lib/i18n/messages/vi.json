@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "không đúng",
   "verification-form.status.locked": "đã khóa",
   "verification-form.status.verified": "đã xác thực",
+  "verification-form.status.registered-with-count": "đã xác minh địa chỉ email. <strong>{{count}}</strong> người đang kết nối",
   "language-selector.trigger.aria": "Ngôn ngữ: {{language}}",
   "language-selector.action.close": "đóng",
   "error-page.heading.server-overloaded": "máy chủ quá tải",

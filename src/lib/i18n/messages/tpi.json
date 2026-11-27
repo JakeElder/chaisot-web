@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "i no stret",
   "verification-form.status.locked": "ol i lokim",
   "verification-form.status.verified": "sekim pinis",
+  "verification-form.status.registered-with-count": "Emel i rejista pinis. <strong>{{count}}</strong> manmeri i konekted",
   "language-selector.trigger.aria": "Tok ples: {{language}}",
   "language-selector.action.close": "klosim",
   "error-page.heading.server-overloaded": "server i hevi tumas",
