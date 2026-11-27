@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "မမှန်ပါ",
   "verification-form.status.locked": "လော့ခ်ချထားသည်",
   "verification-form.status.verified": "အတည်ပြုပြီးပါပြီ",
+  "verification-form.status.registered-with-count": "အီးမေးလ်စာရင်းသွင်းပြီး။ <strong>{{count}}</strong> ဦး ချိတ်ဆက်ထားသည်",
   "language-selector.trigger.aria": "ဘာသာစကား: {{language}}",
   "language-selector.action.close": "ပိတ်ပါ",
   "error-page.heading.server-overloaded": "ဆာဗာ အလွန်အမင်း အလုပ်များနေသည်",

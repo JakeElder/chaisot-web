@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "netačan",
   "verification-form.status.locked": "zaključan",
   "verification-form.status.verified": "provjeren",
+  "verification-form.status.registered-with-count": "И-мејл је регистрован. <strong>{{count}}</strong> особа је повезано",
   "language-selector.trigger.aria": "Jezik: {{language}}",
   "language-selector.action.close": "zatvori",
   "error-page.heading.server-overloaded": "server je preopterećen",

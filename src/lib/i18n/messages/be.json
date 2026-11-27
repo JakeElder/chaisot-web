@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "няправільны",
   "verification-form.status.locked": "заблакаваны",
   "verification-form.status.verified": "правераны",
+  "verification-form.status.registered-with-count": "Электронная пошта зарэгістравана. <strong>{{count}}</strong> чалавек на сувязі",
   "language-selector.trigger.aria": "Мова: {{language}}",
   "language-selector.action.close": "закрыць",
   "error-page.heading.server-overloaded": "сервер перагружаны",

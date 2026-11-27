@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "salah",
   "verification-form.status.locked": "dikunci",
   "verification-form.status.verified": "disahkan",
+  "verification-form.status.registered-with-count": "alamat e-mel disahkan. <strong>{{count}}</strong> orang disambungkan",
   "language-selector.trigger.aria": "Bahasa: {{language}}",
   "language-selector.action.close": "tutup",
   "error-page.heading.server-overloaded": "pelayan terlebih beban",

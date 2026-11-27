@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "noto'g'ri",
   "verification-form.status.locked": "bloklandi",
   "verification-form.status.verified": "tasdiqlandi",
+  "verification-form.status.registered-with-count": "Elektron pochta ro'yxatdan o'tdi. <strong>{{count}}</strong> kishi ulangan",
   "language-selector.trigger.aria": "Til: {{language}}",
   "language-selector.action.close": "yopish",
   "error-page.heading.server-overloaded": "server haddan tashqari yuklangan",

@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "incorrecte",
   "verification-form.status.locked": "bloquejat",
   "verification-form.status.verified": "verificat",
+  "verification-form.status.registered-with-count": "Correu electrònic registrat. <strong>{{count}}</strong> persones connectades",
   "language-selector.trigger.aria": "Idioma: {{language}}",
   "language-selector.action.close": "tanca",
   "error-page.heading.server-overloaded": "servidor sobrecarregat",

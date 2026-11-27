@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "погрешно",
   "verification-form.status.locked": "заклучен",
   "verification-form.status.verified": "потврден",
+  "verification-form.status.registered-with-count": "Е-поштата е регистрирана. <strong>{{count}}</strong> луѓе се поврзани",
   "language-selector.trigger.aria": "Јазик: {{language}}",
   "language-selector.action.close": "затвори",
   "error-page.heading.server-overloaded": "оптеретен е серверот",

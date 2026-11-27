@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "e fosahetse",
   "verification-form.status.locked": "e notletsoe",
   "verification-form.status.verified": "e netefaditswe",
+  "verification-form.status.registered-with-count": "Imeile e ngodisitsoe. <strong>{{count}}</strong> batho ba hokahaneng",
   "language-selector.trigger.aria": "Puo: {{language}}",
   "language-selector.action.close": "koala",
   "error-page.heading.server-overloaded": "seva e na le moroalo o moholo",

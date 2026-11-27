@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "غلط",
   "verification-form.status.locked": "مقفل",
   "verification-form.status.verified": "تصدیق شدہ",
+  "verification-form.status.registered-with-count": "ای میل رجسٹر ہو گئی۔ <strong>{{count}}</strong> افراد منسلک ہیں",
   "language-selector.trigger.aria": "زبان: {{language}}",
   "language-selector.action.close": "بند کریں",
   "error-page.heading.server-overloaded": "سرور زیادہ بوجھ تلے ہے",

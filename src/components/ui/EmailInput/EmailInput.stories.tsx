@@ -49,6 +49,13 @@ export const Invalid: Story = {
   },
 };
 
+export const Busy: Story = {
+  args: {
+    disabled: true,
+    loading: true,
+  },
+};
+
 export const Verified: Story = {
   args: {
     disabled: true,

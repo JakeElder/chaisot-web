@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "ভুল",
   "verification-form.status.locked": "লক হয়ে গেছে",
   "verification-form.status.verified": "যাচাই হয়েছে",
+  "verification-form.status.registered-with-count": "email address verify হয়েছে. <strong>{{count}}</strong> জন যুক্ত",
   "language-selector.trigger.aria": "ভাষা: {{language}}",
   "language-selector.action.close": "বন্ধ করুন",
   "error-page.heading.server-overloaded": "সার্ভারে চাপ বেশি",

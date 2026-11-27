@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "نادرست",
   "verification-form.status.locked": "قفل شد",
   "verification-form.status.verified": "تأیید شد",
+  "verification-form.status.registered-with-count": "ایمیل ثبت شد. <strong>{{count}}</strong> نفر متصل هستند",
   "language-selector.trigger.aria": "زبان: {{language}}",
   "language-selector.action.close": "بستن",
   "error-page.heading.server-overloaded": "سرور بیش از حد شلوغ است",

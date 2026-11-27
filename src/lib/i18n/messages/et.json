@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "vale",
   "verification-form.status.locked": "lukus",
   "verification-form.status.verified": "kinnitatud",
+  "verification-form.status.registered-with-count": "E-post registreeritud. <strong>{{count}}</strong> inimest ühendatud",
   "language-selector.trigger.aria": "Keel: {{language}}",
   "language-selector.action.close": "sulge",
   "error-page.heading.server-overloaded": "server on ülekoormatud",

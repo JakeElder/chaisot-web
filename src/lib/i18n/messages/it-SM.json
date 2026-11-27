@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "errato",
   "verification-form.status.locked": "bloccato",
   "verification-form.status.verified": "verificato",
+  "verification-form.status.registered-with-count": "indirizzo email verificato. <strong>{{count}}</strong> persone connesse",
   "language-selector.trigger.aria": "Lingua: {{language}}",
   "language-selector.action.close": "chiudi",
   "error-page.heading.server-overloaded": "server sovraccarico",

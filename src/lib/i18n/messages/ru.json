@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "неверно",
   "verification-form.status.locked": "заблокировано",
   "verification-form.status.verified": "подтверждено",
+  "verification-form.status.registered-with-count": "адрес электронной почты подтверждён. <strong>{{count}}</strong> слушателей подключено",
   "language-selector.trigger.aria": "Язык: {{language}}",
   "language-selector.action.close": "закрыть",
   "error-page.heading.server-overloaded": "сервер перегружен",

@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "khaldan",
   "verification-form.status.locked": "waa la xiray",
   "verification-form.status.verified": "waa la xaqiijiyay",
+  "verification-form.status.registered-with-count": "Iimaylka waa la diiwaan geliyay. <strong>{{count}}</strong> qof ayaa ku xiran",
   "language-selector.trigger.aria": "Luqadda: {{language}}",
   "language-selector.action.close": "xir",
   "error-page.heading.server-overloaded": "server-ku wuu culus yahay",

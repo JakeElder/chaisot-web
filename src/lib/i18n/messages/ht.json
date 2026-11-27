@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "pa kòrèk",
   "verification-form.status.locked": "bloke",
   "verification-form.status.verified": "verifye",
+  "verification-form.status.registered-with-count": "Imèl la anrejistre. <strong>{{count}}</strong> moun konekte",
   "language-selector.trigger.aria": "Lang: {{language}}",
   "language-selector.action.close": "fèmen",
   "error-page.heading.server-overloaded": "sèvè a twò chaje",

@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "λανθασμένος",
   "verification-form.status.locked": "κλειδωμένος",
   "verification-form.status.verified": "επαληθευμένος",
+  "verification-form.status.registered-with-count": "Το email καταχωρίστηκε. <strong>{{count}}</strong> άτομα συνδεδεμένα",
   "language-selector.trigger.aria": "Γλώσσα: {{language}}",
   "language-selector.action.close": "κλείσιμο",
   "error-page.heading.server-overloaded": "server υπερφορτωμένος",

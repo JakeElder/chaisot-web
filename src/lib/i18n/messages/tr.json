@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "hatalı",
   "verification-form.status.locked": "kilitlendi",
   "verification-form.status.verified": "doğrulandı",
+  "verification-form.status.registered-with-count": "e-posta adresi doğrulandı. <strong>{{count}}</strong> kişi bağlandı",
   "language-selector.trigger.aria": "Dil: {{language}}",
   "language-selector.action.close": "kapat",
   "error-page.heading.server-overloaded": "sunucu aşırı yüklü",

@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "incorect",
   "verification-form.status.locked": "blocat",
   "verification-form.status.verified": "verificat",
+  "verification-form.status.registered-with-count": "Email înregistrat. <strong>{{count}}</strong> persoane conectate",
   "language-selector.trigger.aria": "Limbă: {{language}}",
   "language-selector.action.close": "închide",
   "error-page.heading.server-overloaded": "server supraîncărcat",

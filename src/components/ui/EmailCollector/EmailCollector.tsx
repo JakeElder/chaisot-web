@@ -1,10 +1,11 @@
 "use client";
 
 import type { ReactNode, SubmitEvent, SubmitEventHandler } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 
 import type { FieldProps } from "../../../lib/form-field";
 import { CollectorStatus } from "../CollectorStatus";
+import type { ControlVisualState } from "../control-state";
 import { EmailInput } from "../EmailInput";
 import { MessageBox } from "../MessageBox";
 import { VerificationInput } from "../VerificationInput";
@@ -147,7 +148,7 @@ export const EmailForm = ({
   const errorKey = getEmailErrorKey(invalid, serverError);
   const sending = state === "submitted" || state === "sending";
   const accepted = state === "sent" || state === "delivered";
-  const formDisabled = disabled || sending || accepted;
+  const formDisabled = disabled || loading || sending || accepted;
 
   return (
     <form className={css["email-form"]} noValidate onSubmit={onSubmit}>
@@ -164,6 +165,7 @@ export const EmailForm = ({
             className={css["submit"]}
             type="submit"
             data-testid="email-submit"
+            data-loading={loading || sending || undefined}
             disabled={formDisabled}
           >
             {t("email-form.action.register-email")}
@@ -174,6 +176,20 @@ export const EmailForm = ({
         {errorKey ? t(errorKey) : undefined}
       </MessageBox>
     </form>
+  );
+};
+
+export const VerifiedMessage = ({ count }: { count: number }) => {
+  return (
+    <div className={css["verified-message"]}>
+      <MessageBox testId="verification-verified" tone="success">
+        <Trans
+          i18nKey="verification-form.status.registered-with-count"
+          values={{ count }}
+          components={{ strong: <strong /> }}
+        />
+      </MessageBox>
+    </div>
   );
 };
 
@@ -205,6 +221,14 @@ export const VerificationForm = ({
     state === "checking" ||
     state === "valid" ||
     state === "locked";
+  const visualState: ControlVisualState =
+    state === "valid"
+      ? "success"
+      : state === "locked"
+        ? "locked"
+        : disabled
+          ? "busy"
+          : "interactive";
 
   return (
     <form
@@ -219,6 +243,7 @@ export const VerificationForm = ({
           field={field}
           errorKey={errorKey}
           disabled={disabled}
+          visualState={visualState}
           masked={state === "valid"}
           onSubmit={onSubmit}
         />
@@ -226,6 +251,7 @@ export const VerificationForm = ({
           className={css["submit"]}
           type="submit"
           data-testid="verification-submit"
+          data-loading={resending || state === "checking" || undefined}
           disabled={disabled}
         >
           {t("verification-form.action.submit-otp")}
@@ -234,6 +260,7 @@ export const VerificationForm = ({
       <MessageBox
         id="verification-error"
         testId="verification-error"
+        className={css["message"]}
         onClose={onErrorClose}
       >
         {errorKey ? t(errorKey) : undefined}
@@ -252,6 +279,7 @@ export type ContentProps = {
   codeInvalid?: boolean;
   codeServer?: ServerFormError;
   verificationState: ClientVerificationState;
+  verifiedCount?: number;
   resendInSeconds?: number;
   resending?: boolean;
   onSubmit: SubmitEventHandler<HTMLFormElement>;
@@ -274,6 +302,7 @@ export const Content = ({
   codeInvalid,
   codeServer,
   verificationState,
+  verifiedCount,
   resendInSeconds,
   resending,
   onSubmit,
@@ -310,6 +339,9 @@ export const Content = ({
         loading={loading}
         verified={verified}
       />
+      {verified && verifiedCount !== undefined && (
+        <VerifiedMessage count={verifiedCount} />
+      )}
       {!verified && (state === "sent" || state === "delivered") && (
         <VerificationForm
           state={verificationState}

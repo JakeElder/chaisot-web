@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "onjuist",
   "verification-form.status.locked": "geblokkeerd",
   "verification-form.status.verified": "geverifieerd",
+  "verification-form.status.registered-with-count": "e-mailadres geverifieerd. <strong>{{count}}</strong> personen verbonden",
   "language-selector.trigger.aria": "Taal: {{language}}",
   "language-selector.action.close": "sluiten",
   "error-page.heading.server-overloaded": "server overbelast",

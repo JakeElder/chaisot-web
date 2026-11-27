@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "غير صحيح",
   "verification-form.status.locked": "مقفل",
   "verification-form.status.verified": "تم التحقق",
+  "verification-form.status.registered-with-count": "تم التحقق من البريد الإلكتروني. <strong>{{count}}</strong> أشخاص متصلون",
   "language-selector.trigger.aria": "اللغة: {{language}}",
   "language-selector.action.close": "إغلاق",
   "error-page.heading.server-overloaded": "الخادم مثقل بالطلبات",

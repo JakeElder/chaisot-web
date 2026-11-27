@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "нодуруст",
   "verification-form.status.locked": "қулф шуд",
   "verification-form.status.verified": "тасдиқ шуд",
+  "verification-form.status.registered-with-count": "Почтаи электронӣ сабт шуд. <strong>{{count}}</strong> нафар пайваст шудаанд",
   "language-selector.trigger.aria": "Забон: {{language}}",
   "language-selector.action.close": "пӯшондан",
   "error-page.heading.server-overloaded": "сервер аз бор зиёд аст",

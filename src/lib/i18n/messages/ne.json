@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "गलत",
   "verification-form.status.locked": "लक गरियो",
   "verification-form.status.verified": "पुष्टि भयो",
+  "verification-form.status.registered-with-count": "इमेल दर्ता भयो। <strong>{{count}}</strong> व्यक्ति जडान भएका छन्",
   "language-selector.trigger.aria": "भाषा: {{language}}",
   "language-selector.action.close": "बन्द गर्नुहोस्",
   "error-page.heading.server-overloaded": "सर्भर व्यस्त छ",

@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "nepravilno",
   "verification-form.status.locked": "zaklenjeno",
   "verification-form.status.verified": "preverjeno",
+  "verification-form.status.registered-with-count": "E-pošta registrirana. <strong>{{count}}</strong> ljudi je povezanih",
   "language-selector.trigger.aria": "Jezik: {{language}}",
   "language-selector.action.close": "zapri",
   "error-page.heading.server-overloaded": "strežnik je preobremenjen",

@@ -21,6 +21,12 @@
   text-align: center;
 }
 
+.verified-message {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
 .email-form,
 .email-row {
   display: flex;
@@ -28,10 +34,18 @@
   align-items: center;
 }
 
+.email-form {
+  gap: 12px;
+}
+
 .verification-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.verification-form .message {
+  align-self: center;
 }
 
 .submit {
@@ -45,8 +59,12 @@
   font-size: 14px;
   font-weight: 100;
   cursor: pointer;
+  -webkit-mask: url("../../../assets/sketch-mask.webp") center / 100% 100%
+    no-repeat;
+  mask: url("../../../assets/sketch-mask.webp") center / 100% 100% no-repeat;
 }
 
+.submit[data-loading="true"],
 .submit:disabled {
   background: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.7);

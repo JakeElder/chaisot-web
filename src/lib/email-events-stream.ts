@@ -25,6 +25,7 @@ type Snapshot = {
   verificationState: VerificationState;
   address?: string;
   resendInSeconds?: number;
+  verifiedCount?: number;
 };
 
 type Subscription = { unlisten: () => Promise<void> };
@@ -42,6 +43,7 @@ class SessionEmailStream {
   private tracked: string | null = null;
   private pending: { emailId: string; state: EmailState }[] = [];
   private verificationState: VerificationState = "idle";
+  private verifiedCount?: number;
   private readonly sessionKey: string;
   private subscription: Subscription | null = null;
   private heartbeat: ReturnType<typeof setInterval> | null = null;
@@ -139,6 +141,7 @@ class SessionEmailStream {
       snapshot.verificationState,
       snapshot.address,
       snapshot.resendInSeconds,
+      snapshot.verifiedCount,
     );
     if (this.last !== before) {
       Logger.event("email.stream.push", {
@@ -202,6 +205,7 @@ class SessionEmailStream {
               snapshot.verificationState,
               snapshot.address,
               snapshot.resendInSeconds,
+              snapshot.verifiedCount,
             );
             if (this.last !== before) {
               Logger.event("email.stream.push", {
@@ -242,13 +246,21 @@ class SessionEmailStream {
     verificationState = this.verificationState,
     address?: string,
     resendInSeconds?: number,
+    verifiedCount = this.verifiedCount,
   ): void {
     if (this.closed || STATE_RANK[state] <= this.last) {
       return;
     }
     this.last = STATE_RANK[state];
     this.verificationState = verificationState;
-    this.write({ state, verificationState, address, resendInSeconds });
+    this.verifiedCount = verifiedCount;
+    this.write({
+      state,
+      verificationState,
+      address,
+      resendInSeconds,
+      verifiedCount,
+    });
     if (TERMINAL.has(state)) {
       this.close("terminal");
     }

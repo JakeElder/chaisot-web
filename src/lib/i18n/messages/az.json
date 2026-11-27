@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "səhvdir",
   "verification-form.status.locked": "bloklandı",
   "verification-form.status.verified": "təsdiqləndi",
+  "verification-form.status.registered-with-count": "E-poçt qeydiyyatdan keçdi. <strong>{{count}}</strong> nəfər onlayndır",
   "language-selector.trigger.aria": "Dil: {{language}}",
   "language-selector.action.close": "bağla",
   "error-page.heading.server-overloaded": "server yüklənib",

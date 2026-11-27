@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "falsch",
   "verification-form.status.locked": "gesperrt",
   "verification-form.status.verified": "verifiziert",
+  "verification-form.status.registered-with-count": "e-mail-adresse verifiziert. <strong>{{count}}</strong> personen verbunden",
   "language-selector.trigger.aria": "Sprache: {{language}}",
   "language-selector.action.close": "schliessen",
   "error-page.heading.server-overloaded": "Server überlastet",

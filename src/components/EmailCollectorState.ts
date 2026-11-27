@@ -8,6 +8,7 @@ export type EmailCollectorInitialState = {
   address: string;
   verificationState: ClientVerificationState;
   resendInSeconds: number;
+  verifiedCount?: number;
 };
 
 export const idleEmailCollectorState: EmailCollectorInitialState = {

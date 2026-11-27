@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "不正确",
   "verification-form.status.locked": "已锁定",
   "verification-form.status.verified": "已验证",
+  "verification-form.status.registered-with-count": "邮箱地址已验证. <strong>{{count}}</strong> 人在线",
   "language-selector.trigger.aria": "语言：{{language}}",
   "language-selector.action.close": "关闭",
   "error-page.heading.server-overloaded": "服务器繁忙",

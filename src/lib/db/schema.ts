@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { isNotNull, sql } from "drizzle-orm";
 import {
   bigint,
   index,
@@ -54,6 +54,9 @@ export const emailAddresses = pgTable(
       t.sessionId,
       t.address,
     ),
+    index("email_addresses_verified_at_idx")
+      .on(t.verifiedAt)
+      .where(isNotNull(t.verifiedAt)),
   ],
 );
 

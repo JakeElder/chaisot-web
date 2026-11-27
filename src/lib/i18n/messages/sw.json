@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "si sahihi",
   "verification-form.status.locked": "imefungwa",
   "verification-form.status.verified": "imethibitishwa",
+  "verification-form.status.registered-with-count": "Barua pepe imesajiliwa. <strong>{{count}}</strong> watu wameunganishwa",
   "language-selector.trigger.aria": "Lugha: {{language}}",
   "language-selector.action.close": "funga",
   "error-page.heading.server-overloaded": "seva imejaa",

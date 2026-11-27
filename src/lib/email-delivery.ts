@@ -18,6 +18,7 @@ import {
 import { databaseError } from "./errors";
 import { logFailure } from "./failure";
 import { VERIFICATION_MAX_ATTEMPTS, type VerificationState } from "./schemas";
+import { verifiedRegistrationCountSql } from "./verified-registrations";
 
 /** Send lifecycle transitions and session snapshots for SSE hydration. */
 export class EmailDelivery {
@@ -132,6 +133,7 @@ export class EmailDelivery {
     state: EmailState;
     verificationState: VerificationState;
     resendInSeconds: number;
+    verifiedCount?: number;
   } | null> {
     try {
       const [row] = await db
@@ -142,6 +144,9 @@ export class EmailDelivery {
           createdAt: emails.createdAt,
           attempts: verificationEmails.attempts,
           consumedAt: verificationEmails.consumedAt,
+          verifiedCount: sql<
+            string | null
+          >`CASE WHEN ${verificationEmails.consumedAt} IS NOT NULL THEN ${verifiedRegistrationCountSql} ELSE NULL END`,
         })
         .from(emails)
         .innerJoin(emailAddresses, eq(emails.addressId, emailAddresses.id))
@@ -173,6 +178,9 @@ export class EmailDelivery {
           : row.attempts >= VERIFICATION_MAX_ATTEMPTS
             ? "locked"
             : "idle",
+        ...(row.consumedAt
+          ? { verifiedCount: Number(row.verifiedCount ?? 0) }
+          : {}),
       };
     } catch (err) {
       throw databaseError("email-delivery.latest-for-session", err);

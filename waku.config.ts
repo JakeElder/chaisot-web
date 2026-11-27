@@ -5,9 +5,10 @@ export default defineConfig({
     clearScreen: false,
     base: process.env.ASSET_BASE_URL ?? "/",
     build: {
-      sourcemap: process.env.BUILD_SOURCEMAPS === "true",
+      sourcemap: true,
     },
     css: {
+      devSourcemap: true,
       modules: {
         generateScopedName: "[folder]-[local]-[hash:base64:4]",
       },

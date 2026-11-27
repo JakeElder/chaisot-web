@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "akulungile",
   "verification-form.status.locked": "khinsiwe",
   "verification-form.status.verified": "iqinisekisiwe",
+  "verification-form.status.registered-with-count": "I-imeyili ibhalisiwe. <strong>{{count}}</strong> bantfu bahlanganisiwe",
   "language-selector.trigger.aria": "Lulwimi: {{language}}",
   "language-selector.action.close": "vala",
   "error-page.heading.server-overloaded": "seva ilayishwe kakhulu",

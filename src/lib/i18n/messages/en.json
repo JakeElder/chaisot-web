@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "incorrect",
   "verification-form.status.locked": "locked",
   "verification-form.status.verified": "verified",
+  "verification-form.status.registered-with-count": "Email registered. <strong>{{count}}</strong> people connected",
   "language-selector.trigger.aria": "Language: {{language}}",
   "language-selector.action.close": "close",
   "error-page.heading.server-overloaded": "server overloaded",

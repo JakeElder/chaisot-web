@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "गलत",
   "verification-form.status.locked": "लॉक हो गया",
   "verification-form.status.verified": "सत्यापित",
+  "verification-form.status.registered-with-count": "email address verify हो गया. <strong>{{count}}</strong> लोग connected",
   "language-selector.trigger.aria": "भाषा: {{language}}",
   "language-selector.action.close": "बंद करें",
   "error-page.heading.server-overloaded": "सर्वर पर अधिक भार है",

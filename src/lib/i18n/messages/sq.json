@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "i pasaktë",
   "verification-form.status.locked": "i bllokuar",
   "verification-form.status.verified": "i verifikuar",
+  "verification-form.status.registered-with-count": "Email-i u regjistrua. <strong>{{count}}</strong> persona të lidhur",
   "language-selector.trigger.aria": "Gjuha: {{language}}",
   "language-selector.action.close": "mbyll",
   "error-page.heading.server-overloaded": "serveri i mbingarkuar",

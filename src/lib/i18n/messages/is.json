@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "rangt",
   "verification-form.status.locked": "læst",
   "verification-form.status.verified": "staðfest",
+  "verification-form.status.registered-with-count": "Netfang skráð. <strong>{{count}}</strong> einstaklingar tengdir",
   "language-selector.trigger.aria": "Tungumál: {{language}}",
   "language-selector.action.close": "loka",
   "error-page.heading.server-overloaded": "þjónn er ofhlaðinn",

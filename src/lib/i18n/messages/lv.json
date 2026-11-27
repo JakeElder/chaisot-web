@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "nepareizs",
   "verification-form.status.locked": "bloķēts",
   "verification-form.status.verified": "verificēts",
+  "verification-form.status.registered-with-count": "E-pasts reģistrēts. <strong>{{count}}</strong> cilvēki savienoti",
   "language-selector.trigger.aria": "Valoda: {{language}}",
   "language-selector.action.close": "aizvērt",
   "error-page.heading.server-overloaded": "serveris pārslogots",

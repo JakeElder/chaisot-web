@@ -9,6 +9,7 @@ import {
 } from "../../../lib/session-endpoint";
 import { getRequestSession } from "../../../lib/session-request";
 import { Verification } from "../../../lib/verification";
+import { countVerifiedRegistrations } from "../../../lib/verified-registrations";
 
 export const POST = async (req: Request) => {
   const body: unknown = await req.json().catch(() => null);
@@ -26,7 +27,9 @@ export const POST = async (req: Request) => {
       );
       setCookie = session.setCookie;
       const state = await Verification.checkCode(appDb, session.id, body.code);
-      return Response.json({ state });
+      const verifiedCount =
+        state === "valid" ? await countVerifiedRegistrations(appDb) : undefined;
+      return Response.json({ state, verifiedCount });
     },
   );
   return withSessionCookie(response, setCookie);

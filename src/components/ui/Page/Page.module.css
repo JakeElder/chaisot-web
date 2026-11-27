@@ -58,11 +58,7 @@
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: max(
-      calc(var(--header-height) + var(--tear-mask-height) + 14px),
-      16dvh
-    )
-    40px max(calc(var(--footer-height) + var(--tear-mask-height)), 16dvh);
+  padding: 12dvh 40px;
 }
 
 .content {
@@ -74,7 +70,7 @@
 
 .content > img {
   display: block;
-  width: min(280px, 70vw);
+  width: 210px;
   height: auto;
   filter: brightness(0) invert(1) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45));
 }
@@ -159,10 +155,6 @@
 @media (max-width: 640px) {
   .body {
     gap: 24px;
-    padding: max(
-        calc(var(--header-height) + var(--tear-mask-height) + 14px),
-        25dvh
-      )
-      18px max(calc(var(--footer-height) + var(--tear-mask-height)), 25dvh);
+    padding: 12dvh 18px;
   }
 }

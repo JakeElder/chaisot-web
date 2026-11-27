@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "unrecognized transmission",
   "verification-form.status.locked": "airlock sealed",
   "verification-form.status.verified": "earthlink established",
+  "verification-form.status.registered-with-count": "Earth contact registered. <strong>{{count}}</strong> people connected",
   "language-selector.trigger.aria": "Mars mission: {{language}}",
   "language-selector.action.close": "close channel",
   "language-selector.empty": "no channels found.",

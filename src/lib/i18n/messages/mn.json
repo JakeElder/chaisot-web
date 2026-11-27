@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "буруу",
   "verification-form.status.locked": "түгжигдсэн",
   "verification-form.status.verified": "баталгаажлаа",
+  "verification-form.status.registered-with-count": "Имэйл бүртгэгдлээ. <strong>{{count}}</strong> хүн холбогдсон",
   "language-selector.trigger.aria": "Хэл: {{language}}",
   "language-selector.action.close": "хаах",
   "error-page.heading.server-overloaded": "сервер ачаалал ихтэй байна",

@@ -52,6 +52,9 @@ export const EmailCollectorContainer = ({
   const [address, setAddress] = useState(resolvedInitialState.address);
   const [verificationState, setVerificationState] =
     useState<ClientVerificationState>(resolvedInitialState.verificationState);
+  const [verifiedCount, setVerifiedCount] = useState(
+    resolvedInitialState.verifiedCount,
+  );
   const [resending, setResending] = useState(false);
   const {
     control: emailControl,
@@ -102,6 +105,9 @@ export const EmailCollectorContainer = ({
         resetEmail({ email: snapshot.address });
       }
       setVerificationState(snapshot.verificationState);
+      if (snapshot.verifiedCount !== undefined) {
+        setVerifiedCount(snapshot.verifiedCount);
+      }
       if (snapshot.resendInSeconds !== undefined) {
         updateResendCooldown(snapshot.resendInSeconds);
       }
@@ -188,8 +194,14 @@ export const EmailCollectorContainer = ({
         setVerificationState("idle");
         return;
       }
-      const result = (await res.json()) as { state: VerificationResult };
+      const result = (await res.json()) as {
+        state: VerificationResult;
+        verifiedCount?: number;
+      };
       setVerificationState(result.state);
+      if (result.verifiedCount !== undefined) {
+        setVerifiedCount(result.verifiedCount);
+      }
     } catch {
       setCodeError("root.server", { type: "network" });
       setVerificationState("idle");
@@ -208,6 +220,7 @@ export const EmailCollectorContainer = ({
         codeInvalid={Boolean(codeErrors.code)}
         codeServer={codeErrors.root?.server}
         verificationState={verificationState}
+        verifiedCount={verifiedCount}
         resendInSeconds={resendInSeconds}
         resending={resending}
         onSubmit={handleEmailSubmit((values) => onSubmit(values))}

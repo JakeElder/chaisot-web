@@ -22,6 +22,7 @@
   "verification-form.status.incorrect": "වැරදිය",
   "verification-form.status.locked": "අගුළු ලා ඇත",
   "verification-form.status.verified": "සත්‍යාපනය කර ඇත",
+  "verification-form.status.registered-with-count": "විද්‍යුත් තැපෑල ලියාපදිංචි විය. <strong>{{count}}</strong> දෙනා සම්බන්ධ වී සිටිති",
   "language-selector.trigger.aria": "භාෂාව: {{language}}",
   "language-selector.action.close": "වසන්න",
   "error-page.heading.server-overloaded": "සේවාදායකය අධික ලෙස පූරණය වී ඇත",
