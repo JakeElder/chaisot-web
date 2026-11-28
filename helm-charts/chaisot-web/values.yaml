@@ -140,8 +140,7 @@ deliveryRelay:
   acceptOrigin: "chaisot-web"
   targetUrl: "http://chaisot-web-svc:8081/api/email-events"
   mailPacePublicKey: "aHFCaG7TqTTJItI1Rb0fNX1QoSkSIkFIzqLNoSU0JBU="
-  # Empty disables KingSMTP webhook verification.
-  kingSmtpPublicKeyPemB64: ""
+  kingSmtpPublicKeyPemB64: "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlHZk1BMEdDU3FHU0liM0RRRUJBUVVBQTRHTkFEQ0JpUUtCZ1FDblc2Z0ZRZkg0Q3RxSVgrVHp6SE9IdmpTOApFT1V6M0tjVlV0aEZlTFRLdXJzN1RwTnI0cS9FNDh4UkthcEZkb0swbTFWL051dG04R3FoRFVxVnpNTWxzakM0CkFsWkJ2dUdlU0g3WitLTlN3SzNRMzVzNXhOL2tFUnE5Q0lxb2sxc3pub2FUNVpPb3FUbE8wVWpKMFd1dlNzMGMKcFpwWi9YbjZPVWdJSVBEMUZRSURBUUFCCi0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQo="
   env:
     - name: TZ
       value: "Asia/Bangkok"
@@ -170,4 +169,5 @@ deliveryRelay:
     paths:
       - /webhooks/mailpace
       - /webhooks/maileroo
+      - /webhooks/kingsmtp
       - /webhooks/resend
