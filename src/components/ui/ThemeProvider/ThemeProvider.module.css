@@ -9,8 +9,8 @@
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   --grid-row: 8px;
-  --header-height: clamp(48px, 10dvh, 70px);
-  --footer-height: clamp(48px, 10dvh, 70px);
+  --header-height: clamp(48px, 2dvh, 70px);
+  --footer-height: clamp(48px, 2dvh, 70px);
   --tear-mask-height: 20px;
   --header-footer-border: var(--surface0);
   --control-muted-bg: rgba(255, 255, 255, 0.1);
@@ -46,7 +46,7 @@
 
 @media (max-width: 640px) {
   .root {
-    --header-height: clamp(40px, 8.5dvh, 56px);
-    --footer-height: clamp(40px, 8.5dvh, 56px);
+    --header-height: clamp(40px, 4dvh, 56px);
+    --footer-height: clamp(40px, 4dvh, 56px);
   }
 }
