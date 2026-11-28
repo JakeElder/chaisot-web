@@ -3,7 +3,7 @@
   display: flex;
   gap: 6px;
   width: 220px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .otp [data-input-otp] {
@@ -54,7 +54,7 @@
   border-radius: 2px;
   color: var(--base);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 100;
   letter-spacing: 1px;
   text-align: center;

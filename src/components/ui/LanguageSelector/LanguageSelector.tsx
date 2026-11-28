@@ -110,7 +110,6 @@ export const LanguageSelector = ({
               aria-label={t("language-selector.search.label-current")}
               autoComplete="off"
               spellCheck={false}
-              autoFocus
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
