@@ -14,11 +14,11 @@ replicas: 2
 
 resources:
   requests:
-    cpu: 500m
+    cpu: "1"
     memory: 512Mi
   limits:
     cpu: "1.5"
-    memory: 1792Mi
+    memory: 2048Mi
 
 topologySpreadConstraints:
   - maxSkew: 1
