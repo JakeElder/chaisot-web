@@ -33,7 +33,7 @@
   "failure.response.verification-failed": "provjera nije uspjela",
   "get-involved.donate.action.copy": "kopiraj",
   "get-involved.donate.status.copied": "kopirano",
-  "language-selector.empty": "нису пронађене државе.",
-  "language-selector.search.label-current": "претражи државу / језик",
-  "language-selector.search.clear-aria": "обриши претрагу"
+  "language-selector.empty": "nisu pronađene države.",
+  "language-selector.search.label-current": "pretraži državu / jezik",
+  "language-selector.search.clear-aria": "obriši pretragu"
 }

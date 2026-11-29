@@ -4,7 +4,7 @@
   "email-form.action.register-email": "Daftarkan Email",
   "email-form.placeholder": "Alamat Email",
   "email-form.error.invalid-email": "Masukkan alamat email yang valid.",
-  "email-form.error.delivery-failed": "Kode Anda tidak terkirim. Minta kode baru.",
+  "email-form.error.delivery-failed": "Kode Anda tidak tersampaikan. Minta kode baru.",
   "email-form.error.send-failed": "Kode Anda tidak dapat dikirim. Coba lagi.",
   "email-form.error.server-overloaded": "server kelebihan beban. coba lagi",
   "email-form.status.sending": "mengirim OTP",

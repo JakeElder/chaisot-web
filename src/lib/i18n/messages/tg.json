@@ -27,7 +27,7 @@
   "language-selector.action.close": "пӯшондан",
   "error-page.heading.server-overloaded": "сервер аз бор зиёд аст",
   "error-page.subheading.try-again-soon": "дере нагузашта боз кӯшиш кунед",
-  "hit-counter.label": "бомдидорон",
+  "hit-counter.label": "боздидорон",
   "failure.response.internal-error": "хатои дохилӣ",
   "failure.response.cap-verification-failed": "тасдиқи CAP ноком шуд",
   "failure.response.verification-failed": "тасдиқ ноком шуд",

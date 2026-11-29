@@ -27,7 +27,7 @@
   "language-selector.action.close": "cerrar",
   "error-page.heading.server-overloaded": "servidor saturado",
   "error-page.subheading.try-again-soon": "intenta de nuevo pronto",
-  "hit-counter.label": "visitas",
+  "hit-counter.label": "visitantes",
   "failure.response.internal-error": "error interno",
   "failure.response.cap-verification-failed": "falló la verificación de CAP",
   "failure.response.verification-failed": "verificación fallida",

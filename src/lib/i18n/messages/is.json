@@ -16,7 +16,7 @@
   "verification-form.action.request-another-otp": "endursenda",
   "verification-form.action.request-another-otp-in": "eftir {{seconds}} s",
   "verification-form.action.request-another-otp-now": "núna",
-  "verification-form.error.invalid-code": "Sláðu inn 6 stafa kóðann.",
+  "verification-form.error.invalid-code": "Sláðu inn 6 tölustafa kóðann.",
   "verification-form.error.verification-failed": "Ekki tókst að staðfesta kóðann þinn. Reyndu aftur.",
   "verification-form.status.checking": "að athuga",
   "verification-form.status.incorrect": "rangt",
