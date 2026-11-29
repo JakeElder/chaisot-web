@@ -27,7 +27,7 @@
   "language-selector.action.close": "סגור",
   "error-page.heading.server-overloaded": "השרת עמוס",
   "error-page.subheading.try-again-soon": "נסה שוב בקרוב",
-  "hit-counter.label": "ביקורים",
+  "hit-counter.label": "מבקרים",
   "failure.response.internal-error": "שגיאה פנימית",
   "failure.response.cap-verification-failed": "אימות CAP נכשל",
   "failure.response.verification-failed": "האימות נכשל",

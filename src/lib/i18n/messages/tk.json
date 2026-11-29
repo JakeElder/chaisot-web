@@ -14,7 +14,7 @@
   "email-form.status.failed": "şowsuz boldy",
   "verification-form.action.submit-otp": "kody ibermek",
   "verification-form.action.request-another-otp": "täzeden ibermek",
-  "verification-form.action.request-another-otp-in": "{{seconds}} sekuntdan",
+  "verification-form.action.request-another-otp-in": "{{seconds}} sekuntdan soň",
   "verification-form.action.request-another-otp-now": "häzir",
   "verification-form.error.invalid-code": "6 sanly kody giriziň.",
   "verification-form.error.verification-failed": "Kodyňyz tassyklanmady. Gaýtadan synanyşyň.",
